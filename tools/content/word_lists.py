@@ -259,6 +259,9 @@ BLOCKLIST = set("""
     read lead tear wind bow live close row does wound minute
     pork wine hulk mob ditch witch dope weed pot crack junk smack swig sag
     christmas santa claus
+    snob scat keg kegs wiz scorn gripe toil muck lurk prim snub drab nag fume throb frail cowl sown sped
+    moneys pinks fives nines sevens sixes threes teas creams dawns snows grays clays hays silks boos toasts
+    sauces hams gums moles pant hulk pox brat brats drug drugs jerk smack crush prowl clung
 """.split())
 
 # ---- Additions to reach a full bank ----

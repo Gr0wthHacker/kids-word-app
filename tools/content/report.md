@@ -1,24 +1,24 @@
 # Content build report
 
-Words: 2120
+Words: 2073
 
 With pictures: 454
 
-Decodable: 1755
+Decodable: 1708
 
 Sight words: 313
 
 Sentences: 398
 
-Audio clips: 2661
+Audio clips: 2614
 
 Pictures: 406
 
-Per stage: 1: 128, 2: 91, 3: 137, 4: 87, 5: 170, 6: 222, 7: 280, 8: 196, 9: 261, 10: 121, 11: 242, 12: 185
+Per stage: 1: 128, 2: 91, 3: 135, 4: 86, 5: 169, 6: 211, 7: 271, 8: 191, 9: 253, 10: 118, 11: 235, 12: 185
 
-## blocked (62)
+## blocked (88)
 
-bash bow bum bunt christmas claus close cod crack cud ditch dud fib gash god gun gush gut hate hulk jag jot junk kin lead lob lug mob mush nab nun pork pot pox pun punt rash read rig rot row rut sag santa shag smack smoke sod swig tad tear tot vat weed wind wine wit witch yap
+bash bow brat bum bunt christmas claus close clung cod cowl crack crush cud ditch drab drug dud fib frail fume gash god gripe gun gush gut hate hulk jag jerk jot junk keg kin lead lob lug lurk mob muck mush nab nag nun pant pork pot pox prim prowl pun punt rash read rig rot row rut sag santa scat scorn shag smack smoke snob snub sod sown sped swig tad tear throb toil tot vat weed wind wine wit witch wiz yap
 
 ## too_rare (14)
 
