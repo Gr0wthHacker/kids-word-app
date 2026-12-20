@@ -25,25 +25,25 @@ class Word {
   });
 
   factory Word.fromJson(Map<String, dynamic> j) => Word(
-        word: j['word'] as String,
-        stage: j['stage'] as int,
-        graphemes: List<String>.from(j['graphemes'] as List? ?? const []),
-        phonemes: List<String>.from(j['phonemes'] as List? ?? const []),
-        syllables: j['syllables'] as int? ?? 1,
-        category: j['category'] as String? ?? 'words',
-        patterns: List<String>.from(j['patterns'] as List? ?? const []),
-        sight: j['sight'] as String?,
-        rhyme: j['rhyme'] as String?,
-        rime: j['rime'] as String?,
-        firstSound: j['first_sound'] as String?,
-        lastSound: j['last_sound'] as String?,
-        vowel: j['vowel'] as String?,
-        emoji: j['emoji'] as String?,
-        synonymGroup: j['syn'] as int?,
-        decodable: j['decodable'] as bool? ?? false,
-        listenOnly: j['listen_only'] as bool? ?? false,
-        pluralOf: j['plural_of'] as String?,
-      );
+    word: j['word'] as String,
+    stage: j['stage'] as int,
+    graphemes: List<String>.from(j['graphemes'] as List? ?? const []),
+    phonemes: List<String>.from(j['phonemes'] as List? ?? const []),
+    syllables: j['syllables'] as int? ?? 1,
+    category: j['category'] as String? ?? 'words',
+    patterns: List<String>.from(j['patterns'] as List? ?? const []),
+    sight: j['sight'] as String?,
+    rhyme: j['rhyme'] as String?,
+    rime: j['rime'] as String?,
+    firstSound: j['first_sound'] as String?,
+    lastSound: j['last_sound'] as String?,
+    vowel: j['vowel'] as String?,
+    emoji: j['emoji'] as String?,
+    synonymGroup: j['syn'] as int?,
+    decodable: j['decodable'] as bool? ?? false,
+    listenOnly: j['listen_only'] as bool? ?? false,
+    pluralOf: j['plural_of'] as String?,
+  );
 
   final String word;
   final int stage;
@@ -100,13 +100,13 @@ class Letter {
   });
 
   factory Letter.fromJson(Map<String, dynamic> j) => Letter(
-        letter: j['letter'] as String,
-        order: j['order'] as int,
-        stage: j['stage'] as int,
-        sound: j['sound'] as String,
-        keyword: j['keyword'] as String,
-        keywordEmoji: j['keyword_emoji'] as String?,
-      );
+    letter: j['letter'] as String,
+    order: j['order'] as int,
+    stage: j['stage'] as int,
+    sound: j['sound'] as String,
+    keyword: j['keyword'] as String,
+    keywordEmoji: j['keyword_emoji'] as String?,
+  );
 
   final String letter;
 
@@ -142,15 +142,15 @@ class Sentence {
   });
 
   factory Sentence.fromJson(int index, Map<String, dynamic> j) => Sentence(
-        index: index,
-        text: j['text'] as String,
-        words: List<String>.from(j['words'] as List),
-        picture: j['picture'] as String,
-        emoji: j['emoji'] as String,
-        stage: j['stage'] as int,
-        audio: j['audio'] as String,
-        templated: j['templated'] as bool? ?? false,
-      );
+    index: index,
+    text: j['text'] as String,
+    words: List<String>.from(j['words'] as List),
+    picture: j['picture'] as String,
+    emoji: j['emoji'] as String,
+    stage: j['stage'] as int,
+    audio: j['audio'] as String,
+    templated: j['templated'] as bool? ?? false,
+  );
 
   final int index;
   final String text;
@@ -166,9 +166,6 @@ class Sentence {
 
 /// Converts an emoji string to its picture asset path.
 String pictureAsset(String emoji) {
-  final codes = emoji.runes
-      .where((r) => r != 0xFE0F)
-      .map((r) => r.toRadixString(16).padLeft(4, '0'))
-      .join('_');
+  final codes = emoji.runes.where((r) => r != 0xFE0F).map((r) => r.toRadixString(16).padLeft(4, '0')).join('_');
   return 'assets/pictures/$codes.webp';
 }

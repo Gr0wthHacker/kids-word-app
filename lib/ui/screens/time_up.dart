@@ -28,35 +28,38 @@ class _TimeUpScreenState extends State<TimeUpScreen> {
         theme: 'sky',
         child: SafeArea(
           child: Center(
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              const Lark(size: 160, mood: LarkMood.sleep),
-              const SizedBox(height: 12),
-              Text('Time for a break!', style: Theme.of(context).textTheme.headlineMedium),
-              const SizedBox(height: 24),
-              IconButton.filled(
-                key: const Key('timeup-back'),
-                tooltip: 'Back',
-                iconSize: 44,
-                style: IconButton.styleFrom(backgroundColor: LarkColors.leaf, minimumSize: const Size(88, 88)),
-                onPressed: () => Navigator.of(context).pop(),
-                icon: const Icon(Icons.home_rounded, color: Colors.white),
-              ),
-              const SizedBox(height: 24),
-              TextButton.icon(
-                onPressed: () async {
-                  if (await showParentGate(context, random: s.random(), clock: s.clock) && context.mounted) {
-                    final p = s.store.active;
-                    if (p != null) {
-                      p.settings.dailyLimitMinutes = 0;
-                      await s.store.save();
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Lark(size: 160, mood: LarkMood.sleep),
+                const SizedBox(height: 12),
+                Text('Time for a break!', style: Theme.of(context).textTheme.headlineMedium),
+                const SizedBox(height: 24),
+                IconButton.filled(
+                  key: const Key('timeup-back'),
+                  tooltip: 'Back',
+                  iconSize: 44,
+                  style: IconButton.styleFrom(backgroundColor: LarkColors.leaf, minimumSize: const Size(88, 88)),
+                  onPressed: () => Navigator.of(context).pop(),
+                  icon: const Icon(Icons.home_rounded, color: Colors.white),
+                ),
+                const SizedBox(height: 24),
+                TextButton.icon(
+                  onPressed: () async {
+                    if (await showParentGate(context, random: s.random(), clock: s.clock) && context.mounted) {
+                      final p = s.store.active;
+                      if (p != null) {
+                        p.settings.dailyLimitMinutes = 0;
+                        await s.store.save();
+                      }
+                      if (context.mounted) Navigator.of(context).pop();
                     }
-                    if (context.mounted) Navigator.of(context).pop();
-                  }
-                },
-                icon: const Icon(Icons.lock_rounded, color: LarkColors.inkSoft),
-                label: const Text('Grown-ups: turn off the limit', style: TextStyle(color: LarkColors.inkSoft, fontSize: 16)),
-              ),
-            ]),
+                  },
+                  icon: const Icon(Icons.lock_rounded, color: LarkColors.inkSoft),
+                  label: const Text('Grown-ups: turn off the limit', style: TextStyle(color: LarkColors.inkSoft, fontSize: 16)),
+                ),
+              ],
+            ),
           ),
         ),
       ),

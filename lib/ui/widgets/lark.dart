@@ -173,8 +173,10 @@ class LarkPainter extends CustomPainter {
     final orange = Paint()..color = const Color(0xFFFF9A2E);
 
     // shadow
-    canvas.drawOval(Rect.fromCenter(center: Offset(50, 108 - bob - lift), width: 48 - lift.abs(), height: 7),
-        Paint()..color = Colors.black.withValues(alpha: 0.10));
+    canvas.drawOval(
+      Rect.fromCenter(center: Offset(50, 108 - bob - lift), width: 48 - lift.abs(), height: 7),
+      Paint()..color = Colors.black.withValues(alpha: 0.10),
+    );
 
     // feet
     final feet = Paint()
@@ -266,7 +268,13 @@ class LarkPainter extends CustomPainter {
 
     if (mood == LarkMood.sleep) {
       final tp = TextPainter(
-        text: TextSpan(text: 'z', style: TextStyle(fontSize: 12 + 4 * t, color: LarkColors.inkSoft.withValues(alpha: 1 - t))),
+        text: TextSpan(
+          text: 'z',
+          style: TextStyle(
+            fontSize: 12 + 4 * t,
+            color: LarkColors.inkSoft.withValues(alpha: 1 - t),
+          ),
+        ),
         textDirection: TextDirection.ltr,
       )..layout();
       tp.paint(canvas, Offset(74 + 8 * t, 20 - 12 * t));
@@ -304,8 +312,10 @@ class LarkPainter extends CustomPainter {
         canvas.drawCircle(const Offset(50, 28), 3, Paint()..color = LarkColors.berry);
       case LarkHat.cap:
         canvas.drawArc(const Rect.fromLTWH(32, 16, 36, 30), math.pi, math.pi, true, Paint()..color = LarkColors.skyDeep);
-        canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(48, 28, 30, 6), const Radius.circular(3)),
-            Paint()..color = LarkColors.skyDeep);
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(const Rect.fromLTWH(48, 28, 30, 6), const Radius.circular(3)),
+          Paint()..color = LarkColors.skyDeep,
+        );
       case LarkHat.flower:
         for (var i = 0; i < 6; i++) {
           final a = i * math.pi / 3;
@@ -314,8 +324,22 @@ class LarkPainter extends CustomPainter {
         canvas.drawCircle(const Offset(64, 26), 4, Paint()..color = LarkColors.sun);
       case LarkHat.bow:
         final paint = Paint()..color = LarkColors.berry;
-        canvas.drawPath(Path()..moveTo(50, 26)..lineTo(36, 18)..lineTo(36, 34)..close(), paint);
-        canvas.drawPath(Path()..moveTo(50, 26)..lineTo(64, 18)..lineTo(64, 34)..close(), paint);
+        canvas.drawPath(
+          Path()
+            ..moveTo(50, 26)
+            ..lineTo(36, 18)
+            ..lineTo(36, 34)
+            ..close(),
+          paint,
+        );
+        canvas.drawPath(
+          Path()
+            ..moveTo(50, 26)
+            ..lineTo(64, 18)
+            ..lineTo(64, 34)
+            ..close(),
+          paint,
+        );
         canvas.drawCircle(const Offset(50, 26), 4, Paint()..color = Color.lerp(LarkColors.berry, Colors.black, 0.2)!);
       case LarkHat.wizard:
         final p = Path()
@@ -332,8 +356,10 @@ class LarkPainter extends CustomPainter {
         canvas.drawCircle(const Offset(50, 13), 5, Paint()..color = Colors.white);
       case LarkHat.topHat:
         canvas.drawRect(const Rect.fromLTWH(38, 6, 24, 24), Paint()..color = LarkColors.ink);
-        canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(30, 28, 40, 6), const Radius.circular(3)),
-            Paint()..color = LarkColors.ink);
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(const Rect.fromLTWH(30, 28, 40, 6), const Radius.circular(3)),
+          Paint()..color = LarkColors.ink,
+        );
         canvas.drawRect(const Rect.fromLTWH(38, 22, 24, 4), Paint()..color = LarkColors.berry);
       case LarkHat.headphones:
         final band = Paint()
@@ -341,10 +367,14 @@ class LarkPainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = 4;
         canvas.drawArc(const Rect.fromLTWH(20, 22, 60, 50), math.pi, math.pi, false, band);
-        canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(14, 42, 10, 16), const Radius.circular(4)),
-            Paint()..color = LarkColors.berry);
-        canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(76, 42, 10, 16), const Radius.circular(4)),
-            Paint()..color = LarkColors.berry);
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(const Rect.fromLTWH(14, 42, 10, 16), const Radius.circular(4)),
+          Paint()..color = LarkColors.berry,
+        );
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(const Rect.fromLTWH(76, 42, 10, 16), const Radius.circular(4)),
+          Paint()..color = LarkColors.berry,
+        );
       case LarkHat.chef:
         final w = Paint()..color = Colors.white;
         canvas.drawRect(const Rect.fromLTWH(38, 22, 24, 12), w);
@@ -363,6 +393,5 @@ class LarkPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant LarkPainter old) =>
-      old.t != t || old.mood != mood || old.body != body || old.hat != hat;
+  bool shouldRepaint(covariant LarkPainter old) => old.t != t || old.mood != mood || old.body != body || old.hat != hat;
 }

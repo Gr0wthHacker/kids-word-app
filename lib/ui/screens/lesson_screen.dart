@@ -45,7 +45,8 @@ class _LessonScreenState extends State<LessonScreen> with WidgetsBindingObserver
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    rounds = widget.rounds ??
+    rounds =
+        widget.rounds ??
         s.builder.build(
           widget.lesson,
           mastery: widget.profile.mastery,
@@ -112,16 +113,15 @@ class _LessonScreenState extends State<LessonScreen> with WidgetsBindingObserver
     p.addMinutes(today, minutes);
     await s.store.save();
     if (!mounted) return;
-    await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(
-      builder: (_) => LessonCompleteScreen(profile: p, lesson: widget.lesson, reward: reward),
-    ));
+    await Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => LessonCompleteScreen(profile: p, lesson: widget.lesson, reward: reward),
+      ),
+    );
   }
 
   Future<void> _quit() async {
-    final leave = await showDialog<bool>(
-      context: context,
-      builder: (_) => const _QuitDialog(),
-    );
+    final leave = await showDialog<bool>(context: context, builder: (_) => const _QuitDialog());
     if (leave == true && mounted) {
       await s.audio.stopVoice();
       // Partial practice still counts toward mastery, without stars.
@@ -158,53 +158,71 @@ class _LessonScreenState extends State<LessonScreen> with WidgetsBindingObserver
         body: SceneBackground(
           theme: kWorlds[widget.lesson.world].theme,
           child: SafeArea(
-            child: Stack(children: [
-              Column(children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  child: Row(children: [
-                    IconButton.filled(
-                      key: const Key('quit-lesson'),
-                      tooltip: 'Stop',
-                      style: IconButton.styleFrom(backgroundColor: Colors.white, foregroundColor: LarkColors.ink, minimumSize: const Size(52, 52)),
-                      onPressed: _quit,
-                      icon: const Icon(Icons.close_rounded, size: 28),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(child: _RoundDots(count: rounds.length, current: round)),
-                    const SizedBox(width: 64),
-                  ]),
-                ),
-                Expanded(
-                  child: AnimatedSwitcher(
-                    duration: Duration(milliseconds: rm ? 150 : 400),
-                    transitionBuilder: (child, anim) => rm
-                        ? FadeTransition(opacity: anim, child: child)
-                        : SlideTransition(position: Tween(begin: const Offset(1, 0), end: Offset.zero).animate(anim), child: child),
-                    child: KeyedSubtree(
-                      key: ValueKey('round-$round'),
-                      child: Padding(
-                        padding: EdgeInsets.only(left: left ? 90 : 8, right: left ? 8 : 90, bottom: 8),
-                        child: buildGame(spec, onDone: _roundDone, onFeedback: _feedback),
+            child: Stack(
+              children: [
+                Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      child: Row(
+                        children: [
+                          IconButton.filled(
+                            key: const Key('quit-lesson'),
+                            tooltip: 'Stop',
+                            style: IconButton.styleFrom(
+                              backgroundColor: Colors.white,
+                              foregroundColor: LarkColors.ink,
+                              minimumSize: const Size(52, 52),
+                            ),
+                            onPressed: _quit,
+                            icon: const Icon(Icons.close_rounded, size: 28),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: _RoundDots(count: rounds.length, current: round),
+                          ),
+                          const SizedBox(width: 64),
+                        ],
                       ),
                     ),
-                  ),
+                    Expanded(
+                      child: AnimatedSwitcher(
+                        duration: Duration(milliseconds: rm ? 150 : 400),
+                        transitionBuilder: (child, anim) => rm
+                            ? FadeTransition(opacity: anim, child: child)
+                            : SlideTransition(
+                                position: Tween(begin: const Offset(1, 0), end: Offset.zero).animate(anim),
+                                child: child,
+                              ),
+                        child: KeyedSubtree(
+                          key: ValueKey('round-$round'),
+                          child: Padding(
+                            // Keep the game clear of Lark: beside it in landscape, above it in portrait.
+                            padding: MediaQuery.sizeOf(context).width > MediaQuery.sizeOf(context).height
+                                ? EdgeInsets.only(left: left ? 90 : 8, right: left ? 8 : 90, bottom: 8)
+                                : const EdgeInsets.fromLTRB(8, 0, 8, 96),
+                            child: buildGame(spec, onDone: _roundDone, onFeedback: _feedback),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ]),
-              Positioned(bottom: 8, right: left ? null : 4, left: left ? 4 : null, child: lark),
-              if (effect != null)
-                Positioned.fill(
-                  child: CelebrationLayer(
-                    key: ValueKey(effectSeed),
-                    effect: effect!,
-                    seed: effectSeed,
-                    reduceMotion: rm,
-                    onDone: () {
-                      if (mounted) setState(() => effect = null);
-                    },
+                Positioned(bottom: 8, right: left ? null : 4, left: left ? 4 : null, child: lark),
+                if (effect != null)
+                  Positioned.fill(
+                    child: CelebrationLayer(
+                      key: ValueKey(effectSeed),
+                      effect: effect!,
+                      seed: effectSeed,
+                      reduceMotion: rm,
+                      onDone: () {
+                        if (mounted) setState(() => effect = null);
+                      },
+                    ),
                   ),
-                ),
-            ]),
+              ],
+            ),
           ),
         ),
       ),
@@ -218,21 +236,24 @@ class _RoundDots extends StatelessWidget {
   final int current;
   @override
   Widget build(BuildContext context) => Semantics(
-        label: 'Round ${current + 1} of $count',
-        child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          for (var i = 0; i < count; i++)
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 300),
-              margin: const EdgeInsets.symmetric(horizontal: 4),
-              width: i == current ? 30 : 16,
-              height: 16,
-              decoration: BoxDecoration(
-                color: i < current ? LarkColors.good : (i == current ? LarkColors.sunDeep : Colors.white),
-                borderRadius: BorderRadius.circular(8),
-              ),
+    label: 'Round ${current + 1} of $count',
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (var i = 0; i < count; i++)
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 300),
+            margin: const EdgeInsets.symmetric(horizontal: 4),
+            width: i == current ? 30 : 16,
+            height: 16,
+            decoration: BoxDecoration(
+              color: i < current ? LarkColors.good : (i == current ? LarkColors.sunDeep : Colors.white),
+              borderRadius: BorderRadius.circular(8),
             ),
-        ]),
-      );
+          ),
+      ],
+    ),
+  );
 }
 
 class _QuitDialog extends StatelessWidget {
@@ -243,39 +264,45 @@ class _QuitDialog extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
       child: Padding(
         padding: const EdgeInsets.all(24),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Lark(size: 90, mood: LarkMood.surprised),
-          const SizedBox(height: 8),
-          const Text('Stop playing?', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 18),
-          Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-            Semantics(
-              button: true,
-              label: 'Keep playing',
-              child: IconButton.filled(
-                key: const Key('keep-playing'),
-                iconSize: 44,
-                style: IconButton.styleFrom(backgroundColor: LarkColors.leaf, minimumSize: const Size(84, 84)),
-                onPressed: () {
-                  HapticFeedback.selectionClick();
-                  Navigator.of(context).pop(false);
-                },
-                icon: const Icon(Icons.play_arrow_rounded, color: Colors.white),
-              ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Lark(size: 90, mood: LarkMood.surprised),
+            const SizedBox(height: 8),
+            const Text('Stop playing?', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 18),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Semantics(
+                  button: true,
+                  label: 'Keep playing',
+                  child: IconButton.filled(
+                    key: const Key('keep-playing'),
+                    iconSize: 44,
+                    style: IconButton.styleFrom(backgroundColor: LarkColors.leaf, minimumSize: const Size(84, 84)),
+                    onPressed: () {
+                      HapticFeedback.selectionClick();
+                      Navigator.of(context).pop(false);
+                    },
+                    icon: const Icon(Icons.play_arrow_rounded, color: Colors.white),
+                  ),
+                ),
+                Semantics(
+                  button: true,
+                  label: 'Stop and go to the map',
+                  child: IconButton.filled(
+                    key: const Key('confirm-quit'),
+                    iconSize: 44,
+                    style: IconButton.styleFrom(backgroundColor: LarkColors.coral, minimumSize: const Size(84, 84)),
+                    onPressed: () => Navigator.of(context).pop(true),
+                    icon: const Icon(Icons.map_rounded, color: Colors.white),
+                  ),
+                ),
+              ],
             ),
-            Semantics(
-              button: true,
-              label: 'Stop and go to the map',
-              child: IconButton.filled(
-                key: const Key('confirm-quit'),
-                iconSize: 44,
-                style: IconButton.styleFrom(backgroundColor: LarkColors.coral, minimumSize: const Size(84, 84)),
-                onPressed: () => Navigator.of(context).pop(true),
-                icon: const Icon(Icons.map_rounded, color: Colors.white),
-              ),
-            ),
-          ]),
-        ]),
+          ],
+        ),
       ),
     );
   }

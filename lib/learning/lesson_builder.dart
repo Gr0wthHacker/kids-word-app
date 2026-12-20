@@ -94,12 +94,25 @@ class LessonBuilder {
 
   RoundSpec _fallback(Lesson lesson, int seed, bool younger, bool upperFirst, List<Letter> known) {
     if (lesson.isLetterLesson) {
-      return RoundSpec(type: GameType.letterSounds, seed: seed, younger: younger, letters: lesson.letters.take(2).toList(), letterPool: known, upperFirst: upperFirst);
+      return RoundSpec(
+        type: GameType.letterSounds,
+        seed: seed,
+        younger: younger,
+        letters: lesson.letters.take(2).toList(),
+        letterPool: known,
+        upperFirst: upperFirst,
+      );
     }
     if (lesson.kind == LessonKind.sentences) {
       return RoundSpec(type: GameType.readAndPick, seed: seed, younger: younger, sentences: lesson.sentences.take(2).toList());
     }
-    return RoundSpec(type: GameType.wordFishing, seed: seed, younger: younger, words: lesson.words.take(2).toList(), wordPool: lesson.words);
+    return RoundSpec(
+      type: GameType.wordFishing,
+      seed: seed,
+      younger: younger,
+      words: lesson.words.take(2).toList(),
+      wordPool: lesson.words,
+    );
   }
 
   List<GameType> _eligible(Lesson lesson, bool younger, List<Letter> known) {
@@ -120,20 +133,22 @@ class LessonBuilder {
           if (!younger && known.length >= 6) GameType.syllableDrum,
         ]);
       case LessonKind.pattern:
-        out.addAll([
-          if (lesson.words.any((w) => w.hasPicture && trainable(w))) GameType.soundTrain,
-          GameType.buildWord,
-          if (pics >= 1) GameType.pictureMatch,
-          if (pics >= 3) GameType.memoryFlip,
-          if (_hasRhymes(lesson.words)) GameType.rhymeTime,
-          if (lesson.stage <= 6 && pics >= 1) GameType.firstSound,
-          GameType.missingLetter,
-          if (pics >= 1) GameType.readAndPick,
-          if (_hasOdd(lesson.words)) GameType.oddOneOut,
-          GameType.syllableDrum,
-          GameType.spellIt,
-          GameType.wordFishing,
-        ].where(ok));
+        out.addAll(
+          [
+            if (lesson.words.any((w) => w.hasPicture && trainable(w))) GameType.soundTrain,
+            GameType.buildWord,
+            if (pics >= 1) GameType.pictureMatch,
+            if (pics >= 3) GameType.memoryFlip,
+            if (_hasRhymes(lesson.words)) GameType.rhymeTime,
+            if (lesson.stage <= 6 && pics >= 1) GameType.firstSound,
+            GameType.missingLetter,
+            if (pics >= 1) GameType.readAndPick,
+            if (_hasOdd(lesson.words)) GameType.oddOneOut,
+            GameType.syllableDrum,
+            GameType.spellIt,
+            GameType.wordFishing,
+          ].where(ok),
+        );
       case LessonKind.sight:
         out.addAll([GameType.wordFishing, GameType.memoryFlip, GameType.spellIt, GameType.buildWord].where(ok));
         if (younger) out.add(GameType.wordFishing);
@@ -151,8 +166,18 @@ class LessonBuilder {
 
   List<Word> _rhymeGroup(Word w) => content.rhymesOf(w).where((x) => x.hasPicture && !x.clashesWith(w)).toList();
 
-  RoundSpec _spec(GameType g, Lesson lesson, int seed, bool younger, bool upperFirst, List<Letter> known,
-      List<Word> reviewWords, List<Letter> reviewLetters, Random r, int cursor) {
+  RoundSpec _spec(
+    GameType g,
+    Lesson lesson,
+    int seed,
+    bool younger,
+    bool upperFirst,
+    List<Letter> known,
+    List<Word> reviewWords,
+    List<Letter> reviewLetters,
+    Random r,
+    int cursor,
+  ) {
     List<T> rotate<T>(List<T> xs, int by) => xs.isEmpty ? xs : [...xs.skip(by % xs.length), ...xs.take(by % xs.length)];
 
     // Letters: focus letters first (rotated), then review letters.
@@ -179,13 +204,34 @@ class LessonBuilder {
     final n = younger ? 2 : 3;
     switch (g) {
       case GameType.traceIt:
-        return RoundSpec(type: g, seed: seed, younger: younger, letters: [focusLetters.first], letterPool: known, upperFirst: upperFirst);
+        return RoundSpec(
+          type: g,
+          seed: seed,
+          younger: younger,
+          letters: [focusLetters.first],
+          letterPool: known,
+          upperFirst: upperFirst,
+        );
       case GameType.letterSounds:
       case GameType.balloonPop:
-        return RoundSpec(type: g, seed: seed, younger: younger, letters: letterTargets.take(g == GameType.balloonPop ? 1 : n).toList(), letterPool: known, upperFirst: upperFirst);
+        return RoundSpec(
+          type: g,
+          seed: seed,
+          younger: younger,
+          letters: letterTargets.take(g == GameType.balloonPop ? 1 : n).toList(),
+          letterPool: known,
+          upperFirst: upperFirst,
+        );
       case GameType.bigAndSmall:
         final pool = [...letterTargets, ...known.where((l) => !letterTargets.contains(l))];
-        return RoundSpec(type: g, seed: seed, younger: younger, letters: pool.take(younger ? 3 : 4).toList(), letterPool: known, upperFirst: upperFirst);
+        return RoundSpec(
+          type: g,
+          seed: seed,
+          younger: younger,
+          letters: pool.take(younger ? 3 : 4).toList(),
+          letterPool: known,
+          upperFirst: upperFirst,
+        );
       case GameType.abcPath:
         final start = r.nextInt(26 - 6);
         final seq = content.alphabet.sublist(start, start + (younger ? 5 : 7));
@@ -195,31 +241,98 @@ class LessonBuilder {
         if (lesson.isLetterLesson) {
           final targets = <Word>[];
           for (final l in letterTargets) {
-            final cands = content.pictureWords.where((w) => w.word.startsWith(l.letter) && w.firstSound == l.sound && w.stage <= 6).toList()
-              ..shuffle(r);
+            final cands =
+                content.pictureWords.where((w) => w.word.startsWith(l.letter) && w.firstSound == l.sound && w.stage <= 6).toList()
+                  ..shuffle(r);
             if (cands.isNotEmpty) targets.add(cands.first);
             if (targets.length >= n) break;
           }
-          return RoundSpec(type: g, seed: seed, younger: younger, letters: letterTargets.take(targets.length).toList(), words: targets, letterPool: known, upperFirst: upperFirst);
+          return RoundSpec(
+            type: g,
+            seed: seed,
+            younger: younger,
+            letters: letterTargets.take(targets.length).toList(),
+            words: targets,
+            letterPool: known,
+            upperFirst: upperFirst,
+          );
         }
-        return RoundSpec(type: g, seed: seed, younger: younger, words: words((w) => w.hasPicture, n), wordPool: lesson.words, letterPool: known);
+        return RoundSpec(
+          type: g,
+          seed: seed,
+          younger: younger,
+          words: words((w) => w.hasPicture, n),
+          wordPool: lesson.words,
+          letterPool: known,
+        );
       case GameType.memoryFlip:
         if (lesson.kind == LessonKind.sight) {
-          return RoundSpec(type: g, seed: seed, younger: younger, words: words((w) => true, younger ? 3 : 4), wordPool: lesson.words);
+          return RoundSpec(
+            type: g,
+            seed: seed,
+            younger: younger,
+            words: words((w) => true, younger ? 3 : 4),
+            wordPool: lesson.words,
+          );
         }
-        return RoundSpec(type: g, seed: seed, younger: younger, words: words((w) => w.hasPicture, younger ? 3 : 4), wordPool: lesson.words);
+        return RoundSpec(
+          type: g,
+          seed: seed,
+          younger: younger,
+          words: words((w) => w.hasPicture, younger ? 3 : 4),
+          wordPool: lesson.words,
+        );
       case GameType.soundTrain:
-        return RoundSpec(type: g, seed: seed, younger: younger, words: words((w) => w.hasPicture && trainable(w), n), wordPool: lesson.words);
+        return RoundSpec(
+          type: g,
+          seed: seed,
+          younger: younger,
+          words: words((w) => w.hasPicture && trainable(w), n),
+          wordPool: lesson.words,
+        );
       case GameType.buildWord:
-        return RoundSpec(type: g, seed: seed, younger: younger, words: words((w) => w.letters.length <= (younger ? 4 : 6), n), wordPool: lesson.words, letterPool: known);
+        return RoundSpec(
+          type: g,
+          seed: seed,
+          younger: younger,
+          words: words((w) => w.letters.length <= (younger ? 4 : 6), n),
+          wordPool: lesson.words,
+          letterPool: known,
+        );
       case GameType.missingLetter:
-        return RoundSpec(type: g, seed: seed, younger: younger, words: words((w) => w.letters.length >= 3 && w.letters.length <= 6, n), wordPool: lesson.words, letterPool: known);
+        return RoundSpec(
+          type: g,
+          seed: seed,
+          younger: younger,
+          words: words((w) => w.letters.length >= 3 && w.letters.length <= 6, n),
+          wordPool: lesson.words,
+          letterPool: known,
+        );
       case GameType.spellIt:
-        return RoundSpec(type: g, seed: seed, younger: younger, words: words((w) => w.letters.length <= 6, younger ? 1 : 2), wordPool: lesson.words, letterPool: known);
+        return RoundSpec(
+          type: g,
+          seed: seed,
+          younger: younger,
+          words: words((w) => w.letters.length <= 6, younger ? 1 : 2),
+          wordPool: lesson.words,
+          letterPool: known,
+        );
       case GameType.rhymeTime:
-        return RoundSpec(type: g, seed: seed, younger: younger, words: words((w) => w.hasPicture && _rhymeGroup(w).isNotEmpty, n), wordPool: lesson.words);
+        return RoundSpec(
+          type: g,
+          seed: seed,
+          younger: younger,
+          words: words((w) => w.hasPicture && _rhymeGroup(w).isNotEmpty, n),
+          wordPool: lesson.words,
+        );
       case GameType.oddOneOut:
-        return RoundSpec(type: g, seed: seed, younger: younger, words: words((w) => w.hasPicture && _rhymeGroup(w).length >= 2, younger ? 1 : 2), wordPool: lesson.words);
+        return RoundSpec(
+          type: g,
+          seed: seed,
+          younger: younger,
+          words: words((w) => w.hasPicture && _rhymeGroup(w).length >= 2, younger ? 1 : 2),
+          wordPool: lesson.words,
+        );
       case GameType.wordFishing:
         if (lesson.kind == LessonKind.sentences) {
           final ws = <Word>[];

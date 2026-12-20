@@ -27,9 +27,12 @@ Future<AppServices> makeServices({MemoryStore? kv, DateTime Function()? clock, i
 }
 
 Widget harness(AppServices s, Widget child) => AppScope(
-      services: s,
-      child: MaterialApp(theme: buildTheme(), home: Scaffold(body: child)),
-    );
+  services: s,
+  child: MaterialApp(
+    theme: buildTheme(),
+    home: Scaffold(body: child),
+  ),
+);
 
 /// Finds a round of every game type across the curriculum.
 Map<GameType, RoundSpec> specsForEveryGame(AppServices s) {
@@ -37,7 +40,14 @@ Map<GameType, RoundSpec> specsForEveryGame(AppServices s) {
   for (var seed = 0; seed < 6 && out.length < GameType.values.length; seed++) {
     for (final l in s.curriculum.lessons) {
       for (final younger in [false, true]) {
-        final rounds = s.builder.build(l, mastery: MasteryBook(), younger: younger, upperFirst: false, today: 100, rng: Random(seed * 1000 + l.index));
+        final rounds = s.builder.build(
+          l,
+          mastery: MasteryBook(),
+          younger: younger,
+          upperFirst: false,
+          today: 100,
+          rng: Random(seed * 1000 + l.index),
+        );
         for (final r in rounds) {
           out.putIfAbsent(r.type, () => r);
         }

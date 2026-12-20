@@ -101,7 +101,9 @@ class _TraceState extends GameState<TraceGame> with SingleTickerProviderStateMix
         audio.sfx(Sfx.correct);
         widget.onFeedback?.call(GameFeedback.correct);
         busy = true;
-        audio.voices([widget.spec.letters.first.soundAudio, 'p_${GameState.praise[rng.nextInt(GameState.praise.length)]}']).then((_) {
+        audio.voices([widget.spec.letters.first.soundAudio, 'p_${GameState.praise[rng.nextInt(GameState.praise.length)]}']).then((
+          _,
+        ) {
           if (mounted) nextStep();
         });
       } else {
@@ -117,29 +119,28 @@ class _TraceState extends GameState<TraceGame> with SingleTickerProviderStateMix
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, c) {
-      final h = c.maxHeight * 0.86;
-      final w = h * Strokes.width / Strokes.height;
-      final box = Size(w.clamp(0, c.maxWidth), h);
-      return Center(
-        child: Semantics(
-          label: 'Trace the letter ${glyphs[step]}',
-          child: GestureDetector(
-            onPanStart: (d) => _start(d.localPosition, box),
-            onPanUpdate: (d) => _move(d.localPosition, box),
-            onPanEnd: (_) => tracker.end(),
-            onTapDown: (d) => _start(d.localPosition, box),
-            child: AnimatedBuilder(
-              animation: demo,
-              builder: (context, _) => CustomPaint(
-                size: box,
-                painter: _TracePainter(tracker, demo.value),
+    return LayoutBuilder(
+      builder: (context, c) {
+        final h = c.maxHeight * 0.86;
+        final w = h * Strokes.width / Strokes.height;
+        final box = Size(w.clamp(0, c.maxWidth), h);
+        return Center(
+          child: Semantics(
+            label: 'Trace the letter ${glyphs[step]}',
+            child: GestureDetector(
+              onPanStart: (d) => _start(d.localPosition, box),
+              onPanUpdate: (d) => _move(d.localPosition, box),
+              onPanEnd: (_) => tracker.end(),
+              onTapDown: (d) => _start(d.localPosition, box),
+              child: AnimatedBuilder(
+                animation: demo,
+                builder: (context, _) => CustomPaint(size: box, painter: _TracePainter(tracker, demo.value)),
               ),
             ),
           ),
-        ),
-      );
-    });
+        );
+      },
+    );
   }
 }
 
@@ -195,7 +196,8 @@ class _TracePainter extends CustomPainter {
     }
     // child's trail
     final ink = Paint()
-      ..shader = const LinearGradient(colors: [LarkColors.berry, LarkColors.plum]).createShader(const Rect.fromLTWH(0, 0, 100, 120))
+      ..shader = const LinearGradient(colors: [LarkColors.berry, LarkColors.plum])
+          .createShader(const Rect.fromLTWH(0, 0, 100, 120))
       ..strokeWidth = 12
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round

@@ -85,7 +85,14 @@ void main() {
       for (final l in s.curriculum.lessons) {
         for (final younger in [true, false]) {
           for (var seed = 0; seed < 3; seed++) {
-            final rounds = s.builder.build(l, mastery: MasteryBook(), younger: younger, upperFirst: false, today: 50, rng: Random(seed));
+            final rounds = s.builder.build(
+              l,
+              mastery: MasteryBook(),
+              younger: younger,
+              upperFirst: false,
+              today: 50,
+              rng: Random(seed),
+            );
             expect(rounds.length, younger ? 5 : 6, reason: l.id);
             for (final r in rounds) {
               expect(r.itemIds, isNotEmpty, reason: '${l.id} ${r.type}');
@@ -96,8 +103,13 @@ void main() {
                   expect(s.content.rhymesOf(w).any((x) => x.hasPicture && !x.clashesWith(w)), isTrue, reason: w.word);
                 }
               }
-              if ([GameType.pictureMatch, GameType.readAndPick, GameType.firstSound, GameType.memoryFlip, GameType.rhymeTime]
-                      .contains(r.type) &&
+              if ([
+                    GameType.pictureMatch,
+                    GameType.readAndPick,
+                    GameType.firstSound,
+                    GameType.memoryFlip,
+                    GameType.rhymeTime,
+                  ].contains(r.type) &&
                   l.kind != LessonKind.sight &&
                   r.sentences.isEmpty) {
                 expect(r.words.every((w) => w.hasPicture), isTrue, reason: '${l.id} ${r.type}');
@@ -106,7 +118,11 @@ void main() {
             for (var i = 1; i < rounds.length; i++) {
               if (rounds[i].type == rounds[i - 1].type) {
                 // allowed only when a lesson has a single eligible game
-                expect(rounds[i].type, anyOf(GameType.wordFishing, GameType.sentenceBuilder, GameType.readAndPick, GameType.traceIt), reason: l.id);
+                expect(
+                  rounds[i].type,
+                  anyOf(GameType.wordFishing, GameType.sentenceBuilder, GameType.readAndPick, GameType.traceIt),
+                  reason: l.id,
+                );
               }
             }
           }

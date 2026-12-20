@@ -59,53 +59,112 @@ class _LessonCompleteScreenState extends State<LessonCompleteScreen> with Single
       body: SceneBackground(
         theme: 'party',
         child: SafeArea(
-          child: Stack(children: [
-            Positioned.fill(child: CelebrationLayer(effect: r.stars == 3 ? Celebration.fireworks : Celebration.confetti, reduceMotion: rm)),
-            Center(
-              child: SingleChildScrollView(
-                child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  Lark(size: 140, mood: LarkMood.dance, color: widget.profile.larkColor, hat: LarkHat.values.firstWhere((h) => h.name == widget.profile.hat, orElse: () => LarkHat.none), reduceMotion: rm),
-                  AnimatedBuilder(
-                    animation: c,
-                    builder: (context, _) => Row(mainAxisSize: MainAxisSize.min, children: [
-                      for (var i = 0; i < 3; i++)
-                        Transform.scale(
-                          scale: Curves.elasticOut.transform(((c.value * 3) - i * 0.5).clamp(0.0, 1.0)),
-                          child: Icon(i < r.stars ? Icons.star_rounded : Icons.star_outline_rounded, size: 80, color: i < r.stars ? LarkColors.sunDeep : LarkColors.inkSoft.withValues(alpha: 0.35)),
-                        ),
-                    ]),
-                  ),
-                  Semantics(label: '${r.stars} stars', child: const SizedBox()),
-                  if (r.sticker != null) ...[
-                    const SizedBox(height: 10),
-                    const Text('New sticker!', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
-                    ScaleTransition(
-                      scale: CurvedAnimation(parent: c, curve: const Interval(0.5, 1, curve: Curves.elasticOut)),
-                      child: Container(
-                        padding: const EdgeInsets.all(14),
-                        decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle, boxShadow: [BoxShadow(color: LarkColors.sun.withValues(alpha: 0.6), blurRadius: 30, spreadRadius: 6)]),
-                        child: Picture(r.sticker!, size: 110),
-                      ),
-                    ),
-                  ],
-                  const SizedBox(height: 24),
-                  Row(mainAxisSize: MainAxisSize.min, children: [
-                    _Big(icon: Icons.replay_rounded, label: 'Play again', color: LarkColors.sky, onTap: () {
-                      Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => LessonScreen(profile: widget.profile, lesson: widget.lesson)));
-                    }, k: 'again'),
-                    const SizedBox(width: 18),
-                    _Big(icon: Icons.map_rounded, label: 'Back to the map', color: LarkColors.leaf, onTap: () => Navigator.of(context).pop(), k: 'to-map'),
-                    if (hasNext) ...[
-                      const SizedBox(width: 18),
-                      _Big(icon: Icons.arrow_forward_rounded, label: 'Next lesson', color: LarkColors.berry, onTap: () {
-                        Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => LessonScreen(profile: widget.profile, lesson: s.curriculum.lessons[nextIndex])));
-                      }, k: 'next'),
-                    ],
-                  ]),
-                ]),
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: CelebrationLayer(effect: r.stars == 3 ? Celebration.fireworks : Celebration.confetti, reduceMotion: rm),
               ),
-            ),
-          ]),
+              Center(
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Lark(
+                        size: 140,
+                        mood: LarkMood.dance,
+                        color: widget.profile.larkColor,
+                        hat: LarkHat.values.firstWhere((h) => h.name == widget.profile.hat, orElse: () => LarkHat.none),
+                        reduceMotion: rm,
+                      ),
+                      AnimatedBuilder(
+                        animation: c,
+                        builder: (context, _) => Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            for (var i = 0; i < 3; i++)
+                              Transform.scale(
+                                scale: Curves.elasticOut.transform(((c.value * 3) - i * 0.5).clamp(0.0, 1.0)),
+                                child: Icon(
+                                  i < r.stars ? Icons.star_rounded : Icons.star_outline_rounded,
+                                  size: 80,
+                                  color: i < r.stars ? LarkColors.sunDeep : LarkColors.inkSoft.withValues(alpha: 0.35),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                      Semantics(label: '${r.stars} stars', child: const SizedBox()),
+                      if (r.sticker != null) ...[
+                        const SizedBox(height: 10),
+                        const Text('New sticker!', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
+                        ScaleTransition(
+                          scale: CurvedAnimation(
+                            parent: c,
+                            curve: const Interval(0.5, 1, curve: Curves.elasticOut),
+                          ),
+                          child: Container(
+                            padding: const EdgeInsets.all(14),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              shape: BoxShape.circle,
+                              boxShadow: [
+                                BoxShadow(color: LarkColors.sun.withValues(alpha: 0.6), blurRadius: 30, spreadRadius: 6),
+                              ],
+                            ),
+                            child: Picture(r.sticker!, size: 110),
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 24),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _Big(
+                            icon: Icons.replay_rounded,
+                            label: 'Play again',
+                            color: LarkColors.sky,
+                            onTap: () {
+                              Navigator.of(context).pushReplacement(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => LessonScreen(profile: widget.profile, lesson: widget.lesson),
+                                ),
+                              );
+                            },
+                            k: 'again',
+                          ),
+                          const SizedBox(width: 18),
+                          _Big(
+                            icon: Icons.map_rounded,
+                            label: 'Back to the map',
+                            color: LarkColors.leaf,
+                            onTap: () => Navigator.of(context).pop(),
+                            k: 'to-map',
+                          ),
+                          if (hasNext) ...[
+                            const SizedBox(width: 18),
+                            _Big(
+                              icon: Icons.arrow_forward_rounded,
+                              label: 'Next lesson',
+                              color: LarkColors.berry,
+                              onTap: () {
+                                Navigator.of(context).pushReplacement(
+                                  MaterialPageRoute<void>(
+                                    builder: (_) =>
+                                        LessonScreen(profile: widget.profile, lesson: s.curriculum.lessons[nextIndex]),
+                                  ),
+                                );
+                              },
+                              k: 'next',
+                            ),
+                          ],
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -121,15 +180,15 @@ class _Big extends StatelessWidget {
   final String k;
   @override
   Widget build(BuildContext context) => Semantics(
-        button: true,
-        label: label,
-        child: IconButton.filled(
-          key: Key('complete-$k'),
-          tooltip: label,
-          iconSize: 46,
-          style: IconButton.styleFrom(backgroundColor: color, minimumSize: const Size(92, 92)),
-          onPressed: onTap,
-          icon: Icon(icon, color: Colors.white),
-        ),
-      );
+    button: true,
+    label: label,
+    child: IconButton.filled(
+      key: Key('complete-$k'),
+      tooltip: label,
+      iconSize: 46,
+      style: IconButton.styleFrom(backgroundColor: color, minimumSize: const Size(92, 92)),
+      onPressed: onTap,
+      icon: Icon(icon, color: Colors.white),
+    ),
+  );
 }

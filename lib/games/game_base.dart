@@ -47,8 +47,19 @@ abstract class GameState<T extends GameWidget> extends State<T> {
   int get stepCount;
 
   static const praise = [
-    'great_job', 'well_done', 'you_did_it', 'awesome', 'super', 'fantastic', 'nice_work', 'wow', 'brilliant',
-    'hooray', 'yes', 'amazing', 'you_got_it',
+    'great_job',
+    'well_done',
+    'you_did_it',
+    'awesome',
+    'super',
+    'fantastic',
+    'nice_work',
+    'wow',
+    'brilliant',
+    'hooray',
+    'yes',
+    'amazing',
+    'you_got_it',
   ];
 
   @override
@@ -160,13 +171,11 @@ class _WobbleState extends State<Wobble> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-        animation: _c,
-        builder: (context, child) => Transform.translate(
-          offset: Offset(sin(_c.value * pi * 6) * 10 * (1 - _c.value), 0),
-          child: child,
-        ),
-        child: widget.child,
-      );
+    animation: _c,
+    builder: (context, child) =>
+        Transform.translate(offset: Offset(sin(_c.value * pi * 6) * 10 * (1 - _c.value), 0), child: child),
+    child: widget.child,
+  );
 }
 
 /// Gently pulses its child (used for hints and the next lesson stone).
@@ -205,7 +214,7 @@ class _PulseState extends State<Pulse> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) => ScaleTransition(
-        scale: Tween(begin: 1.0, end: 1 + widget.scale).animate(CurvedAnimation(parent: _c, curve: Curves.easeInOut)),
-        child: widget.child,
-      );
+    scale: Tween(begin: 1.0, end: 1 + widget.scale).animate(CurvedAnimation(parent: _c, curve: Curves.easeInOut)),
+    child: widget.child,
+  );
 }
