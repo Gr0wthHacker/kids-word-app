@@ -18,11 +18,19 @@ SPEED = {"word": 0.9, "letter_name": 0.9, "letter_sound": 0.9, "grapheme_sound":
          "sentence": 0.92, "prompt": 0.92}
 VOWELS = set("æɛɪɑʌəiuoeaɔʊAIOWYɚɜ")
 
+# Kokoro's one-letter diphthong tokens come out clipped (about 0.22 s); the IPA pairs are full.
+DIPHTHONGS = {"A": "eɪ", "I": "aɪ", "O": "oʊ", "W": "aʊ", "Y": "ɔɪ"}
+
 def stressed(ph):
     """An unstressed lone vowel comes out clipped (about 0.18 s for "æ"); primary stress
-    gives a full, clear vowel."""
+    gives a full, clear vowel. A held consonant like "sss" needs more repeats to last."""
+    ph = "".join(DIPHTHONGS.get(c, c) for c in ph)
+    if len(ph) >= 2 and len(set(ph)) == 1:
+        return ph[0] * 6
     if "ˈ" in ph:
         return ph
+    if ph.endswith("ə"):
+        return ph  # "tə": keep the schwa light so the consonant leads ("t", not "tuh")
     for i, ch in enumerate(ph):
         if ch in VOWELS:
             return ph[:i] + "ˈ" + ph[i:]
