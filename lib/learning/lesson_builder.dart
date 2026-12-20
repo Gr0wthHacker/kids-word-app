@@ -160,11 +160,12 @@ class LessonBuilder {
   }
 
   bool _hasRhymes(List<Word> words) =>
-      words.any((w) => w.hasPicture && content.rhymesOf(w).any((x) => x.hasPicture && !x.clashesWith(w)));
+      words.any((w) => w.hasPicture && w.isConcrete && _rhymeGroup(w).isNotEmpty);
 
-  bool _hasOdd(List<Word> words) => words.any((w) => w.hasPicture && _rhymeGroup(w).length >= 2);
+  bool _hasOdd(List<Word> words) => words.any((w) => w.hasPicture && w.isConcrete && _rhymeGroup(w).length >= 2);
 
-  List<Word> _rhymeGroup(Word w) => content.rhymesOf(w).where((x) => x.hasPicture && !x.clashesWith(w)).toList();
+  List<Word> _rhymeGroup(Word w) =>
+      content.rhymesOf(w).where((x) => x.hasPicture && x.isConcrete && !x.clashesWith(w)).toList();
 
   RoundSpec _spec(
     GameType g,
@@ -241,9 +242,13 @@ class LessonBuilder {
         if (lesson.isLetterLesson) {
           final targets = <Word>[];
           for (final l in letterTargets) {
-            final cands =
-                content.pictureWords.where((w) => w.word.startsWith(l.letter) && w.firstSound == l.sound && w.stage <= 6).toList()
-                  ..shuffle(r);
+            // Listening games don't need easy spellings, so a letter with few early picture
+            // words (z, q) can use any clear picture that starts with its sound.
+            final all = content.pictureWords
+                .where((w) => w.word.startsWith(l.letter) && w.firstSound == l.sound && w.isConcrete)
+                .toList();
+            final early = all.where((w) => w.stage <= 6).toList();
+            final cands = (early.isNotEmpty ? early : all)..shuffle(r);
             if (cands.isNotEmpty) targets.add(cands.first);
             if (targets.length >= n) break;
           }
@@ -322,7 +327,7 @@ class LessonBuilder {
           type: g,
           seed: seed,
           younger: younger,
-          words: words((w) => w.hasPicture && _rhymeGroup(w).isNotEmpty, n),
+          words: words((w) => w.hasPicture && w.isConcrete && _rhymeGroup(w).isNotEmpty, n),
           wordPool: lesson.words,
         );
       case GameType.oddOneOut:
@@ -330,7 +335,7 @@ class LessonBuilder {
           type: g,
           seed: seed,
           younger: younger,
-          words: words((w) => w.hasPicture && _rhymeGroup(w).length >= 2, younger ? 1 : 2),
+          words: words((w) => w.hasPicture && w.isConcrete && _rhymeGroup(w).length >= 2, younger ? 1 : 2),
           wordPool: lesson.words,
         );
       case GameType.wordFishing:

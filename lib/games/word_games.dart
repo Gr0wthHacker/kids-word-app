@@ -292,7 +292,7 @@ class _SoundTrainState extends GameState<SoundTrainGame> with SingleTickerProvid
     return LayoutBuilder(
       builder: (context, c) {
         final g = target.graphemes;
-        final car = min((c.maxWidth - 140) / (g.length + 0.5) - 10, c.maxHeight * 0.2).clamp(50.0, 120.0);
+        final car = min((c.maxWidth - 24 - 8.0 * g.length) / (g.length + 1.2), c.maxHeight * 0.2).clamp(50.0, 130.0);
         final pick = min((c.maxWidth - 24.0 * 5) / options.length.clamp(1, 4), c.maxHeight * 0.3).clamp(70.0, 180.0);
         return Column(
           children: [
@@ -1221,6 +1221,7 @@ class _SentenceBuilderState extends GameState<SentenceBuilderGame> {
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 16),
               padding: const EdgeInsets.all(14),
+              width: double.infinity,
               constraints: BoxConstraints(minHeight: fs * 2.4),
               decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(24)),
               child: Wrap(

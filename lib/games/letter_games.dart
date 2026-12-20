@@ -54,14 +54,20 @@ class _BalloonPopState extends GameState<BalloonPopGame> with SingleTickerProvid
       pool: widget.spec.letterPool,
       allowLookAlikes: !widget.spec.younger,
     );
+    // Balloons rise in three lanes, evenly spaced in each lane and moving together, so they
+    // never cover each other.
+    final letters = [for (var i = 0; i < count; i++) i < needed ? target : others[i % others.length]]..shuffle(rng);
+    const lanes = 3;
+    final perLane = (count / lanes).ceil();
+    final laneSpeed = [for (var k = 0; k < lanes; k++) 0.05 + rng.nextDouble() * 0.04];
     for (var i = 0; i < count; i++) {
-      final l = i < needed ? target : others[i % others.length];
+      final lane = i % lanes, slot = i ~/ lanes;
       balloons.add(
         _Balloon(
-          l,
-          0.08 + (i / count) * 0.84 + (rng.nextDouble() - 0.5) * 0.05,
-          0.2 + rng.nextDouble() * 0.9,
-          0.05 + rng.nextDouble() * 0.05,
+          letters[i],
+          (lane + 0.5) / lanes + (rng.nextDouble() - 0.5) * 0.04,
+          0.15 + slot * (1.3 / perLane) + lane * 0.14,
+          laneSpeed[lane],
           LarkColors.tiles[i % LarkColors.tiles.length],
           rng.nextDouble() * 6,
         ),
@@ -87,7 +93,7 @@ class _BalloonPopState extends GameState<BalloonPopGame> with SingleTickerProvid
         continue;
       }
       b.y -= b.speed * dt;
-      if (b.y < -0.2) b.y = 1.1;
+      if (b.y < -0.2) b.y += 1.3;
     }
     setState(() {});
   }
@@ -135,30 +141,6 @@ class _BalloonPopState extends GameState<BalloonPopGame> with SingleTickerProvid
         final hintBalloon = _hint;
         return Stack(
           children: [
-            Positioned(
-              top: 8,
-              left: 0,
-              right: 0,
-              child: Center(
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SpeakerButton(onTap: onStepStart),
-                    const SizedBox(width: 12),
-                    // The letter to find, so the child can see it as well as hear it.
-                    LetterTile(
-                      caseOf(target.letter, widget.spec.upperFirst),
-                      key: const ValueKey('balloon-target'),
-                      size: 64,
-                      color: LarkColors.berry,
-                    ),
-                    const SizedBox(width: 12),
-                    for (var i = 0; i < needed; i++)
-                      Icon(i < popped ? Icons.circle : Icons.circle_outlined, color: LarkColors.berry, size: 22),
-                  ],
-                ),
-              ),
-            ),
             for (final b in balloons)
               if (!b.popped || b.popT < 0.35)
                 Positioned(
@@ -191,6 +173,31 @@ class _BalloonPopState extends GameState<BalloonPopGame> with SingleTickerProvid
                     ),
                   ),
                 ),
+            // The bar sits above the balloons so it is never covered.
+            Positioned(
+              top: 8,
+              left: 0,
+              right: 0,
+              child: Center(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SpeakerButton(onTap: onStepStart),
+                    const SizedBox(width: 12),
+                    // The letter to find, so the child can see it as well as hear it.
+                    LetterTile(
+                      caseOf(target.letter, widget.spec.upperFirst),
+                      key: const ValueKey('balloon-target'),
+                      size: 64,
+                      color: LarkColors.berry,
+                    ),
+                    const SizedBox(width: 12),
+                    for (var i = 0; i < needed; i++)
+                      Icon(i < popped ? Icons.circle : Icons.circle_outlined, color: LarkColors.berry, size: 22),
+                  ],
+                ),
+              ),
+            ),
           ],
         );
       },

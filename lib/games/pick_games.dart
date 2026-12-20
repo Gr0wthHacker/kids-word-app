@@ -158,7 +158,7 @@ class _RhymeTimeState extends PickGameState<RhymeTimeGame> {
   );
   @override
   List<Choice> makeChoices() {
-    final rhymes = services.content.rhymesOf(target).where((w) => w.hasPicture && !w.clashesWith(target)).toList()
+    final rhymes = services.content.rhymesOf(target).where((w) => w.hasPicture && w.isConcrete && !w.clashesWith(target)).toList()
       ..shuffle(rng);
     rhyme = rhymes.first;
     final ds = services.content
@@ -392,7 +392,7 @@ class _OddOneOutState extends PickGameState<OddOneOutGame> {
   List<String> afterCorrect() => [odd.audioId];
   @override
   List<Choice> makeChoices() {
-    final rhymes = services.content.rhymesOf(target).where((w) => w.hasPicture && !w.clashesWith(target)).toList()
+    final rhymes = services.content.rhymesOf(target).where((w) => w.hasPicture && w.isConcrete && !w.clashesWith(target)).toList()
       ..shuffle(rng);
     group = [target];
     for (final r in rhymes) {

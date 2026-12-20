@@ -66,7 +66,7 @@ class _TraceState extends GameState<TraceGame> with SingleTickerProviderStateMix
   void onStepStart() {
     final l = widget.spec.letters.first;
     say([step == 0 ? 'p_trace' : 'p_trace_lower', l.nameAudio, l.soundAudio]);
-    demo.forward(from: 0);
+    _guide();
   }
 
   Offset _toGrid(Offset local, Size box) {
@@ -75,10 +75,19 @@ class _TraceState extends GameState<TraceGame> with SingleTickerProviderStateMix
     return Offset((local.dx - dx) / scale, local.dy / scale);
   }
 
+  /// Plays the stroke guide over and over until the child puts a finger on the start dot.
+  void _guide() {
+    if (!mounted) return;
+    demo.repeat(period: const Duration(milliseconds: 1800));
+  }
+
   void _start(Offset local, Size box) {
     if (busy) return;
     final ok = tracker.start(_toGrid(local, box));
     if (ok) {
+      demo
+        ..stop()
+        ..value = 0;
       audio.sfx(Sfx.tap);
       _check();
     }
@@ -91,12 +100,14 @@ class _TraceState extends GameState<TraceGame> with SingleTickerProviderStateMix
     if (strokeDone) {
       audio.sfx(Sfx.sparkle);
       _check();
+      if (!tracker.done) _guide();
     }
     setState(() {});
   }
 
   void _check() {
     if (tracker.done) {
+      demo.stop();
       totalSlips += tracker.slips;
       final id = widget.spec.letters.first.id;
       if (step + 1 >= stepCount) {
@@ -196,9 +207,18 @@ class _TracePainter extends CustomPainter {
       final next = t.nextPoint!;
       canvas.drawCircle(next, 7, Paint()..color = LarkColors.good);
       canvas.drawCircle(next, 3, Paint()..color = Colors.white);
-      if (demo < 1 && t.index == 0 && cur.length > 1) {
-        final p = cur[((cur.length - 1) * demo).floor()];
-        canvas.drawCircle(p, 6, Paint()..color = LarkColors.sun.withValues(alpha: 0.9));
+      if (demo > 0 && demo < 1 && t.index == 0 && cur.length > 1) {
+        // The guide draws the stroke ahead of the child: a golden line growing from the start
+        // in the writing direction, with a dot at its tip.
+        final upto = ((cur.length - 1) * demo).floor();
+        final trail = Paint()
+          ..color = LarkColors.sun.withValues(alpha: 0.75)
+          ..strokeWidth = 6
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round
+          ..style = PaintingStyle.stroke;
+        if (upto > 0) canvas.drawPath(Path()..addPolygon(cur.sublist(0, upto + 1), false), trail);
+        canvas.drawCircle(cur[upto], 6.5, Paint()..color = LarkColors.sunDeep);
       }
     }
     // child's trail

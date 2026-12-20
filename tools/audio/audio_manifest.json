@@ -9227,8 +9227,8 @@
 "text": "I can see the moon and stars.",
 "kind": "sentence"
 },
-"s_90bfbcf7ca": {
-"text": "The farm has a red barn.",
+"s_42095bb761": {
+"text": "The cow is on the farm.",
 "kind": "sentence"
 },
 "s_d806ed2ce0": {
@@ -9335,10 +9335,6 @@
 "text": "Here is a cup.",
 "kind": "sentence"
 },
-"s_80c3698a45": {
-"text": "It is a fog.",
-"kind": "sentence"
-},
 "s_08b8888cdc": {
 "text": "Here is a fox.",
 "kind": "sentence"
@@ -9349,10 +9345,6 @@
 },
 "s_0c1b76d38d": {
 "text": "This is a jet.",
-"kind": "sentence"
-},
-"s_b2083f5063": {
-"text": "I see a jug.",
 "kind": "sentence"
 },
 "s_464d7146bb": {
@@ -9419,10 +9411,6 @@
 "text": "It is a lock.",
 "kind": "sentence"
 },
-"s_c361a8947c": {
-"text": "I see a path.",
-"kind": "sentence"
-},
 "s_a3371bb041": {
 "text": "Here is a pill.",
 "kind": "sentence"
@@ -9483,8 +9471,8 @@
 "text": "I see a coat.",
 "kind": "sentence"
 },
-"s_1d91a7648f": {
-"text": "Here is a corn.",
+"s_0ca63e6e73": {
+"text": "Look at the corn.",
 "kind": "sentence"
 },
 "s_c6677ba07f": {
@@ -9523,20 +9511,8 @@
 "text": "It is a game.",
 "kind": "sentence"
 },
-"s_65a7ef0614": {
-"text": "Here is a garden.",
-"kind": "sentence"
-},
 "s_5748e82bcd": {
 "text": "It is a glass.",
-"kind": "sentence"
-},
-"s_093609641f": {
-"text": "Here is a grass.",
-"kind": "sentence"
-},
-"s_e7ec9a0fc6": {
-"text": "It is a home.",
 "kind": "sentence"
 },
 "s_b2a5d6e507": {
@@ -9551,16 +9527,16 @@
 "text": "This is a kitty.",
 "kind": "sentence"
 },
-"s_0ae9079a76": {
-"text": "Here is a milk.",
+"s_72641201d4": {
+"text": "Look at the milk.",
 "kind": "sentence"
 },
 "s_0f98f0ffb0": {
 "text": "This is a nest.",
 "kind": "sentence"
 },
-"s_f97b6504eb": {
-"text": "I see a night.",
+"s_c5da726e28": {
+"text": "Look at the night.",
 "kind": "sentence"
 },
 "s_acfbd435c7": {
@@ -9571,8 +9547,8 @@
 "text": "Look at the rabbit.",
 "kind": "sentence"
 },
-"s_bf041ffb59": {
-"text": "Here is a rain.",
+"s_c932374ae2": {
+"text": "Look at the rain.",
 "kind": "sentence"
 },
 "s_4fb1ef9f00": {
@@ -9603,12 +9579,8 @@
 "text": "Look at the sled.",
 "kind": "sentence"
 },
-"s_6fda9d0846": {
-"text": "It is a snow.",
-"kind": "sentence"
-},
-"s_99aaff387b": {
-"text": "Here is a spring.",
+"s_378c985b2a": {
+"text": "Look at the snow.",
 "kind": "sentence"
 },
 "s_13562b4711": {
@@ -9627,8 +9599,8 @@
 "text": "Look at the truck.",
 "kind": "sentence"
 },
-"s_ad2f2d72a5": {
-"text": "It is a wood.",
+"s_d5859152dc": {
+"text": "Look at the wood.",
 "kind": "sentence"
 },
 "s_48a01b374e": {
@@ -9667,8 +9639,8 @@
 "text": "It is a pond.",
 "kind": "sentence"
 },
-"s_9f7bb1277c": {
-"text": "This is a sand.",
+"s_4a7740edab": {
+"text": "Look at the sand.",
 "kind": "sentence"
 },
 "s_b78ea4d4fe": {
@@ -9693,10 +9665,6 @@
 },
 "s_04bab1c332": {
 "text": "Look at the bone.",
-"kind": "sentence"
-},
-"s_ad8771714d": {
-"text": "It is a cave.",
 "kind": "sentence"
 },
 "s_ee44700fab": {
@@ -9787,16 +9755,16 @@
 "text": "This is a bean.",
 "kind": "sentence"
 },
-"s_7cba4db684": {
-"text": "Here is a beans.",
+"s_74610fc104": {
+"text": "Look at the beans.",
 "kind": "sentence"
 },
 "s_1d5fbb75b9": {
 "text": "Here is a bee.",
 "kind": "sentence"
 },
-"s_ccc4898a67": {
-"text": "It is a beef.",
+"s_45a106f50e": {
+"text": "Look at the beef.",
 "kind": "sentence"
 },
 "s_e85cc03c14": {
@@ -9831,12 +9799,8 @@
 "text": "This is a mail.",
 "kind": "sentence"
 },
-"s_b0fa583cc7": {
-"text": "Here is a meat.",
-"kind": "sentence"
-},
-"s_4df7a2639b": {
-"text": "It is a nail.",
+"s_003c1e5e0c": {
+"text": "Look at the meat.",
 "kind": "sentence"
 },
 "s_6b0c4f3022": {
@@ -9851,24 +9815,24 @@
 "text": "Here is a road.",
 "kind": "sentence"
 },
-"s_29f1b72702": {
-"text": "It is a sea.",
+"s_1fcaee05dd": {
+"text": "Look at the sea.",
 "kind": "sentence"
 },
-"s_f70b9b4cbf": {
-"text": "Here is a sky.",
+"s_52f73ebae5": {
+"text": "Look at the sky.",
 "kind": "sentence"
 },
 "s_eef7c3c4ab": {
 "text": "This is a snail.",
 "kind": "sentence"
 },
-"s_c17ccbbcbd": {
-"text": "Here is a soap.",
+"s_6dbf891ea3": {
+"text": "Look at the soap.",
 "kind": "sentence"
 },
-"s_a33bcde0ae": {
-"text": "I see a tea.",
+"s_25847da57e": {
+"text": "Look at the tea.",
 "kind": "sentence"
 },
 "s_f957a76021": {
@@ -9887,10 +9851,6 @@
 "text": "Look at the wheel.",
 "kind": "sentence"
 },
-"s_08e0d52bf3": {
-"text": "This is a barn.",
-"kind": "sentence"
-},
 "s_7f8416076d": {
 "text": "Here is a card.",
 "kind": "sentence"
@@ -9907,10 +9867,6 @@
 "text": "This is a dart.",
 "kind": "sentence"
 },
-"s_6bddbcc203": {
-"text": "Look at the fern.",
-"kind": "sentence"
-},
 "s_5d2f5a3897": {
 "text": "Look at the fork.",
 "kind": "sentence"
@@ -9921,10 +9877,6 @@
 },
 "s_1b49a33749": {
 "text": "This is a jar.",
-"kind": "sentence"
-},
-"s_c55d341d9a": {
-"text": "Here is a porch.",
 "kind": "sentence"
 },
 "s_5b522044d9": {
@@ -10047,16 +9999,12 @@
 "text": "Look at the butterfly.",
 "kind": "sentence"
 },
-"s_f472595bcb": {
-"text": "I see a button.",
-"kind": "sentence"
-},
 "s_d7de2145f4": {
 "text": "I see a cabin.",
 "kind": "sentence"
 },
-"s_fe9a206584": {
-"text": "It is a candy.",
+"s_783734a791": {
+"text": "Look at the candy.",
 "kind": "sentence"
 },
 "s_aa698fe3e4": {
@@ -10097,10 +10045,6 @@
 },
 "s_2bb4ea21fd": {
 "text": "Here is a jacket.",
-"kind": "sentence"
-},
-"s_279cdf3046": {
-"text": "Look at the jelly.",
 "kind": "sentence"
 },
 "s_726b98649b": {
@@ -10159,16 +10103,12 @@
 "text": "I see a pizza.",
 "kind": "sentence"
 },
-"s_9ca64d8a6d": {
-"text": "Look at the pocket.",
-"kind": "sentence"
-},
 "s_a2450ce651": {
 "text": "This is a pony.",
 "kind": "sentence"
 },
-"s_16d9010a3a": {
-"text": "This is a popcorn.",
+"s_0364b1c6ec": {
+"text": "Look at the popcorn.",
 "kind": "sentence"
 },
 "s_bfcac694d6": {
