@@ -11,7 +11,10 @@ import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "assets", "audio", "voice")
-VOICE = os.environ.get("LARK_VOICE", "af_heart")
+# Bun's voice: an even mix of Kokoro's af_heart and af_bella (Jack's pick, Dec 20).
+# LARK_VOICE takes one voice name or two joined by "+" for an even mix.
+VOICE_NAME = os.environ.get("LARK_VOICE", "af_heart+af_bella")
+VOICE = None
 # Jack picked af_heart at about 0.92 from a side-by-side test (Dec 2026). Slowing Kokoro much
 # further makes it sound smeared, so single words and sounds are only a touch slower.
 SPEED = {"word": 0.9, "letter_name": 0.85, "letter_sound": 0.9, "grapheme_sound": 0.9,
@@ -42,6 +45,9 @@ def _init(model, voices):
     import onnxruntime as ort  # noqa: F401
     from kokoro_onnx import Kokoro
     _k = Kokoro(model, voices)
+    global VOICE
+    parts = VOICE_NAME.split("+")
+    VOICE = parts[0] if len(parts) == 1 else sum(_k.get_voice_style(p) for p in parts) / len(parts)
 
 def trim_normalize(s, sr):
     s = np.asarray(s, dtype=np.float32)
