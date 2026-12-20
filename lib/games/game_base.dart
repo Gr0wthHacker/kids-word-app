@@ -15,7 +15,7 @@ class ItemResult {
   final Outcome outcome;
 }
 
-/// What happened, so the lesson screen can make Lark react and show effects.
+/// What happened, so the lesson screen can make Bun react and show effects.
 enum GameFeedback { correct, wrong, hint, stepDone }
 
 typedef RoundDone = void Function(List<ItemResult> results);

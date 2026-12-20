@@ -13,7 +13,7 @@ import '../../learning/curriculum.dart';
 import '../../learning/mastery.dart';
 import '../theme.dart';
 import '../widgets/effects.dart';
-import '../widgets/lark.dart';
+import '../widgets/bun.dart';
 import '../widgets/scene.dart';
 import 'lesson_complete.dart';
 
@@ -36,7 +36,7 @@ class _LessonScreenState extends State<LessonScreen> with WidgetsBindingObserver
   late final DateTime started = s.clock();
   final List<ItemResult> results = [];
   int round = 0;
-  LarkMood mood = LarkMood.idle;
+  BunMood mood = BunMood.idle;
   Celebration? effect;
   int effectSeed = 0;
   late final Random rng = s.random();
@@ -82,15 +82,15 @@ class _LessonScreenState extends State<LessonScreen> with WidgetsBindingObserver
     setState(() {
       switch (f) {
         case GameFeedback.correct:
-          mood = [LarkMood.cheer, LarkMood.dance, LarkMood.hop, LarkMood.spin][rng.nextInt(4)];
+          mood = [BunMood.cheer, BunMood.dance, BunMood.hop, BunMood.spin][rng.nextInt(4)];
           effect = Celebration.values[rng.nextInt(Celebration.values.length)];
           effectSeed++;
         case GameFeedback.wrong:
-          mood = LarkMood.think;
+          mood = BunMood.think;
         case GameFeedback.hint:
-          mood = LarkMood.point;
+          mood = BunMood.point;
         case GameFeedback.stepDone:
-          mood = LarkMood.cheer;
+          mood = BunMood.cheer;
       }
     });
   }
@@ -104,7 +104,7 @@ class _LessonScreenState extends State<LessonScreen> with WidgetsBindingObserver
       if (!mounted) return;
       setState(() {
         round++;
-        mood = LarkMood.idle;
+        mood = BunMood.idle;
       });
       return;
     }
@@ -146,14 +146,14 @@ class _LessonScreenState extends State<LessonScreen> with WidgetsBindingObserver
     final spec = rounds[round];
     final rm = s.store.settings.reduceMotion;
     final left = s.store.settings.leftHanded;
-    final lark = Lark(
+    final lark = Bun(
       size: 84,
       mood: mood,
-      color: widget.profile.larkColor,
-      hat: LarkHat.values.firstWhere((h) => h.name == widget.profile.hat, orElse: () => LarkHat.none),
+      color: widget.profile.bunColor,
+      hat: BunHat.values.firstWhere((h) => h.name == widget.profile.hat, orElse: () => BunHat.none),
       reduceMotion: rm,
       onTap: () => s.audio.voice('p_${spec.type.prompt}'),
-      semanticLabel: 'Lark. Tap to hear what to do.',
+      semanticLabel: 'Bun. Tap to hear what to do.',
     );
     return PopScope(
       canPop: false,
@@ -203,7 +203,7 @@ class _LessonScreenState extends State<LessonScreen> with WidgetsBindingObserver
                         child: KeyedSubtree(
                           key: ValueKey('round-$round'),
                           child: Padding(
-                            // Keep the game clear of Lark: beside it in landscape, above it in portrait.
+                            // Keep the game clear of Bun: beside it in landscape, above it in portrait.
                             padding: MediaQuery.sizeOf(context).width > MediaQuery.sizeOf(context).height
                                 ? EdgeInsets.only(left: left ? 90 : 8, right: left ? 8 : 90, bottom: 8)
                                 : const EdgeInsets.fromLTRB(8, 0, 8, 96),
@@ -273,7 +273,7 @@ class _QuitDialog extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Lark(size: 90, mood: LarkMood.surprised),
+            const Bun(size: 90, mood: BunMood.surprised),
             const SizedBox(height: 8),
             const Text('Stop playing?', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
             const SizedBox(height: 18),

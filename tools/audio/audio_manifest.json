@@ -10408,7 +10408,7 @@
 "kind": "prompt"
 },
 "p_welcome": {
-"text": "Hi! I'm Lark. Let's learn to read together!",
+"text": "Hi! I'm Bun. Let's learn to read together!",
 "kind": "prompt"
 },
 "p_pick_profile": {
@@ -10424,7 +10424,7 @@
 "kind": "prompt"
 },
 "p_lark_nest": {
-"text": "This is my nest! Use your stars to pick a hat for me.",
+"text": "This is my cozy home! Use your stars to pick a hat for me.",
 "kind": "prompt"
 },
 "p_time_up": {
@@ -10457,6 +10457,10 @@
 },
 "p_show_me": {
 "text": "Look! Tap here.",
+"kind": "prompt"
+},
+"p_as_in": {
+"text": "as in",
 "kind": "prompt"
 },
 "p_find_the": {

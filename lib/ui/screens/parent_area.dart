@@ -106,7 +106,7 @@ class _ParentAreaState extends State<ParentArea> {
             ),
             SwitchListTile(
               title: const Text('Left-handed layout'),
-              subtitle: const Text('Moves Lark to the left side during games'),
+              subtitle: const Text('Moves Bun to the left side during games'),
               value: set.leftHanded,
               onChanged: (v) {
                 set.leftHanded = v;

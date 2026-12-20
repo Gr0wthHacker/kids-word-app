@@ -18,16 +18,16 @@ class LarkColors {
   static const good = Color(0xFF22A45D);
   static const hint = Color(0xFFFFE066);
 
-  /// Lark body colors the child can pick.
-  static const larkBodies = [
-    Color(0xFFFFB547),
-    Color(0xFF6CC4FF),
-    Color(0xFFFF8FB1),
-    Color(0xFF7ED87E),
-    Color(0xFFB39DFF),
-    Color(0xFFFF8A65),
-    Color(0xFF4DD0C8),
-    Color(0xFFF7E26B),
+  /// Fur colors the child can pick for Bun (soft pastels; the first is the default).
+  static const bunFurs = [
+    Color(0xFFFFE6D8),
+    Color(0xFFFFD9A8),
+    Color(0xFFFFD0DE),
+    Color(0xFFE3D6FF),
+    Color(0xFFCDEFD8),
+    Color(0xFFCFE8FF),
+    Color(0xFFE4E1EA),
+    Color(0xFFE8C9A8),
   ];
 
   /// Tile colors cycle for letter tiles and cards.

@@ -23,7 +23,7 @@ class _LetterSoundsState extends PickGameState<LetterSoundsGame> {
   @override
   List<String> promptClips() => [if (sayInstruction) 'p_letter_sounds', target.soundAudio];
   @override
-  List<String> afterCorrect() => [target.nameAudio, 'p_this_letter_says', target.soundAudio];
+  List<String> afterCorrect() => [target.nameAudio, 'p_this_letter_says', target.soundAudio, 'p_as_in', target.keywordAudio];
   @override
   List<Choice> makeChoices() {
     final ds = services.content.letterDistractors(

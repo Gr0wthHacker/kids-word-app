@@ -12,8 +12,21 @@ import numpy as np
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "assets", "audio", "voice")
 VOICE = "af_heart"
-SPEED = {"word": 0.82, "letter_name": 0.85, "letter_sound": 0.8, "grapheme_sound": 0.8,
-         "sentence": 0.86, "prompt": 0.92}
+# Jack picked af_heart at about 0.92 from a side-by-side test (Dec 2026). Slowing Kokoro much
+# further makes it sound smeared, so single words and sounds are only a touch slower.
+SPEED = {"word": 0.9, "letter_name": 0.9, "letter_sound": 0.9, "grapheme_sound": 0.9,
+         "sentence": 0.92, "prompt": 0.92}
+VOWELS = set("æɛɪɑʌəiuoeaɔʊAIOWYɚɜ")
+
+def stressed(ph):
+    """An unstressed lone vowel comes out clipped (about 0.18 s for "æ"); primary stress
+    gives a full, clear vowel."""
+    if "ˈ" in ph:
+        return ph
+    for i, ch in enumerate(ph):
+        if ch in VOWELS:
+            return ph[:i] + "ˈ" + ph[i:]
+    return ph
 
 _k = None
 def _init(model, voices):
@@ -45,7 +58,7 @@ def make(item):
         return cid, "skip", 0.0
     kind = spec.get("kind", "word")
     if "phonemes" in spec:
-        s, sr = _k.create(spec["phonemes"], voice=VOICE, speed=SPEED[kind], lang="en-us", is_phonemes=True)
+        s, sr = _k.create(stressed(spec["phonemes"]), voice=VOICE, speed=SPEED[kind], lang="en-us", is_phonemes=True)
     else:
         text = spec["text"]
         if kind == "word" and not text.endswith((".", "!", "?")):
@@ -54,8 +67,8 @@ def make(item):
     s = trim_normalize(s, sr)
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as t:
         sf.write(t.name, s, sr)
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", t.name, "-ac", "1", "-ar", "22050",
-                        "-c:a", "libvorbis", "-q:a", "2", dst], check=True)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", t.name, "-ac", "1", "-ar", "24000",
+                        "-c:a", "libvorbis", "-q:a", "4", dst], check=True)
         os.unlink(t.name)
     return cid, "ok", len(s) / sr
 
@@ -71,7 +84,7 @@ def main():
     if a.only:
         keep = set(a.only.split(","))
         items = [i for i in items if i[0] in keep]
-    os.environ.setdefault("OMP_NUM_THREADS", "2")
+    os.environ.setdefault("OMP_NUM_THREADS", "1")
     done = 0
     with ProcessPoolExecutor(a.workers, initializer=_init, initargs=(a.model, a.voices)) as ex:
         for cid, status, dur in ex.map(make, items, chunksize=8):

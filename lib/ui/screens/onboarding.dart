@@ -4,7 +4,7 @@ import '../../app_services.dart';
 import '../../data/profile.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
-import '../widgets/lark.dart';
+import '../widgets/bun.dart';
 import '../widgets/scene.dart';
 
 /// Animal avatars. Shown as bundled pictures so they look the same on every phone.
@@ -60,7 +60,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
                 constraints: const BoxConstraints(maxWidth: 560),
                 child: Column(
                   children: [
-                    const Lark(size: 120, mood: LarkMood.wave),
+                    const Bun(size: 120, mood: BunMood.wave),
                     Text(
                       widget.firstRun ? 'Welcome to Letterlark!' : 'Add a reader',
                       style: Theme.of(context).textTheme.headlineMedium,

@@ -56,7 +56,7 @@ class ChildProfile {
     this.spentStars = 0,
     List<String>? hats,
     this.hat,
-    this.larkColor = 0,
+    this.bunColor = 0,
     Map<String, int>? minutesByDay,
     this.unlockAll = false,
     this.introSeen = false,
@@ -87,7 +87,7 @@ class ChildProfile {
     spentStars: (j['spent'] as num?)?.toInt() ?? 0,
     hats: List<String>.from(j['hats'] as List? ?? const []),
     hat: j['hat'] as String?,
-    larkColor: (j['larkColor'] as num?)?.toInt() ?? 0,
+    bunColor: (j['larkColor'] as num?)?.toInt() ?? 0,
     minutesByDay: ((j['minutes'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, (v as num).toInt())),
     unlockAll: j['unlockAll'] as bool? ?? false,
     introSeen: j['introSeen'] as bool? ?? false,
@@ -111,7 +111,7 @@ class ChildProfile {
   int spentStars;
   final List<String> hats;
   String? hat;
-  int larkColor;
+  int bunColor;
 
   /// Minutes played per epoch day (as string key).
   final Map<String, int> minutesByDay;
@@ -150,7 +150,7 @@ class ChildProfile {
     'spent': spentStars,
     'hats': hats,
     'hat': hat,
-    'larkColor': larkColor,
+    'larkColor': bunColor,
     'minutes': minutesByDay,
     'unlockAll': unlockAll,
     'introSeen': introSeen,

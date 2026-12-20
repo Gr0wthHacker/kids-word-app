@@ -4,22 +4,22 @@ import '../../app_services.dart';
 import '../../audio/audio_service.dart';
 import '../../data/profile.dart';
 import '../theme.dart';
-import '../widgets/lark.dart';
+import '../widgets/bun.dart';
 import '../widgets/scene.dart';
 
 /// Hats cost stars. Colors are free.
-const Map<LarkHat, int> kHatPrices = {
-  LarkHat.party: 3,
-  LarkHat.cap: 5,
-  LarkHat.flower: 5,
-  LarkHat.bow: 6,
-  LarkHat.beanie: 8,
-  LarkHat.headphones: 10,
-  LarkHat.chef: 12,
-  LarkHat.crown: 15,
-  LarkHat.topHat: 18,
-  LarkHat.wizard: 22,
-  LarkHat.pirate: 25,
+const Map<BunHat, int> kHatPrices = {
+  BunHat.party: 3,
+  BunHat.cap: 5,
+  BunHat.flower: 5,
+  BunHat.bow: 6,
+  BunHat.beanie: 8,
+  BunHat.headphones: 10,
+  BunHat.chef: 12,
+  BunHat.crown: 15,
+  BunHat.topHat: 18,
+  BunHat.wizard: 22,
+  BunHat.pirate: 25,
 };
 
 class NestScreen extends StatefulWidget {
@@ -32,7 +32,7 @@ class NestScreen extends StatefulWidget {
 class _NestScreenState extends State<NestScreen> {
   late final AppServices s = AppScope.read(context);
   ChildProfile get p => widget.profile;
-  LarkMood mood = LarkMood.wave;
+  BunMood mood = BunMood.wave;
 
   @override
   void initState() {
@@ -40,14 +40,14 @@ class _NestScreenState extends State<NestScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) => s.audio.voice('p_lark_nest'));
   }
 
-  LarkHat get current => LarkHat.values.firstWhere((h) => h.name == p.hat, orElse: () => LarkHat.none);
+  BunHat get current => BunHat.values.firstWhere((h) => h.name == p.hat, orElse: () => BunHat.none);
 
-  void _tapHat(LarkHat h) {
-    final owned = h == LarkHat.none || p.hats.contains(h.name);
+  void _tapHat(BunHat h) {
+    final owned = h == BunHat.none || p.hats.contains(h.name);
     if (owned) {
       setState(() {
-        p.hat = h == LarkHat.none ? null : h.name;
-        mood = LarkMood.spin;
+        p.hat = h == BunHat.none ? null : h.name;
+        mood = BunMood.spin;
       });
       s.audio.sfx(Sfx.sparkle);
       s.store.save();
@@ -59,7 +59,7 @@ class _NestScreenState extends State<NestScreen> {
         p.spentStars += price;
         p.hats.add(h.name);
         p.hat = h.name;
-        mood = LarkMood.cheer;
+        mood = BunMood.cheer;
       });
       s.audio.sfx(Sfx.unlock);
       s.audio.voice('p_hooray');
@@ -67,7 +67,7 @@ class _NestScreenState extends State<NestScreen> {
     } else {
       s.audio.sfx(Sfx.boing);
       s.audio.voice('p_keep_going');
-      setState(() => mood = LarkMood.think);
+      setState(() => mood = BunMood.think);
     }
   }
 
@@ -101,10 +101,10 @@ class _NestScreenState extends State<NestScreen> {
               Expanded(
                 flex: 3,
                 child: Center(
-                  child: Lark(
+                  child: Bun(
                     size: 200,
                     mood: mood,
-                    color: p.larkColor,
+                    color: p.bunColor,
                     hat: current,
                     reduceMotion: s.store.settings.reduceMotion,
                   ),
@@ -116,18 +116,18 @@ class _NestScreenState extends State<NestScreen> {
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   children: [
-                    for (var i = 0; i < LarkColors.larkBodies.length; i++)
+                    for (var i = 0; i < LarkColors.bunFurs.length; i++)
                       Padding(
                         padding: const EdgeInsets.all(6),
                         child: Semantics(
                           button: true,
-                          selected: p.larkColor == i,
+                          selected: p.bunColor == i,
                           label: 'Color ${i + 1}',
                           child: GestureDetector(
                             onTap: () {
                               setState(() {
-                                p.larkColor = i;
-                                mood = LarkMood.dance;
+                                p.bunColor = i;
+                                mood = BunMood.dance;
                               });
                               s.audio.sfx(Sfx.pop);
                               s.store.save();
@@ -135,9 +135,9 @@ class _NestScreenState extends State<NestScreen> {
                             child: Container(
                               width: 56,
                               decoration: BoxDecoration(
-                                color: LarkColors.larkBodies[i],
+                                color: LarkColors.bunFurs[i],
                                 shape: BoxShape.circle,
-                                border: Border.all(color: p.larkColor == i ? LarkColors.ink : Colors.white, width: 4),
+                                border: Border.all(color: p.bunColor == i ? LarkColors.ink : Colors.white, width: 4),
                               ),
                             ),
                           ),
@@ -154,10 +154,10 @@ class _NestScreenState extends State<NestScreen> {
                   mainAxisSpacing: 12,
                   crossAxisSpacing: 12,
                   children: [
-                    for (final h in LarkHat.values)
+                    for (final h in BunHat.values)
                       Semantics(
                         button: true,
-                        label: h == LarkHat.none
+                        label: h == BunHat.none
                             ? 'No hat'
                             : (p.hats.contains(h.name) ? 'Hat' : 'Hat for ${kHatPrices[h]} stars'),
                         child: GestureDetector(
@@ -173,10 +173,10 @@ class _NestScreenState extends State<NestScreen> {
                               children: [
                                 Center(
                                   child: IgnorePointer(
-                                    child: Lark(size: 70, hat: h, color: p.larkColor, reduceMotion: true),
+                                    child: Bun(size: 70, hat: h, color: p.bunColor, reduceMotion: true),
                                   ),
                                 ),
-                                if (h != LarkHat.none && !p.hats.contains(h.name))
+                                if (h != BunHat.none && !p.hats.contains(h.name))
                                   Positioned(
                                     right: 6,
                                     bottom: 6,

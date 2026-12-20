@@ -8,7 +8,7 @@ import '../../learning/progress.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/effects.dart';
-import '../widgets/lark.dart';
+import '../widgets/bun.dart';
 import '../widgets/scene.dart';
 import '../../learning/mastery.dart';
 import 'lesson_screen.dart';
@@ -85,11 +85,11 @@ class _LessonCompleteScreenState extends State<LessonCompleteScreen> with Single
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Lark(
+                      Bun(
                         size: 140,
-                        mood: LarkMood.dance,
-                        color: widget.profile.larkColor,
-                        hat: LarkHat.values.firstWhere((h) => h.name == widget.profile.hat, orElse: () => LarkHat.none),
+                        mood: BunMood.dance,
+                        color: widget.profile.bunColor,
+                        hat: BunHat.values.firstWhere((h) => h.name == widget.profile.hat, orElse: () => BunHat.none),
                         reduceMotion: rm,
                       ),
                       AnimatedBuilder(

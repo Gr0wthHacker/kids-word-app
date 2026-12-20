@@ -23,7 +23,7 @@ import 'package:letterlark/ui/screens/map_screen.dart';
 import 'package:letterlark/ui/screens/parent_area.dart';
 import 'package:letterlark/ui/screens/sticker_book.dart';
 import 'package:letterlark/ui/theme.dart';
-import 'package:letterlark/ui/widgets/lark.dart';
+import 'package:letterlark/ui/widgets/bun.dart';
 import 'package:letterlark/ui/widgets/scene.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -78,7 +78,7 @@ Widget frame(AppServices s, Widget child) => AppScope(
 
 ChildProfile demoProfile(AppServices s) {
   final p = ChildProfile(id: 'demo', name: 'Mia', avatar: '🦊', ageBand: AgeBand.older);
-  p.larkColor = 0;
+  p.bunColor = 0;
   p.hat = 'party';
   final r = Random(4);
   for (final l in s.curriculum.lessons.take(23)) {
@@ -261,7 +261,7 @@ void main() {
             const Positioned(
               left: 40,
               top: 70,
-              child: Lark(size: 300, mood: LarkMood.cheer, reduceMotion: true, hat: LarkHat.party),
+              child: Bun(size: 300, mood: BunMood.cheer, reduceMotion: true, hat: BunHat.party),
             ),
             Positioned(
               left: 390,
@@ -320,7 +320,7 @@ void main() {
             ),
           ),
           alignment: Alignment.center,
-          child: const Lark(size: 360, mood: LarkMood.idle, reduceMotion: true),
+          child: const Bun(size: 360, mood: BunMood.idle, reduceMotion: true),
         ),
       ),
     );
@@ -332,7 +332,7 @@ void main() {
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.resetPhysicalSize);
     final s = (await t.runAsync(makeServices))!;
-    await t.pumpWidget(frame(s, const Center(child: Lark(size: 230, mood: LarkMood.idle, reduceMotion: true))));
+    await t.pumpWidget(frame(s, const Center(child: Bun(size: 230, mood: BunMood.idle, reduceMotion: true))));
     await shoot(t, 'icon_foreground_432', ms: 300);
   });
 }
