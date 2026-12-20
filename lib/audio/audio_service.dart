@@ -54,6 +54,12 @@ class PlayersAudioService extends AudioService {
     AudioCache.instance.prefix = 'assets/';
     _quiet(_voice.setReleaseMode(ReleaseMode.stop));
     _quiet(_music.setReleaseMode(ReleaseMode.loop));
+    // The app never reads playback position. The default updater asks for a new frame on
+    // every frame while anything plays, which with looping music keeps the screen redrawing
+    // and the battery draining.
+    for (final p in [_voice, _music, ..._fxPool]) {
+      p.positionUpdater = null;
+    }
     for (final p in _fxPool) {
       _quiet(p.setPlayerMode(PlayerMode.lowLatency));
       _quiet(p.setReleaseMode(ReleaseMode.stop));
