@@ -10403,6 +10403,18 @@
 "text": "as in",
 "kind": "prompt"
 },
+"p_trace_pick": {
+"text": "Pick a letter to trace!",
+"kind": "prompt"
+},
+"p_trace_word": {
+"text": "Now trace the word",
+"kind": "prompt"
+},
+"p_trace_done": {
+"text": "You traced it! Pick another letter.",
+"kind": "prompt"
+},
 "p_find_the": {
 "text": "Find the",
 "kind": "prompt"

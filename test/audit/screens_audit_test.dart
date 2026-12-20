@@ -14,6 +14,7 @@ import 'package:letterlark/ui/screens/onboarding.dart';
 import 'package:letterlark/ui/screens/parent_area.dart';
 import 'package:letterlark/ui/screens/sticker_book.dart';
 import 'package:letterlark/ui/screens/time_up.dart';
+import 'package:letterlark/ui/screens/tracing_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers.dart';
@@ -76,4 +77,34 @@ void main() {
     );
     await shoot(t, 's8_complete');
   });
+
+  for (final size in const [Size(1080, 1920), Size(1920, 1080), Size(1600, 2560)]) {
+    testWidgets('tracing ${size.width.toInt()}x${size.height.toInt()}', (t) async {
+      t.view.physicalSize = size;
+      t.view.devicePixelRatio = size.width == 1600 ? 2 : 2.6;
+      addTearDown(t.view.resetPhysicalSize);
+      final s = (await t.runAsync(makeServices))!;
+      final p = demoProfile(s)..tracedLetters.addAll(['a', 'b', 'c', 'm', 's']);
+      s.store.profiles.add(p);
+      final tag = '${size.width.toInt()}';
+      await t.pumpWidget(frame(s, TracingScreen(profile: p)));
+      await shoot(t, 't_${tag}_1_grid');
+      await t.pumpWidget(frame(s, TracePracticeScreen(profile: p, letter: s.content.letter('g'))));
+      await shoot(t, 't_${tag}_2_big', ms: 1500);
+      final st = t.state<TracePracticeScreenState>(find.byType(TracePracticeScreen));
+      st.debugTraceCurrent();
+      await shoot(t, 't_${tag}_3_small', ms: 1500);
+      st.debugTraceCurrent();
+      await shoot(t, 't_${tag}_4_word', ms: 1500);
+      st.debugTraceCurrent();
+      await shoot(t, 't_${tag}_5_word_mid', ms: 1200);
+      while (st.stage != 3) {
+        st.debugTraceCurrent();
+        await t.pump(const Duration(milliseconds: 800));
+      }
+      await shoot(t, 't_${tag}_6_done', ms: 1500);
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 2));
+    });
+  }
 }

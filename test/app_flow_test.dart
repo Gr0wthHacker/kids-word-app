@@ -9,6 +9,7 @@ import 'package:letterlark/ui/screens/lesson_screen.dart';
 import 'package:letterlark/ui/screens/map_screen.dart';
 import 'package:letterlark/ui/screens/parent_area.dart';
 import 'package:letterlark/ui/screens/time_up.dart';
+import 'package:letterlark/ui/screens/tracing_screen.dart';
 import 'package:letterlark/ui/widgets/parent_gate.dart';
 
 import 'helpers.dart';
@@ -130,6 +131,27 @@ void main() {
     await t.tap(find.byKey(Key('stone-${s.curriculum.lessons.first.id}')));
     await settle(t, 1000);
     expect(find.byType(TimeUpScreen), findsOneWidget);
+  });
+
+  testWidgets('the map opens the Tracing corner, and the daily limit covers it too', (t) async {
+    final s = (await t.runAsync(makeServices))!;
+    final p = await s.store.addProfile(name: 'Lee', avatar: '🐸', ageBand: AgeBand.younger);
+    await t.pumpWidget(LetterlarkApp(services: s));
+    await settle(t);
+    await t.tap(find.byKey(Key('profile-${p.id}')));
+    await settle(t, 1500);
+    await t.tap(find.byKey(const Key('tracing-button')));
+    await settle(t, 1000);
+    expect(find.byType(TracingScreen), findsOneWidget);
+    expect(t.takeException(), isNull);
+    await t.tap(find.byKey(const Key('tracing-back')));
+    await settle(t, 800);
+    p.settings.dailyLimitMinutes = 10;
+    p.addMinutes(epochToday(s), 12);
+    await t.tap(find.byKey(const Key('tracing-button')));
+    await settle(t, 1000);
+    expect(find.byType(TimeUpScreen), findsOneWidget);
+    expect(find.byType(TracingScreen), findsNothing);
   });
 
   testWidgets('corrupted saved data falls back to the backup copy', (t) async {

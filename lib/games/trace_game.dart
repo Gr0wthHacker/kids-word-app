@@ -1,9 +1,11 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../audio/audio_service.dart';
 import '../learning/mastery.dart';
 import '../tracing/letter_strokes.dart';
-import '../ui/theme.dart';
+import '../tracing/letter_tracer.dart';
 import 'game_base.dart';
 
 /// Trace It: trace the big then the small letter along dotted strokes.
@@ -139,9 +141,8 @@ class _TraceState extends GameState<TraceGame> with SingleTickerProviderStateMix
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, c) {
-        final h = c.maxHeight * 0.86;
-        final w = h * Strokes.width / Strokes.height;
-        final box = Size(w.clamp(0, c.maxWidth), h);
+        final k = min(c.maxHeight * 0.86 / Strokes.height, c.maxWidth / Strokes.width);
+        final box = Size(Strokes.width * k, Strokes.height * k);
         return Center(
           child: Semantics(
             label: 'Trace the letter ${glyphs[step]}',
@@ -152,7 +153,7 @@ class _TraceState extends GameState<TraceGame> with SingleTickerProviderStateMix
               onTapDown: (d) => _start(d.localPosition, box),
               child: AnimatedBuilder(
                 animation: demo,
-                builder: (context, _) => CustomPaint(size: box, painter: _TracePainter(tracker, demo.value)),
+                builder: (context, _) => CustomPaint(size: box, painter: TracePainter(tracker, demo.value)),
               ),
             ),
           ),
@@ -162,83 +163,3 @@ class _TraceState extends GameState<TraceGame> with SingleTickerProviderStateMix
   }
 }
 
-class _TracePainter extends CustomPainter {
-  _TracePainter(this.t, this.demo);
-  final TraceTracker t;
-  final double demo;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final scale = size.height / Strokes.height;
-    canvas.save();
-    canvas.translate((size.width - Strokes.width * scale) / 2, 0);
-    canvas.scale(scale);
-
-    // writing lines
-    final guide = Paint()
-      ..color = LarkColors.sky.withValues(alpha: 0.35)
-      ..strokeWidth = 1.2;
-    for (final y in [10.0, 45.0, 95.0]) {
-      canvas.drawLine(Offset(-5, y), Offset(105, y), guide);
-    }
-
-    // full letter, thick and pale
-    final pale = Paint()
-      ..color = const Color(0xFFE9E1D3)
-      ..strokeWidth = 16
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round
-      ..style = PaintingStyle.stroke;
-    for (final s in t.strokes) {
-      if (s.length == 1) {
-        canvas.drawCircle(s.first, 8, Paint()..color = const Color(0xFFE9E1D3));
-      } else {
-        canvas.drawPath(Path()..addPolygon(s, false), pale);
-      }
-    }
-    // dotted center line of the current stroke
-    if (!t.done) {
-      final dots = Paint()..color = LarkColors.inkSoft.withValues(alpha: 0.6);
-      final cur = t.current;
-      for (var i = t.index; i < cur.length; i += 3) {
-        canvas.drawCircle(cur[i], 1.4, dots);
-      }
-      // start dot and demo dot
-      final next = t.nextPoint!;
-      canvas.drawCircle(next, 7, Paint()..color = LarkColors.good);
-      canvas.drawCircle(next, 3, Paint()..color = Colors.white);
-      if (demo > 0 && demo < 1 && t.index == 0 && cur.length > 1) {
-        // The guide draws the stroke ahead of the child: a golden line growing from the start
-        // in the writing direction, with a dot at its tip.
-        final upto = ((cur.length - 1) * demo).floor();
-        final trail = Paint()
-          ..color = LarkColors.sun.withValues(alpha: 0.75)
-          ..strokeWidth = 6
-          ..strokeCap = StrokeCap.round
-          ..strokeJoin = StrokeJoin.round
-          ..style = PaintingStyle.stroke;
-        if (upto > 0) canvas.drawPath(Path()..addPolygon(cur.sublist(0, upto + 1), false), trail);
-        canvas.drawCircle(cur[upto], 6.5, Paint()..color = LarkColors.sunDeep);
-      }
-    }
-    // child's trail
-    final ink = Paint()
-      ..shader = const LinearGradient(colors: [LarkColors.berry, LarkColors.plum])
-          .createShader(const Rect.fromLTWH(0, 0, 100, 120))
-      ..strokeWidth = 12
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round
-      ..style = PaintingStyle.stroke;
-    for (final tr in t.trails) {
-      if (tr.length == 1) {
-        canvas.drawCircle(tr.first, 7, Paint()..color = LarkColors.berry);
-      } else {
-        canvas.drawPath(Path()..addPolygon(tr, false), ink);
-      }
-    }
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(covariant _TracePainter old) => true;
-}

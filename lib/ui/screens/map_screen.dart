@@ -16,6 +16,7 @@ import 'lesson_screen.dart';
 import 'nest_screen.dart';
 import 'parent_area.dart';
 import 'sticker_book.dart';
+import 'tracing_screen.dart';
 import 'time_up.dart';
 
 /// The world map: a winding path of lesson stones through six worlds.
@@ -128,6 +129,15 @@ class _MapScreenState extends State<MapScreen> {
                 await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => StickerBookScreen(profile: p)));
                 if (mounted) setState(() {});
               },
+              onTracing: () async {
+                final limit = p.settings.dailyLimitMinutes;
+                if (limit > 0 && p.minutesOn(epochDay(s.clock())) >= limit) {
+                  await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const TimeUpScreen()));
+                  return;
+                }
+                await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TracingScreen(profile: p)));
+                if (mounted) setState(() {});
+              },
               onNest: () async {
                 await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => NestScreen(profile: p)));
                 if (mounted) setState(() {});
@@ -208,17 +218,18 @@ class _TopBar extends StatelessWidget {
     required this.onStickers,
     required this.onNest,
     required this.onParent,
+    required this.onTracing,
   });
   final ChildProfile profile;
-  final VoidCallback onHome, onStickers, onNest, onParent;
+  final VoidCallback onHome, onStickers, onNest, onParent, onTracing;
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, c) {
         final compact = c.maxWidth < 520;
-        final side = compact ? 46.0 : 56.0;
+        final side = compact ? 44.0 : 56.0;
         Widget btn(IconData icon, String label, VoidCallback onTap, {Key? key, Color color = LarkColors.skyDeep}) => Padding(
-          padding: EdgeInsets.symmetric(horizontal: compact ? 2 : 4),
+          padding: EdgeInsets.symmetric(horizontal: compact ? 1 : 4),
           child: IconButton.filled(
             key: key,
             tooltip: label,
@@ -253,6 +264,7 @@ class _TopBar extends StatelessWidget {
                 style: TextStyle(fontSize: compact ? 19 : 22, fontWeight: FontWeight.w700),
               ),
               const Spacer(),
+              btn(Icons.draw_rounded, 'Tracing', onTracing, key: const Key('tracing-button'), color: LarkColors.leafDeep),
               btn(
                 Icons.auto_awesome_rounded,
                 'Sticker book',
@@ -260,7 +272,7 @@ class _TopBar extends StatelessWidget {
                 key: const Key('stickers-button'),
                 color: LarkColors.berry,
               ),
-              btn(Icons.egg_rounded, "Lark's nest", onNest, key: const Key('nest-button'), color: LarkColors.sunDeep),
+              btn(Icons.cottage_rounded, "Bun's home", onNest, key: const Key('nest-button'), color: LarkColors.sunDeep),
               btn(Icons.settings_rounded, 'Grown-ups', onParent, key: const Key('map-parent-button'), color: LarkColors.inkSoft),
             ],
           ),

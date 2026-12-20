@@ -61,7 +61,9 @@ class ChildProfile {
     this.unlockAll = false,
     this.introSeen = false,
     Set<String>? seenGames,
+    Set<String>? tracedLetters,
   }) : seenGames = seenGames ?? {},
+       tracedLetters = tracedLetters ?? {},
        settings = settings ?? ChildSettings(),
        mastery = mastery ?? MasteryBook(),
        lessonStars = lessonStars ?? {},
@@ -92,6 +94,7 @@ class ChildProfile {
     unlockAll: j['unlockAll'] as bool? ?? false,
     introSeen: j['introSeen'] as bool? ?? false,
     seenGames: {...List<String>.from(j['seenGames'] as List? ?? const [])},
+    tracedLetters: {...List<String>.from(j['traced'] as List? ?? const [])},
   );
 
   final String id;
@@ -120,6 +123,9 @@ class ChildProfile {
 
   /// Game types this child has played; the first round of a new one starts with a demo.
   final Set<String> seenGames;
+
+  /// Letters finished in the Tracing corner (big, small and a word).
+  final Set<String> tracedLetters;
 
   bool get younger => ageBand == AgeBand.younger;
   int get totalStars => lessonStars.values.fold(0, (a, b) => a + b);
@@ -155,6 +161,7 @@ class ChildProfile {
     'unlockAll': unlockAll,
     'introSeen': introSeen,
     'seenGames': seenGames.toList()..sort(),
+    'traced': tracedLetters.toList()..sort(),
   };
 }
 
