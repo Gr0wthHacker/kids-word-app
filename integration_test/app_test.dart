@@ -52,10 +52,16 @@ void main() {
 
     // First run: create a reader.
     await t.enterText(find.byKey(const Key('name-field')), 'Mia');
+    await t.testTextInput.receiveAction(TextInputAction.done);
+    FocusManager.instance.primaryFocus?.unfocus();
+    await settle(t, 800);
+    await t.ensureVisible(find.byKey(const Key('age-older')));
     await t.tap(find.byKey(const Key('age-older')));
     await t.pump();
+    await t.ensureVisible(find.byKey(const Key('create-profile')));
+    await settle(t, 300);
     await t.tap(find.byKey(const Key('create-profile')));
-    await settle(t, 2500);
+    await settle(t, 3000);
     expect(find.byType(MapScreen), findsOneWidget);
 
     // Play the first lesson to the end.
