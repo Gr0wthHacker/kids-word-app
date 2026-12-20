@@ -87,8 +87,9 @@ void main() {
     expect(find.byType(MapScreen), findsOneWidget);
 
     // "Restart": new services read the saved data from disk.
-    s.audio.dispose();
+    // Unmounting the app disposes its audio, as closing the app does.
     await t.pumpWidget(const SizedBox());
+    await settle(t, 500);
     s = await realServices();
     await t.pumpWidget(LetterlarkApp(services: s));
     await settle(t, 2000);

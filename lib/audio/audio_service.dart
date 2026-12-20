@@ -52,18 +52,25 @@ abstract class AudioService {
 class PlayersAudioService extends AudioService {
   PlayersAudioService() {
     AudioCache.instance.prefix = 'assets/';
-    _voice.setReleaseMode(ReleaseMode.stop);
-    _music.setReleaseMode(ReleaseMode.loop);
-    for (var i = 0; i < _fxPool.length; i++) {
-      _fxPool[i].setPlayerMode(PlayerMode.lowLatency);
-      _fxPool[i].setReleaseMode(ReleaseMode.stop);
+    _quiet(_voice.setReleaseMode(ReleaseMode.stop));
+    _quiet(_music.setReleaseMode(ReleaseMode.loop));
+    for (final p in _fxPool) {
+      _quiet(p.setPlayerMode(PlayerMode.lowLatency));
+      _quiet(p.setReleaseMode(ReleaseMode.stop));
     }
     _voice.onPlayerComplete.listen((_) => _finishVoice());
   }
 
-  final AudioPlayer _voice = AudioPlayer(playerId: 'voice');
-  final AudioPlayer _music = AudioPlayer(playerId: 'music');
-  final List<AudioPlayer> _fxPool = List.generate(4, (i) => AudioPlayer(playerId: 'fx$i'));
+  // Each service gets its own players (default unique ids), so a second instance never
+  // shares a native player with one that is being disposed.
+  final AudioPlayer _voice = AudioPlayer();
+  final AudioPlayer _music = AudioPlayer();
+  final List<AudioPlayer> _fxPool = List.generate(4, (_) => AudioPlayer());
+  bool _disposed = false;
+
+  static void _quiet(Future<void> f) {
+    f.catchError((Object e) => debugPrint('audio: $e'));
+  }
   int _fxNext = 0;
   Completer<void>? _voiceDone;
   bool _musicPlaying = false;
@@ -77,6 +84,7 @@ class PlayersAudioService extends AudioService {
   @override
   Future<void> voice(String id) async {
     _finishVoice();
+    if (_disposed) return;
     final done = Completer<void>();
     _voiceDone = done;
     try {
@@ -94,6 +102,7 @@ class PlayersAudioService extends AudioService {
   @override
   Future<void> stopVoiceImpl() async {
     _finishVoice();
+    if (_disposed) return;
     try {
       await _voice.stop();
     } catch (_) {}
@@ -101,7 +110,7 @@ class PlayersAudioService extends AudioService {
 
   @override
   void sfx(Sfx s) {
-    if (effectsVolume <= 0) return;
+    if (_disposed || effectsVolume <= 0) return;
     final p = _fxPool[_fxNext];
     _fxNext = (_fxNext + 1) % _fxPool.length;
     p.play(AssetSource('audio/sfx/${s.name}.ogg'), volume: effectsVolume).catchError((Object e) {
@@ -111,9 +120,12 @@ class PlayersAudioService extends AudioService {
 
   @override
   Future<void> startMusic() async {
+    if (_disposed) return;
     if (!musicOn || musicVolume <= 0) return stopMusic();
     if (_musicPlaying) {
-      await _music.setVolume(musicVolume);
+      try {
+        await _music.setVolume(musicVolume);
+      } catch (_) {}
       return;
     }
     _musicPlaying = true;
@@ -127,6 +139,7 @@ class PlayersAudioService extends AudioService {
   @override
   Future<void> stopMusic() async {
     _musicPlaying = false;
+    if (_disposed) return;
     try {
       await _music.stop();
     } catch (_) {}
@@ -135,6 +148,7 @@ class PlayersAudioService extends AudioService {
   @override
   Future<void> pauseAll() async {
     await stopVoice();
+    if (_disposed) return;
     try {
       await _music.pause();
     } catch (_) {}
@@ -142,7 +156,7 @@ class PlayersAudioService extends AudioService {
 
   @override
   Future<void> resumeMusic() async {
-    if (_musicPlaying && musicOn) {
+    if (!_disposed && _musicPlaying && musicOn) {
       try {
         await _music.resume();
       } catch (_) {}
@@ -151,10 +165,12 @@ class PlayersAudioService extends AudioService {
 
   @override
   void dispose() {
-    _voice.dispose();
-    _music.dispose();
-    for (final p in _fxPool) {
-      p.dispose();
+    if (_disposed) return;
+    _disposed = true;
+    _finishVoice();
+    _musicPlaying = false;
+    for (final p in [_voice, _music, ..._fxPool]) {
+      _quiet(p.dispose());
     }
   }
 }
