@@ -7,6 +7,7 @@ import '../audio/audio_service.dart';
 import '../content/models.dart';
 import '../ui/theme.dart';
 import '../ui/widgets/common.dart';
+import '../ui/widgets/skins.dart';
 import 'game_base.dart';
 
 // ---------------------------------------------------------------- Balloon Pop
@@ -305,18 +306,28 @@ class _BigAndSmallState extends GameState<BigAndSmallGame> {
         final n = letters.length;
         final size = min((c.maxWidth - 24.0 * (n + 1)) / n, c.maxHeight * 0.26).clamp(56.0, 140.0);
         final firstOpen = bottom.where((l) => !matched.contains(l.letter)).firstOrNull;
-        Widget tile(Letter l, {required bool upper, bool ghost = false}) => LetterTile(
-          upper ? l.upper : l.letter,
-          size: size,
-          dim: ghost,
-          color: LarkColors.tiles[l.alphabetIndex % LarkColors.tiles.length],
-        );
+        // Big letters are shirts on the washing line; little letters are socks to peg beside them.
+        Widget tile(Letter l, {required bool upper, bool ghost = false}) {
+          final color = LarkColors.tiles[l.alphabetIndex % LarkColors.tiles.length];
+          return upper
+              ? ShirtTile(l.upper, size: size, color: color)
+              : SockTile(l.letter, size: size, color: color, dim: ghost);
+        }
         return Column(
           children: [
             const SizedBox(height: 8),
             SpeakerButton(onTap: onStepStart),
             const Spacer(),
-            Row(
+            Stack(
+              children: [
+                // the washing line the shirts hang from
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: 10,
+                  child: Container(height: 4, color: const Color(0xFF8A5A3B)),
+                ),
+                Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 for (final l in letters)
@@ -339,19 +350,17 @@ class _BigAndSmallState extends GameState<BigAndSmallGame> {
                             const SizedBox(height: 6),
                             matched.contains(l.letter)
                                 ? tile(l, upper: false)
-                                : Container(
-                                    width: size,
-                                    height: size,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(size * 0.24),
-                                      border: Border.all(color: LarkColors.inkSoft.withValues(alpha: 0.4), width: 3),
-                                    ),
+                                : SizedBox.square(
+                                    dimension: size,
+                                    child: Opacity(opacity: 0.18, child: SockTile('', size: size, color: LarkColors.ink)),
                                   ),
                           ],
                         ),
                       ),
                     ),
                   ),
+              ],
+            ),
               ],
             ),
             const Spacer(),
@@ -484,9 +493,10 @@ class _AbcPathState extends GameState<AbcPathGame> {
     return LayoutBuilder(
       builder: (context, c) {
         final n = seq.length;
-        final slot = min((c.maxWidth - 32) / n - 8, c.maxHeight * 0.13).clamp(40.0, 84.0);
+        // Body parts overlap a little, so they can be bigger than an even split.
+        final slot = min((c.maxWidth - 24) / (n * 0.88 + 1.3), c.maxHeight * 0.13).clamp(40.0, 84.0);
         final size = (min(c.maxWidth, c.maxHeight) * 0.16).clamp(56.0, 104.0);
-        final board = c.maxHeight - slot - 90;
+        final board = c.maxHeight - slot * 1.2 - 92;
         return Column(
           children: [
             const SizedBox(height: 8),
@@ -494,43 +504,30 @@ class _AbcPathState extends GameState<AbcPathGame> {
             const SizedBox(height: 8),
             // The strip fills up in ABC order. The next empty box shows a faint letter
             // only at the very start, so the child knows where to begin.
+            // The caterpillar grows one body part for each letter eaten in ABC order.
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 for (var i = 0; i < n; i++)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                  Transform.translate(
+                    offset: Offset(-i * slot * 0.12, (i.isEven ? 0 : -slot * 0.08)),
                     child: AnimatedScale(
                       scale: singing == i ? 1.25 : 1,
                       duration: const Duration(milliseconds: 180),
-                      child: Container(
+                      child: CaterpillarSegment(
                         key: ValueKey('abc-slot-$i'),
-                        width: slot,
-                        height: slot,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: i < next
-                              ? LarkColors.tiles[seq[i].alphabetIndex % LarkColors.tiles.length]
-                              : Colors.white,
-                          borderRadius: BorderRadius.circular(slot * 0.24),
-                          border: Border.all(
-                            color: i == next ? LarkColors.berry : LarkColors.inkSoft.withValues(alpha: 0.3),
-                            width: i == next ? 4 : 2,
-                          ),
-                        ),
-                        child: Text(
-                          i < next || (i == 0 && next == 0) ? caseOf(seq[i].letter, widget.spec.upperFirst) : '',
-                          style: TextStyle(
-                            fontFamily: LarkText.body,
-                            fontWeight: FontWeight.w700,
-                            fontSize: slot * 0.6,
-                            height: 1,
-                            color: i < next ? Colors.white : LarkColors.inkSoft.withValues(alpha: 0.35),
-                          ),
-                        ),
+                        size: slot,
+                        filled: i < next,
+                        next: i == next,
+                        letter: i < next ? caseOf(seq[i].letter, widget.spec.upperFirst) : null,
+                        faint: i == 0 && next == 0 ? caseOf(seq[i].letter, widget.spec.upperFirst) : null,
                       ),
                     ),
                   ),
+                Transform.translate(
+                  offset: Offset(-n * slot * 0.12, -slot * 0.1),
+                  child: CaterpillarHead(size: slot, happy: next > 0),
+                ),
               ],
             ),
             SizedBox(
@@ -555,11 +552,7 @@ class _AbcPathState extends GameState<AbcPathGame> {
                                 size: size,
                                 child: Pulse(
                                   active: showHint && i == next,
-                                  child: LetterTile(
-                                    caseOf(seq[i].letter, widget.spec.upperFirst),
-                                    size: size,
-                                    color: LarkColors.tiles[seq[i].alphabetIndex % LarkColors.tiles.length],
-                                  ),
+                                  child: LeafTile(caseOf(seq[i].letter, widget.spec.upperFirst), size: size),
                                 ),
                               ),
                             ),

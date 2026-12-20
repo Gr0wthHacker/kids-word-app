@@ -1,10 +1,11 @@
-import 'dart:math';
-
 import 'package:material_ui/material_ui.dart';
 
 import '../ui/theme.dart';
 import '../ui/widgets/common.dart';
 import 'game_base.dart';
+import 'pick_stages.dart';
+
+export 'pick_stages.dart' show PickStage;
 
 /// One answer choice in a tap-the-answer game.
 class Choice {
@@ -123,54 +124,25 @@ abstract class PickGameState<T extends GameWidget> extends GameState<T> {
     return ChoiceState.idle;
   }
 
+  /// The scene this game plays in; see [PickStage].
+  PickStage get stage => PickStage.cards;
+
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
-      builder: (context, c) {
-        final head = header(c);
-        final n = max(1, choices.length);
-        final wide = c.maxWidth > c.maxHeight;
-        final perRow = max(1, wide ? n : (n <= 3 ? n : 2));
-        final rows = (n / perRow).ceil();
-        final availH = c.maxHeight * (head == null ? 0.78 : 0.5);
-        final size = min(min((c.maxWidth - 24.0 * (perRow + 1)) / perRow, (availH - 24.0 * rows) / rows), 220.0);
-        return Column(
-          children: [
-            const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [SpeakerButton(onTap: replay)],
+      builder: (context, c) => Column(
+        children: [
+          const SizedBox(height: 8),
+          Row(mainAxisAlignment: MainAxisAlignment.center, children: [SpeakerButton(onTap: replay)]),
+          const SizedBox(height: 6),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+              child: PickBoard(host: this, header: header(c)),
             ),
-            if (head != null) Expanded(flex: 4, child: Center(child: head)),
-            Expanded(
-              flex: 5,
-              child: Center(
-                child: Wobble(
-                  trigger: wobble,
-                  child: Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 20,
-                    runSpacing: 20,
-                    children: [
-                      for (final ch in choices)
-                        ChoiceCard(
-                          key: ValueKey('choice-${ch.key}'),
-                          size: Size.square(size),
-                          color: ch.color,
-                          state: stateOf(ch),
-                          semanticLabel: ch.label,
-                          speaking: speakingKey == ch.key,
-                          onTap: () => onTap(ch),
-                          child: ch.build(size),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ],
-        );
-      },
+          ),
+        ],
+      ),
     );
   }
 }

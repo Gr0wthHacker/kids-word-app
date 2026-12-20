@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:letterlark/games/game_base.dart';
 import 'package:letterlark/games/game_registry.dart';
 import 'package:letterlark/games/game_types.dart';
+import 'package:letterlark/games/pick_stages.dart';
 import 'package:letterlark/games/round_spec.dart';
 import 'package:letterlark/ui/widgets/common.dart';
 import 'package:letterlark/learning/mastery.dart';
@@ -150,5 +151,50 @@ void main() {
     // Younger children hear "Find the letter G!" on every step, by name.
     expect(played.where((c) => c.startsWith('fl_')).length, spec.letters.length);
     expect(played.where((c) => c == 'p_letter_sounds'), isEmpty);
+  });
+
+  testWidgets('every tap-the-answer game plays in its own scene', (tester) async {
+    final s = (await tester.runAsync(makeServices))!;
+    final seen = <PickStage, GameType>{};
+    for (final type in GameType.values) {
+      final spec = specsForEveryGame(s)[type]!;
+      PickStage? stage;
+      await playRound(
+        tester,
+        s,
+        spec,
+        eachFrame: () {
+          final b = find.byType(PickBoard);
+          if (b.evaluate().isNotEmpty) stage ??= tester.widget<PickBoard>(b.first).stage;
+        },
+      );
+      if (stage == null) continue;
+      expect(stage, isNot(PickStage.cards), reason: '$type still uses plain cards');
+      expect(seen[stage], isNull, reason: '$type shares ${stage!.name} with ${seen[stage]}');
+      seen[stage!] = type;
+    }
+    expect(seen.length, 7);
+  });
+
+  testWidgets('a letter dragged into the mailbox counts as the answer', (tester) async {
+    final s = (await tester.runAsync(makeServices))!;
+    final base = specsForEveryGame(s)[GameType.letterSounds]!;
+    final spec = RoundSpec(type: base.type, seed: base.seed, younger: false, letters: base.letters, letterPool: base.letterPool);
+    await tester.pumpWidget(harness(s, buildGame(spec, onDone: (_) {})));
+    await tester.pump(const Duration(seconds: 3));
+    final target = spec.letters.first.letter;
+    final from = tester.getCenter(find.byKey(ValueKey('choice-$target')));
+    final to = tester.getCenter(find.byWidgetPredicate((w) => w is DragTarget).first);
+    final g = await tester.startGesture(from);
+    await g.moveBy(const Offset(0, 20));
+    await tester.pump();
+    await g.moveTo(to);
+    await tester.pump();
+    await g.up();
+    await tester.pump(const Duration(milliseconds: 800));
+    final played = (s.audio as dynamic).played as List<String>;
+    expect(played, contains('p_this_letter_says'));
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 2));
   });
 }
