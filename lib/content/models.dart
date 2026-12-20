@@ -124,6 +124,9 @@ class Letter {
   String get nameAudio => 'ln_$letter';
   String get soundAudio => 'ls_$letter';
 
+  /// The keyword's clip, for "as in apple".
+  String get keywordAudio => 'w_$keyword';
+
   /// Alphabet position 0..25.
   int get alphabetIndex => letter.codeUnitAt(0) - 97;
 }

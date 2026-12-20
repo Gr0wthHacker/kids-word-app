@@ -8,7 +8,7 @@ import '../../learning/curriculum.dart';
 import '../../learning/mastery.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
-import '../widgets/lark.dart';
+import '../widgets/bun.dart';
 import '../widgets/parent_gate.dart';
 import '../widgets/scene.dart';
 import '../../games/game_base.dart' show Pulse;
@@ -177,11 +177,11 @@ class _MapScreenState extends State<MapScreen> {
                               Positioned(
                                 left: (x < 0.5 ? x * c.maxWidth + 56 : x * c.maxWidth - 150),
                                 top: 4,
-                                child: Lark(
+                                child: Bun(
                                   size: 88,
-                                  mood: LarkMood.hop,
-                                  color: p.larkColor,
-                                  hat: LarkHat.values.firstWhere((h) => h.name == p.hat, orElse: () => LarkHat.none),
+                                  mood: BunMood.hop,
+                                  color: p.bunColor,
+                                  hat: BunHat.values.firstWhere((h) => h.name == p.hat, orElse: () => BunHat.none),
                                   reduceMotion: rm,
                                   onTap: () => _play(l),
                                 ),

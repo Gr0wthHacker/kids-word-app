@@ -4,7 +4,7 @@ import '../../app_services.dart';
 import '../../data/profile.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
-import '../widgets/lark.dart';
+import '../widgets/bun.dart';
 import '../widgets/parent_gate.dart';
 import '../widgets/scene.dart';
 import 'map_screen.dart';
@@ -93,9 +93,9 @@ class _ProfilePickerState extends State<ProfilePicker> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Lark(
+                      Bun(
                         size: 130,
-                        mood: LarkMood.wave,
+                        mood: BunMood.wave,
                         reduceMotion: s.store.settings.reduceMotion,
                         onTap: () => s.audio.voice('p_pick_profile'),
                       ),

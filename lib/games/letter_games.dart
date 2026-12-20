@@ -37,6 +37,7 @@ class _BalloonPopState extends GameState<BalloonPopGame> with SingleTickerProvid
   int needed = 0;
   int popped = 0;
   int wobbleKey = 0;
+  _Balloon? _hint;
 
   @override
   int get stepCount => 1;
@@ -105,6 +106,7 @@ class _BalloonPopState extends GameState<BalloonPopGame> with SingleTickerProvid
     if (b.popped || finished) return;
     if (b.letter == target) {
       audio.sfx(Sfx.pop);
+      progressed();
       setState(() {
         b.popped = true;
         popped++;
@@ -125,6 +127,12 @@ class _BalloonPopState extends GameState<BalloonPopGame> with SingleTickerProvid
     return LayoutBuilder(
       builder: (context, c) {
         final size = (min(c.maxWidth, c.maxHeight) * 0.2).clamp(70.0, 130.0);
+        // The hand stays on one balloon while it is in view, so it doesn't jump around.
+        bool inView(_Balloon b) => !b.popped && b.y > 0.15 && b.y < 0.85;
+        if (_hint == null || !inView(_hint!)) {
+          _hint = balloons.where((b) => b.letter == target && inView(b)).firstOrNull;
+        }
+        final hintBalloon = _hint;
         return Stack(
           children: [
             Positioned(
@@ -136,7 +144,15 @@ class _BalloonPopState extends GameState<BalloonPopGame> with SingleTickerProvid
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     SpeakerButton(onTap: onStepStart),
-                    const SizedBox(width: 16),
+                    const SizedBox(width: 12),
+                    // The letter to find, so the child can see it as well as hear it.
+                    LetterTile(
+                      caseOf(target.letter, widget.spec.upperFirst),
+                      key: const ValueKey('balloon-target'),
+                      size: 64,
+                      color: LarkColors.berry,
+                    ),
+                    const SizedBox(width: 12),
                     for (var i = 0; i < needed; i++)
                       Icon(i < popped ? Icons.circle : Icons.circle_outlined, color: LarkColors.berry, size: 22),
                   ],
@@ -146,7 +162,10 @@ class _BalloonPopState extends GameState<BalloonPopGame> with SingleTickerProvid
             for (final b in balloons)
               if (!b.popped || b.popT < 0.35)
                 Positioned(
-                  left: (b.x * c.maxWidth - size / 2 + sin(time * 1.3 + b.phase) * 12).clamp(0.0, max(0.0, c.maxWidth - size)),
+                  left: (b.x * c.maxWidth - size / 2 + sin(time * 1.3 + b.phase) * 12).clamp(
+                    0.0,
+                    max(0.0, c.maxWidth - size),
+                  ),
                   top: b.y * c.maxHeight,
                   child: GestureDetector(
                     onTap: () => _tap(b),
@@ -157,11 +176,15 @@ class _BalloonPopState extends GameState<BalloonPopGame> with SingleTickerProvid
                         opacity: b.popped ? (1 - b.popT / 0.35).clamp(0, 1) : 1,
                         child: Transform.scale(
                           scale: b.popped ? 1 + b.popT * 2 : 1,
-                          child: _BalloonView(
-                            text: caseOf(b.letter.letter, widget.spec.upperFirst),
-                            color: b.color,
+                          child: Pointed(
+                            active: showHint && b == hintBalloon,
                             size: size,
-                            glow: showHint && b.letter == target,
+                            child: _BalloonView(
+                              text: caseOf(b.letter.letter, widget.spec.upperFirst),
+                              color: b.color,
+                              size: size,
+                              glow: showHint && b.letter == target,
+                            ),
                           ),
                         ),
                       ),
@@ -203,7 +226,12 @@ class _BalloonView extends StatelessWidget {
             alignment: Alignment.center,
             child: Text(
               text,
-              style: TextStyle(fontFamily: LarkText.body, fontSize: size * 0.5, fontWeight: FontWeight.w700, color: Colors.white),
+              style: TextStyle(
+                fontFamily: LarkText.body,
+                fontSize: size * 0.5,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
             ),
           ),
           Container(width: 2, height: size * 0.3, color: LarkColors.inkSoft.withValues(alpha: 0.5)),
@@ -246,6 +274,7 @@ class _BigAndSmallState extends GameState<BigAndSmallGame> {
     if (small == big) {
       audio.sfx(Sfx.snap);
       audio.voice(small.nameAudio);
+      progressed();
       setState(() {
         matched.add(small.letter);
         selected = null;
@@ -268,6 +297,7 @@ class _BigAndSmallState extends GameState<BigAndSmallGame> {
       builder: (context, c) {
         final n = letters.length;
         final size = min((c.maxWidth - 24.0 * (n + 1)) / n, c.maxHeight * 0.26).clamp(56.0, 140.0);
+        final firstOpen = bottom.where((l) => !matched.contains(l.letter)).firstOrNull;
         Widget tile(Letter l, {required bool upper, bool ghost = false}) => LetterTile(
           upper ? l.upper : l.letter,
           size: size,
@@ -298,7 +328,7 @@ class _BigAndSmallState extends GameState<BigAndSmallGame> {
                         ),
                         child: Column(
                           children: [
-                            tile(l, upper: true),
+                            Pointed(active: showHint && selected == l.letter, size: size, child: tile(l, upper: true)),
                             const SizedBox(height: 6),
                             matched.contains(l.letter)
                                 ? tile(l, upper: false)
@@ -335,9 +365,17 @@ class _BigAndSmallState extends GameState<BigAndSmallGame> {
                                 audio.sfx(Sfx.tap);
                                 setState(() => selected = l.letter);
                               },
-                              child: Pulse(
-                                active: showHint && !matched.contains(l.letter) || selected == l.letter,
-                                child: Semantics(button: true, label: 'Little ${l.letter}', child: tile(l, upper: false)),
+                              child: Pointed(
+                                active: showHint && selected == null && l == firstOpen,
+                                size: size,
+                                child: Pulse(
+                                  active: showHint && !matched.contains(l.letter) || selected == l.letter,
+                                  child: Semantics(
+                                    button: true,
+                                    label: 'Little ${l.letter}',
+                                    child: tile(l, upper: false),
+                                  ),
+                                ),
                               ),
                             ),
                           ),
@@ -364,7 +402,10 @@ class _AbcPathState extends GameState<AbcPathGame> {
   late final List<Offset> spots;
   int next = 0;
   int wobbleKey = 0;
-  late final Word reward = (services.content.pictureWords.where((w) => w.category == 'animals').toList()..shuffle(rng)).first;
+  int? wobbleIdx;
+
+  /// Index of the strip tile bouncing while the finished run is read out.
+  int singing = -1;
 
   @override
   int get stepCount => 1;
@@ -372,37 +413,62 @@ class _AbcPathState extends GameState<AbcPathGame> {
   @override
   void initState() {
     super.initState();
-    // Place letters on a loose zig-zag so the path is easy to follow but not a straight line.
+    // Letters sit on a loose grid in a shuffled order, so the child has to look for each one.
     final n = seq.length;
     final idx = List.generate(n, (i) => i)..shuffle(rng);
     spots = List.generate(n, (i) {
       final col = idx[i] % 4, row = idx[i] ~/ 4;
-      return Offset(0.14 + col * 0.24 + (rng.nextDouble() - 0.5) * 0.06, 0.22 + row * 0.36 + (rng.nextDouble() - 0.5) * 0.08);
+      return Offset(
+        0.14 + col * 0.24 + (rng.nextDouble() - 0.5) * 0.05,
+        0.2 + row * 0.42 + (rng.nextDouble() - 0.5) * 0.08,
+      );
     });
   }
 
   @override
-  void onStepStart() => say(['p_abc_path', seq.first.nameAudio]);
+  void onStepStart() => say(['p_abc_path', 'p_abc_start', seq.first.nameAudio]);
+
+  @override
+  List<String> retryClips() =>
+      next == 0 ? ['p_abc_start', seq.first.nameAudio] : ['p_what_after', seq[next - 1].nameAudio];
 
   @override
   void debugAct(bool correct) {
-    if (correct) return _tap(next);
-    if (next + 1 < seq.length) return _tap(next + 1);
-    miss();
+    if (correct) {
+      _tap(next);
+    } else if (next + 1 < seq.length) {
+      _tap(next + 1);
+    } else {
+      miss();
+    }
   }
 
-  void _tap(int i) {
-    if (finished || i < next) return;
+  Future<void> _tap(int i) async {
+    if (finished || busy || i < next) return;
     if (i == next) {
       audio.voice(seq[i].nameAudio);
       audio.sfx(Sfx.ding);
+      progressed();
       setState(() => next++);
       if (next == seq.length) {
-        hit([for (final l in seq) l.id], sayAfter: [reward.audioId]);
+        busy = true;
+        // Read the whole run out in order while each tile bounces.
+        await Future<void>.delayed(const Duration(milliseconds: 700));
+        for (var k = 0; k < seq.length && mounted; k++) {
+          setState(() => singing = k);
+          await audio.voice(seq[k].nameAudio);
+        }
+        if (!mounted) return;
+        setState(() => singing = -1);
+        busy = false;
+        hit([for (final l in seq) l.id]);
       }
     } else {
-      setState(() => wobbleKey++);
-      miss();
+      setState(() {
+        wobbleKey++;
+        wobbleIdx = i;
+      });
+      miss(said: seq[i].nameAudio);
     }
   }
 
@@ -410,69 +476,95 @@ class _AbcPathState extends GameState<AbcPathGame> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, c) {
-        final size = (min(c.maxWidth, c.maxHeight) * 0.17).clamp(56.0, 110.0);
-        Offset at(int i) => Offset(spots[i].dx * c.maxWidth, spots[i].dy * c.maxHeight);
-        return Stack(
+        final n = seq.length;
+        final slot = min((c.maxWidth - 32) / n - 8, c.maxHeight * 0.13).clamp(40.0, 84.0);
+        final size = (min(c.maxWidth, c.maxHeight) * 0.16).clamp(56.0, 104.0);
+        final board = c.maxHeight - slot - 90;
+        return Column(
           children: [
-            Positioned.fill(child: CustomPaint(painter: _PathPainter([for (var i = 0; i < next; i++) at(i)]))),
-            Positioned(
-              top: 8,
-              left: 0,
-              right: 0,
-              child: Center(child: SpeakerButton(onTap: onStepStart)),
-            ),
-            if (next == seq.length)
-              Center(
-                child: Picture(reward.emoji!, size: min(c.maxWidth, c.maxHeight) * 0.5, label: reward.word),
-              ),
-            for (var i = 0; i < seq.length; i++)
-              Positioned(
-                left: at(i).dx - size / 2,
-                top: at(i).dy - size / 2,
-                child: Wobble(
-                  trigger: i == next ? wobbleKey : 0,
-                  child: GestureDetector(
-                    onTap: () => _tap(i),
-                    child: Pulse(
-                      active: showHint && i == next,
-                      child: Semantics(
-                        button: true,
-                        label: 'Letter ${seq[i].upper}',
-                        child: Opacity(
-                          opacity: next == seq.length ? 0.35 : 1,
-                          child: LetterTile(
-                            caseOf(seq[i].letter, widget.spec.upperFirst),
-                            size: size,
-                            color: i < next ? LarkColors.good : LarkColors.tiles[i % LarkColors.tiles.length],
+            const SizedBox(height: 8),
+            SpeakerButton(onTap: onStepStart),
+            const SizedBox(height: 8),
+            // The strip fills up in ABC order. The next empty box shows a faint letter
+            // only at the very start, so the child knows where to begin.
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (var i = 0; i < n; i++)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: AnimatedScale(
+                      scale: singing == i ? 1.25 : 1,
+                      duration: const Duration(milliseconds: 180),
+                      child: Container(
+                        key: ValueKey('abc-slot-$i'),
+                        width: slot,
+                        height: slot,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: i < next
+                              ? LarkColors.tiles[seq[i].alphabetIndex % LarkColors.tiles.length]
+                              : Colors.white,
+                          borderRadius: BorderRadius.circular(slot * 0.24),
+                          border: Border.all(
+                            color: i == next ? LarkColors.berry : LarkColors.inkSoft.withValues(alpha: 0.3),
+                            width: i == next ? 4 : 2,
+                          ),
+                        ),
+                        child: Text(
+                          i < next || (i == 0 && next == 0) ? caseOf(seq[i].letter, widget.spec.upperFirst) : '',
+                          style: TextStyle(
+                            fontFamily: LarkText.body,
+                            fontWeight: FontWeight.w700,
+                            fontSize: slot * 0.6,
+                            height: 1,
+                            color: i < next ? Colors.white : LarkColors.inkSoft.withValues(alpha: 0.35),
                           ),
                         ),
                       ),
                     ),
                   ),
-                ),
+              ],
+            ),
+            SizedBox(
+              height: board,
+              width: c.maxWidth,
+              child: Stack(
+                children: [
+                  for (var i = 0; i < n; i++)
+                    if (i >= next)
+                      Positioned(
+                        left: spots[i].dx * c.maxWidth - size / 2,
+                        top: spots[i].dy * board - size / 2 + 20,
+                        child: Wobble(
+                          trigger: wobbleIdx == i ? wobbleKey : 0,
+                          child: GestureDetector(
+                            onTap: () => _tap(i),
+                            child: Semantics(
+                              button: true,
+                              label: 'Letter ${seq[i].upper}',
+                              child: Pointed(
+                                active: showHint && i == next,
+                                size: size,
+                                child: Pulse(
+                                  active: showHint && i == next,
+                                  child: LetterTile(
+                                    caseOf(seq[i].letter, widget.spec.upperFirst),
+                                    size: size,
+                                    color: LarkColors.tiles[seq[i].alphabetIndex % LarkColors.tiles.length],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                ],
               ),
+            ),
           ],
         );
       },
     );
   }
-}
-
-class _PathPainter extends CustomPainter {
-  _PathPainter(this.pts);
-  final List<Offset> pts;
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (pts.length < 2) return;
-    final p = Paint()
-      ..color = LarkColors.good
-      ..strokeWidth = 10
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round
-      ..style = PaintingStyle.stroke;
-    canvas.drawPath(Path()..addPolygon(pts, false), p);
-  }
-
-  @override
-  bool shouldRepaint(covariant _PathPainter old) => old.pts.length != pts.length;
 }

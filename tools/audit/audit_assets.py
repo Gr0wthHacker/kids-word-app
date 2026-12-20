@@ -40,7 +40,7 @@ for l in letters:
     if l.get("keyword_emoji"):
         a = asset_of(l["keyword_emoji"]); used_pics.add(a)
         if not os.path.exists(os.path.join(ROOT, a)): p(f"letter {l['letter']}: picture missing")
-    for c in (f"ln_{l['letter']}", f"ls_{l['letter']}"):
+    for c in (f"ln_{l['letter']}", f"ls_{l['letter']}", f"w_{l['keyword']}"):
         if c not in manifest: p(f"letter clip missing from manifest: {c}")
 for s in sentences:
     a = asset_of(s["emoji"]); used_pics.add(a)

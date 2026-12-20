@@ -1,6 +1,6 @@
 # Letterlark
 
-A free Android app that teaches children ages 3 to 6 to read: letters, letter sounds, blending, spelling, sight words and simple sentences, through 18 game types guided by Lark the bird.
+A free Android app that teaches children ages 3 to 6 to read: letters, letter sounds, blending, spelling, sight words and simple sentences, through 18 game types guided by Bun the bunny.
 
 No ads, no in-app purchases, no accounts, no analytics and no network access. Progress stays on the device.
 
@@ -10,7 +10,7 @@ No ads, no in-app purchases, no accounts, no analytics and no network access. Pr
   - `content/` word bank models and queries
   - `learning/` curriculum, lesson builder, mastery and spaced review, progress
   - `games/` the 18 games
-  - `ui/` screens, the Lark mascot, effects, scenes
+  - `ui/` screens, the Bun mascot, effects, scenes
 - `assets/content/` generated JSON (do not edit by hand)
 - `assets/pictures/` Noto Emoji pictures (Apache 2.0) as WebP
 - `assets/audio/` voice clips (Kokoro, Apache 2.0), synthesized effects and music

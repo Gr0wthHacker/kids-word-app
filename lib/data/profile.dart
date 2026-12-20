@@ -7,8 +7,10 @@ enum AgeBand { younger, older }
 class ChildSettings {
   ChildSettings({this.upperFirst = false, this.dailyLimitMinutes = 0});
 
-  factory ChildSettings.fromJson(Map<String, dynamic> j) =>
-      ChildSettings(upperFirst: j['upperFirst'] as bool? ?? false, dailyLimitMinutes: (j['limit'] as num?)?.toInt() ?? 0);
+  factory ChildSettings.fromJson(Map<String, dynamic> j) => ChildSettings(
+    upperFirst: j['upperFirst'] as bool? ?? false,
+    dailyLimitMinutes: (j['limit'] as num?)?.toInt() ?? 0,
+  );
 
   bool upperFirst;
 
@@ -54,11 +56,13 @@ class ChildProfile {
     this.spentStars = 0,
     List<String>? hats,
     this.hat,
-    this.larkColor = 0,
+    this.bunColor = 0,
     Map<String, int>? minutesByDay,
     this.unlockAll = false,
     this.introSeen = false,
-  }) : settings = settings ?? ChildSettings(),
+    Set<String>? seenGames,
+  }) : seenGames = seenGames ?? {},
+       settings = settings ?? ChildSettings(),
        mastery = mastery ?? MasteryBook(),
        lessonStars = lessonStars ?? {},
        playCounts = playCounts ?? {},
@@ -77,14 +81,17 @@ class ChildProfile {
     lessonStars: ((j['stars'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, (v as num).toInt())),
     playCounts: ((j['plays'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, (v as num).toInt())),
     stickers: List<String>.from(j['stickers'] as List? ?? const []),
-    placed: [for (final p in (j['placed'] as List? ?? const [])) PlacedSticker.fromJson((p as Map).cast<String, dynamic>())],
+    placed: [
+      for (final p in (j['placed'] as List? ?? const [])) PlacedSticker.fromJson((p as Map).cast<String, dynamic>()),
+    ],
     spentStars: (j['spent'] as num?)?.toInt() ?? 0,
     hats: List<String>.from(j['hats'] as List? ?? const []),
     hat: j['hat'] as String?,
-    larkColor: (j['larkColor'] as num?)?.toInt() ?? 0,
+    bunColor: (j['larkColor'] as num?)?.toInt() ?? 0,
     minutesByDay: ((j['minutes'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, (v as num).toInt())),
     unlockAll: j['unlockAll'] as bool? ?? false,
     introSeen: j['introSeen'] as bool? ?? false,
+    seenGames: {...List<String>.from(j['seenGames'] as List? ?? const [])},
   );
 
   final String id;
@@ -104,12 +111,15 @@ class ChildProfile {
   int spentStars;
   final List<String> hats;
   String? hat;
-  int larkColor;
+  int bunColor;
 
   /// Minutes played per epoch day (as string key).
   final Map<String, int> minutesByDay;
   bool unlockAll;
   bool introSeen;
+
+  /// Game types this child has played; the first round of a new one starts with a demo.
+  final Set<String> seenGames;
 
   bool get younger => ageBand == AgeBand.younger;
   int get totalStars => lessonStars.values.fold(0, (a, b) => a + b);
@@ -140,10 +150,11 @@ class ChildProfile {
     'spent': spentStars,
     'hats': hats,
     'hat': hat,
-    'larkColor': larkColor,
+    'larkColor': bunColor,
     'minutes': minutesByDay,
     'unlockAll': unlockAll,
     'introSeen': introSeen,
+    'seenGames': seenGames.toList()..sort(),
   };
 }
 

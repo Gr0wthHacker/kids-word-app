@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app_services.dart';
 import '../theme.dart';
-import '../widgets/lark.dart';
+import '../widgets/bun.dart';
 import '../widgets/parent_gate.dart';
 import '../widgets/scene.dart';
 
@@ -31,7 +31,7 @@ class _TimeUpScreenState extends State<TimeUpScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Lark(size: 160, mood: LarkMood.sleep),
+                const Bun(size: 160, mood: BunMood.sleep),
                 const SizedBox(height: 12),
                 Text('Time for a break!', style: Theme.of(context).textTheme.headlineMedium),
                 const SizedBox(height: 24),

@@ -58,6 +58,10 @@ class _TraceState extends GameState<TraceGame> with SingleTickerProviderStateMix
   @override
   void setupStep() => tracker = _tracker();
 
+  // Tracing has its own moving guide, so there is no "tap here".
+  @override
+  String? get demoClip => null;
+
   @override
   void onStepStart() {
     final l = widget.spec.letters.first;
@@ -101,11 +105,14 @@ class _TraceState extends GameState<TraceGame> with SingleTickerProviderStateMix
         audio.sfx(Sfx.correct);
         widget.onFeedback?.call(GameFeedback.correct);
         busy = true;
-        audio.voices([widget.spec.letters.first.soundAudio, 'p_${GameState.praise[rng.nextInt(GameState.praise.length)]}']).then((
-          _,
-        ) {
-          if (mounted) nextStep();
-        });
+        audio
+            .voices([
+              widget.spec.letters.first.soundAudio,
+              'p_${GameState.praise[rng.nextInt(GameState.praise.length)]}',
+            ])
+            .then((_) {
+              if (mounted) nextStep();
+            });
       } else {
         audio.sfx(Sfx.star);
         widget.onFeedback?.call(GameFeedback.correct);

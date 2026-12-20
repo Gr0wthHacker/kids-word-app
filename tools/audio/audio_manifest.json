@@ -10252,11 +10252,11 @@
 "kind": "prompt"
 },
 "p_balloon_pop": {
-"text": "Pop the balloons with this letter!",
+"text": "Pop every balloon with this letter!",
 "kind": "prompt"
 },
 "p_big_small": {
-"text": "Match each little letter to its big letter.",
+"text": "Tap a little letter. Then tap its big letter.",
 "kind": "prompt"
 },
 "p_first_sound": {
@@ -10264,7 +10264,7 @@
 "kind": "prompt"
 },
 "p_abc_path": {
-"text": "Tap the letters in A B C order.",
+"text": "Put the letters in A B C order.",
 "kind": "prompt"
 },
 "p_picture_match": {
@@ -10272,7 +10272,7 @@
 "kind": "prompt"
 },
 "p_memory_flip": {
-"text": "Flip the cards. Find a word and its picture.",
+"text": "Tap two cards to flip them. Find a word and its picture.",
 "kind": "prompt"
 },
 "p_sound_train": {
@@ -10284,11 +10284,11 @@
 "kind": "prompt"
 },
 "p_build_word": {
-"text": "Drag the letters to build the word.",
+"text": "Tap the letters to build the word.",
 "kind": "prompt"
 },
 "p_missing_letter": {
-"text": "Which letter is missing?",
+"text": "Which letter is missing? Tap it.",
 "kind": "prompt"
 },
 "p_rhyme_time": {
@@ -10296,7 +10296,7 @@
 "kind": "prompt"
 },
 "p_word_fishing": {
-"text": "Catch the fish with this word.",
+"text": "Catch every fish with this word.",
 "kind": "prompt"
 },
 "p_read_pick": {
@@ -10408,7 +10408,7 @@
 "kind": "prompt"
 },
 "p_welcome": {
-"text": "Hi! I'm Lark. Let's learn to read together!",
+"text": "Hi! I'm Bun. Let's learn to read together!",
 "kind": "prompt"
 },
 "p_pick_profile": {
@@ -10424,7 +10424,7 @@
 "kind": "prompt"
 },
 "p_lark_nest": {
-"text": "This is my nest! Use your stars to pick a hat for me.",
+"text": "This is my cozy home! Use your stars to pick a hat for me.",
 "kind": "prompt"
 },
 "p_time_up": {
@@ -10453,6 +10453,26 @@
 },
 "p_listen": {
 "text": "Listen.",
+"kind": "prompt"
+},
+"p_show_me": {
+"text": "Look! Tap here.",
+"kind": "prompt"
+},
+"p_as_in": {
+"text": "as in",
+"kind": "prompt"
+},
+"p_find_the": {
+"text": "Find the",
+"kind": "prompt"
+},
+"p_abc_start": {
+"text": "Start with",
+"kind": "prompt"
+},
+"p_what_after": {
+"text": "What comes after",
 "kind": "prompt"
 }
 }

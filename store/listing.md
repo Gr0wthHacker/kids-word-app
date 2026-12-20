@@ -7,7 +7,7 @@ Letterlark: Learn to Read
 Free phonics games for ages 3 to 6. No ads, no tracking, works offline.
 
 ## Full description (4,000 characters max)
-Letterlark helps young children learn to read with short, playful lessons guided by Lark, a cheerful little bird.
+Letterlark helps young children learn to read with short, playful lessons guided by Bun, a friendly bunny.
 
 Children start with letter shapes and sounds, then learn to blend sounds into words, spell them, and read their first sentences. Every lesson takes about five minutes, so it fits a small attention span.
 
@@ -27,10 +27,10 @@ MORE THAN 2,000 WORDS
 Over 2,000 carefully chosen words, 400 pictures and more than 300 sentences, arranged in 325 lessons across six worlds: Meadow, Pond, Forest, Hills, Beach and Sky.
 
 LEARNS WITH YOUR CHILD
-Letterlark remembers what each child knows and brings back the words they find tricky at just the right time. Wrong answers never punish: Lark gently helps, and after two tries the answer glows.
+Letterlark remembers what each child knows and brings back the words they find tricky at just the right time. Wrong answers never punish: Bun gently helps, and after two tries the answer glows.
 
 REWARDS THAT CELEBRATE EFFORT
-Stars, more than 200 stickers to place in a sticker book, and hats and colors for Lark. There are no streaks, no timers on answers and nothing to buy.
+Stars, more than 200 stickers to place in a sticker book, and hats and colors for Bun the bunny. There are no streaks, no timers on answers and nothing to buy.
 
 FOR GROWN-UPS
 • Up to 4 child profiles on one device

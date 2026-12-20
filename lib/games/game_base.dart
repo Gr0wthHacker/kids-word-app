@@ -15,7 +15,7 @@ class ItemResult {
   final Outcome outcome;
 }
 
-/// What happened, so the lesson screen can make Lark react and show effects.
+/// What happened, so the lesson screen can make Bun react and show effects.
 enum GameFeedback { correct, wrong, hint, stepDone }
 
 typedef RoundDone = void Function(List<ItemResult> results);
@@ -40,8 +40,22 @@ abstract class GameState<T extends GameWidget> extends State<T> {
   bool busy = false;
   bool finished = false;
 
-  /// Two misses on a step show the answer.
-  bool get showHint => misses >= 2;
+  /// Two misses on a step show the answer, and so does the demo.
+  bool get showHint => misses >= 2 || demoing;
+
+  /// The first step of a game the child has never played shows where to tap.
+  bool get demoing => widget.spec.demo && step == 0 && !_demoDone && !finished;
+  bool _demoDone = false;
+
+  /// Call on any correct part-action: the demo only guides the first one.
+  void progressed() {
+    if (_demoDone || !widget.spec.demo) return;
+    _demoDone = true;
+    if (mounted) setState(() {});
+  }
+
+  /// Younger children hear the instruction on every step; older ones on the first.
+  bool get sayInstruction => step == 0 || widget.spec.younger;
 
   /// Number of steps in the round (targets to answer).
   int get stepCount;
@@ -89,8 +103,11 @@ abstract class GameState<T extends GameWidget> extends State<T> {
   @visibleForTesting
   void debugAct(bool correct);
 
-  /// Plays the game instruction then [then] clips.
-  Future<void> say(List<String> clips) => audio.voices(clips);
+  /// Plays the game instruction then [then] clips. During the demo it adds "I'll show you".
+  Future<void> say(List<String> clips) => audio.voices([...clips, if (demoing && demoClip != null) demoClip!]);
+
+  /// Said after the instruction during the demo, while the hand points.
+  String? get demoClip => 'p_show_me';
 
   /// Records a wrong attempt. Returns true when the hint is now showing.
   /// [said] is the clip for what the child picked (e.g. the word on a wrong picture), played first
@@ -116,7 +133,10 @@ abstract class GameState<T extends GameWidget> extends State<T> {
   /// Records a correct answer for [itemIds] and moves on after [celebrate].
   Future<void> hit(List<String> itemIds, {bool finalForStep = true, List<String> sayAfter = const []}) async {
     if (finished || busy) return;
-    final outcome = misses == 0 ? Outcome.firstTry : (misses >= 2 ? Outcome.hinted : Outcome.retry);
+    final outcome = widget.spec.demo && step == 0 || misses >= 2
+        ? Outcome.hinted
+        : (misses == 0 ? Outcome.firstTry : Outcome.retry);
+    progressed();
     for (final id in itemIds) {
       results.add(ItemResult(id, outcome));
     }
@@ -149,6 +169,7 @@ abstract class GameState<T extends GameWidget> extends State<T> {
   /// Plays a short correct tick without ending the step (multi-part steps).
   void partHit() {
     audio.sfx(Sfx.pop);
+    progressed();
   }
 }
 

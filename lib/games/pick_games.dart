@@ -21,9 +21,9 @@ class _LetterSoundsState extends PickGameState<LetterSoundsGame> {
   @override
   List<String> stepItems() => [target.id];
   @override
-  List<String> promptClips() => [if (step == 0) 'p_letter_sounds', target.soundAudio];
+  List<String> promptClips() => [if (sayInstruction) 'p_letter_sounds', target.soundAudio];
   @override
-  List<String> afterCorrect() => [target.nameAudio, 'p_this_letter_says', target.soundAudio];
+  List<String> afterCorrect() => [target.nameAudio, 'p_this_letter_says', target.soundAudio, 'p_as_in', target.keywordAudio];
   @override
   List<Choice> makeChoices() {
     final ds = services.content.letterDistractors(
@@ -60,18 +60,28 @@ class _FirstSoundState extends PickGameState<FirstSoundGame> {
   @override
   List<String> stepItems() => [target.id, if (widget.spec.letters.length > step) widget.spec.letters[step].id];
   @override
-  List<String> promptClips() => [if (step == 0) 'p_first_sound', firstSoundClip(target)];
+  List<String> promptClips() => [if (sayInstruction) 'p_first_sound', firstSoundClip(target)];
   @override
   List<String> afterCorrect() => [target.audioId, 'p_starts_with', firstSoundClip(target)];
   @override
   Widget? header(BoxConstraints c) {
     final g = target.graphemes.isEmpty ? target.word[0] : target.graphemes.first;
-    return LetterTile(caseOf(g, widget.spec.upperFirst), size: (c.maxHeight * 0.18).clamp(56, 110), color: LarkColors.berry);
+    return LetterTile(
+      caseOf(g, widget.spec.upperFirst),
+      size: (c.maxHeight * 0.18).clamp(56, 110),
+      color: LarkColors.berry,
+    );
   }
 
   @override
   List<Choice> makeChoices() {
-    final ds = services.content.pictureDistractors(target, widget.spec.choices - 1, rng, differentFirstSound: true, maxStage: 6);
+    final ds = services.content.pictureDistractors(
+      target,
+      widget.spec.choices - 1,
+      rng,
+      differentFirstSound: true,
+      maxStage: 6,
+    );
     return [
       for (final w in [target, ...ds])
         Choice(
@@ -99,7 +109,8 @@ class _PictureMatchState extends PickGameState<PictureMatchGame> {
   @override
   List<String> stepItems() => [target.id];
   @override
-  List<String> promptClips() => [if (step == 0) 'p_picture_match', target.audioId];
+  List<String> promptClips() =>
+      widget.spec.younger ? ['p_find_the', target.audioId] : [if (step == 0) 'p_picture_match', target.audioId];
   @override
   Widget? header(BoxConstraints c) =>
       widget.spec.younger ? null : WordText(target.display, size: (c.maxHeight * 0.1).clamp(36, 72));
@@ -134,7 +145,7 @@ class _RhymeTimeState extends PickGameState<RhymeTimeGame> {
   @override
   List<String> stepItems() => [target.id];
   @override
-  List<String> promptClips() => [if (step == 0) 'p_rhyme_time', target.audioId];
+  List<String> promptClips() => [if (sayInstruction) 'p_rhyme_time', target.audioId];
   @override
   List<String> afterCorrect() => [rhyme.audioId, 'p_rhymes_with', target.audioId];
   @override
@@ -147,7 +158,8 @@ class _RhymeTimeState extends PickGameState<RhymeTimeGame> {
   );
   @override
   List<Choice> makeChoices() {
-    final rhymes = services.content.rhymesOf(target).where((w) => w.hasPicture && !w.clashesWith(target)).toList()..shuffle(rng);
+    final rhymes = services.content.rhymesOf(target).where((w) => w.hasPicture && !w.clashesWith(target)).toList()
+      ..shuffle(rng);
     rhyme = rhymes.first;
     final ds = services.content
         .pictureDistractors(target, widget.spec.choices - 1, rng, differentRhyme: true, maxStage: 12)
@@ -180,7 +192,7 @@ class _ReadAndPickState extends PickGameState<ReadAndPickGame> {
   @override
   List<String> stepItems() => [sentences ? widget.spec.sentences[step].id : widget.spec.words[step].id];
   @override
-  List<String> promptClips() => [if (step == 0) 'p_read_pick'];
+  List<String> promptClips() => [if (sayInstruction) 'p_read_pick'];
   @override
   List<String> afterCorrect() => [sentences ? widget.spec.sentences[step].audio : widget.spec.words[step].audioId];
   @override
@@ -277,7 +289,7 @@ class _MissingLetterState extends PickGameState<MissingLetterGame> {
   @override
   List<String> stepItems() => [target.id];
   @override
-  List<String> promptClips() => [if (step == 0) 'p_missing_letter', target.audioId];
+  List<String> promptClips() => [if (sayInstruction) 'p_missing_letter', target.audioId];
   @override
   List<String> afterCorrect() => [target.audioId];
 
@@ -328,7 +340,9 @@ class _MissingLetterState extends PickGameState<MissingLetterGame> {
       for (var i = 0; i < letters.length; i++)
         if ('aeiou'.contains(letters[i])) i,
     ];
-    gap = (vowels.isNotEmpty && rng.nextDouble() < 0.6) ? vowels[rng.nextInt(vowels.length)] : rng.nextInt(letters.length);
+    gap = (vowels.isNotEmpty && rng.nextDouble() < 0.6)
+        ? vowels[rng.nextInt(vowels.length)]
+        : rng.nextInt(letters.length);
     final right = letters[gap];
     final pool = 'aeiou'.contains(right) ? 'aeiou'.split('') : 'bcdfghjklmnprstvwz'.split('');
     final wrong = pool.where((x) => x != right && !_makesWord(letters, gap, x)).toList()..shuffle(rng);
@@ -367,12 +381,19 @@ class _OddOneOutState extends PickGameState<OddOneOutGame> {
   @override
   List<String> stepItems() => [target.id];
   @override
-  List<String> promptClips() => [if (step == 0) 'p_odd_rhyme', for (final c in choices) c.tapClip!];
+  List<String> promptClips() => [if (sayInstruction) 'p_odd_rhyme', for (final c in choices) c.tapClip!];
+
+  // Name each picture while it lights up, so the child knows which word goes with which picture.
+  @override
+  void onStepStart() => nameChoices([if (sayInstruction) 'p_odd_rhyme']);
+  @override
+  void replay() => nameChoices(const []);
   @override
   List<String> afterCorrect() => [odd.audioId];
   @override
   List<Choice> makeChoices() {
-    final rhymes = services.content.rhymesOf(target).where((w) => w.hasPicture && !w.clashesWith(target)).toList()..shuffle(rng);
+    final rhymes = services.content.rhymesOf(target).where((w) => w.hasPicture && !w.clashesWith(target)).toList()
+      ..shuffle(rng);
     group = [target];
     for (final r in rhymes) {
       if (group.length >= 3) break;
