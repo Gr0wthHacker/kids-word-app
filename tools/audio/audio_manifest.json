@@ -1,0 +1,10646 @@
+{
+"w_ambulance": {
+"text": "ambulance",
+"kind": "word"
+},
+"w_anchor": {
+"text": "anchor",
+"kind": "word"
+},
+"w_avocado": {
+"text": "avocado",
+"kind": "word"
+},
+"w_bacon": {
+"text": "bacon",
+"kind": "word"
+},
+"w_badger": {
+"text": "badger",
+"kind": "word"
+},
+"w_bagel": {
+"text": "bagel",
+"kind": "word"
+},
+"w_beaver": {
+"text": "beaver",
+"kind": "word"
+},
+"w_beetle": {
+"text": "beetle",
+"kind": "word"
+},
+"w_bicycle": {
+"text": "bicycle",
+"kind": "word"
+},
+"w_bison": {
+"text": "bison",
+"kind": "word"
+},
+"w_blocks": {
+"text": "blocks",
+"kind": "word"
+},
+"w_bridge": {
+"text": "bridge",
+"kind": "word"
+},
+"w_broccoli": {
+"text": "broccoli",
+"kind": "word"
+},
+"w_burger": {
+"text": "burger",
+"kind": "word"
+},
+"w_butter": {
+"text": "butter",
+"kind": "word"
+},
+"w_cactus": {
+"text": "cactus",
+"kind": "word"
+},
+"w_camel": {
+"text": "camel",
+"kind": "word"
+},
+"w_candle": {
+"text": "candle",
+"kind": "word"
+},
+"w_castle": {
+"text": "castle",
+"kind": "word"
+},
+"w_caterpillar": {
+"text": "caterpillar",
+"kind": "word"
+},
+"w_cheese": {
+"text": "cheese",
+"kind": "word"
+},
+"w_chestnut": {
+"text": "chestnut",
+"kind": "word"
+},
+"w_circle": {
+"text": "circle",
+"kind": "word"
+},
+"w_coconut": {
+"text": "coconut",
+"kind": "word"
+},
+"w_comet": {
+"text": "comet",
+"kind": "word"
+},
+"w_crayon": {
+"text": "crayon",
+"kind": "word"
+},
+"w_crocodile": {
+"text": "crocodile",
+"kind": "word"
+},
+"w_croissant": {
+"text": "croissant",
+"kind": "word"
+},
+"w_cucumber": {
+"text": "cucumber",
+"kind": "word"
+},
+"w_deer": {
+"text": "deer",
+"kind": "word"
+},
+"w_dinosaur": {
+"text": "dinosaur",
+"kind": "word"
+},
+"w_dolphin": {
+"text": "dolphin",
+"kind": "word"
+},
+"w_donut": {
+"text": "donut",
+"kind": "word"
+},
+"w_dove": {
+"text": "dove",
+"kind": "word"
+},
+"w_eagle": {
+"text": "eagle",
+"kind": "word"
+},
+"w_eggplant": {
+"text": "eggplant",
+"kind": "word"
+},
+"w_elephant": {
+"text": "elephant",
+"kind": "word"
+},
+"w_feather": {
+"text": "feather",
+"kind": "word"
+},
+"w_flamingo": {
+"text": "flamingo",
+"kind": "word"
+},
+"w_fries": {
+"text": "fries",
+"kind": "word"
+},
+"w_garlic": {
+"text": "garlic",
+"kind": "word"
+},
+"w_giraffe": {
+"text": "giraffe",
+"kind": "word"
+},
+"w_glasses": {
+"text": "glasses",
+"kind": "word"
+},
+"w_gloves": {
+"text": "gloves",
+"kind": "word"
+},
+"w_gorilla": {
+"text": "gorilla",
+"kind": "word"
+},
+"w_grapes": {
+"text": "grapes",
+"kind": "word"
+},
+"w_guitar": {
+"text": "guitar",
+"kind": "word"
+},
+"w_hammer": {
+"text": "hammer",
+"kind": "word"
+},
+"w_heart": {
+"text": "heart",
+"kind": "word"
+},
+"w_hedgehog": {
+"text": "hedgehog",
+"kind": "word"
+},
+"w_helicopter": {
+"text": "helicopter",
+"kind": "word"
+},
+"w_hippo": {
+"text": "hippo",
+"kind": "word"
+},
+"w_insect": {
+"text": "insect",
+"kind": "word"
+},
+"w_island": {
+"text": "island",
+"kind": "word"
+},
+"w_jeans": {
+"text": "jeans",
+"kind": "word"
+},
+"w_juice": {
+"text": "juice",
+"kind": "word"
+},
+"w_kangaroo": {
+"text": "kangaroo",
+"kind": "word"
+},
+"w_key": {
+"text": "key",
+"kind": "word"
+},
+"w_kiwi": {
+"text": "kiwi",
+"kind": "word"
+},
+"w_ladder": {
+"text": "ladder",
+"kind": "word"
+},
+"w_lamb": {
+"text": "lamb",
+"kind": "word"
+},
+"w_leopard": {
+"text": "leopard",
+"kind": "word"
+},
+"w_lettuce": {
+"text": "lettuce",
+"kind": "word"
+},
+"w_lion": {
+"text": "lion",
+"kind": "word"
+},
+"w_lips": {
+"text": "lips",
+"kind": "word"
+},
+"w_lizard": {
+"text": "lizard",
+"kind": "word"
+},
+"w_llama": {
+"text": "llama",
+"kind": "word"
+},
+"w_lobster": {
+"text": "lobster",
+"kind": "word"
+},
+"w_lollipop": {
+"text": "lollipop",
+"kind": "word"
+},
+"w_mammoth": {
+"text": "mammoth",
+"kind": "word"
+},
+"w_mango": {
+"text": "mango",
+"kind": "word"
+},
+"w_mirror": {
+"text": "mirror",
+"kind": "word"
+},
+"w_mitten": {
+"text": "mitten",
+"kind": "word"
+},
+"w_mountain": {
+"text": "mountain",
+"kind": "word"
+},
+"w_mushroom": {
+"text": "mushroom",
+"kind": "word"
+},
+"w_noodles": {
+"text": "noodles",
+"kind": "word"
+},
+"w_octopus": {
+"text": "octopus",
+"kind": "word"
+},
+"w_olive": {
+"text": "olive",
+"kind": "word"
+},
+"w_onion": {
+"text": "onion",
+"kind": "word"
+},
+"w_orange": {
+"text": "orange",
+"kind": "word"
+},
+"w_orangutan": {
+"text": "orangutan",
+"kind": "word"
+},
+"w_otter": {
+"text": "otter",
+"kind": "word"
+},
+"w_pancakes": {
+"text": "pancakes",
+"kind": "word"
+},
+"w_parrot": {
+"text": "parrot",
+"kind": "word"
+},
+"w_peacock": {
+"text": "peacock",
+"kind": "word"
+},
+"w_peanut": {
+"text": "peanut",
+"kind": "word"
+},
+"w_pear": {
+"text": "pear",
+"kind": "word"
+},
+"w_peas": {
+"text": "peas",
+"kind": "word"
+},
+"w_penguin": {
+"text": "penguin",
+"kind": "word"
+},
+"w_pepper": {
+"text": "pepper",
+"kind": "word"
+},
+"w_piano": {
+"text": "piano",
+"kind": "word"
+},
+"w_pie": {
+"text": "pie",
+"kind": "word"
+},
+"w_planet": {
+"text": "planet",
+"kind": "word"
+},
+"w_poodle": {
+"text": "poodle",
+"kind": "word"
+},
+"w_pretzel": {
+"text": "pretzel",
+"kind": "word"
+},
+"w_pudding": {
+"text": "pudding",
+"kind": "word"
+},
+"w_puzzle": {
+"text": "puzzle",
+"kind": "word"
+},
+"w_raccoon": {
+"text": "raccoon",
+"kind": "word"
+},
+"w_rhino": {
+"text": "rhino",
+"kind": "word"
+},
+"w_robot": {
+"text": "robot",
+"kind": "word"
+},
+"w_rooster": {
+"text": "rooster",
+"kind": "word"
+},
+"w_salad": {
+"text": "salad",
+"kind": "word"
+},
+"w_sandwich": {
+"text": "sandwich",
+"kind": "word"
+},
+"w_scissors": {
+"text": "scissors",
+"kind": "word"
+},
+"w_scooter": {
+"text": "scooter",
+"kind": "word"
+},
+"w_seal": {
+"text": "seal",
+"kind": "word"
+},
+"w_skateboard": {
+"text": "skateboard",
+"kind": "word"
+},
+"w_sloth": {
+"text": "sloth",
+"kind": "word"
+},
+"w_soup": {
+"text": "soup",
+"kind": "word"
+},
+"w_sponge": {
+"text": "sponge",
+"kind": "word"
+},
+"w_square": {
+"text": "square",
+"kind": "word"
+},
+"w_squid": {
+"text": "squid",
+"kind": "word"
+},
+"w_swan": {
+"text": "swan",
+"kind": "word"
+},
+"w_taco": {
+"text": "taco",
+"kind": "word"
+},
+"w_taxi": {
+"text": "taxi",
+"kind": "word"
+},
+"w_tornado": {
+"text": "tornado",
+"kind": "word"
+},
+"w_tractor": {
+"text": "tractor",
+"kind": "word"
+},
+"w_triangle": {
+"text": "triangle",
+"kind": "word"
+},
+"w_trumpet": {
+"text": "trumpet",
+"kind": "word"
+},
+"w_umbrella": {
+"text": "umbrella",
+"kind": "word"
+},
+"w_unicorn": {
+"text": "unicorn",
+"kind": "word"
+},
+"w_violin": {
+"text": "violin",
+"kind": "word"
+},
+"w_volcano": {
+"text": "volcano",
+"kind": "word"
+},
+"w_waffle": {
+"text": "waffle",
+"kind": "word"
+},
+"w_whale": {
+"text": "whale",
+"kind": "word"
+},
+"w_wolf": {
+"text": "wolf",
+"kind": "word"
+},
+"w_worm": {
+"text": "worm",
+"kind": "word"
+},
+"w_yoyo": {
+"text": "yoyo",
+"kind": "word"
+},
+"w_above": {
+"text": "above",
+"kind": "word"
+},
+"w_across": {
+"text": "across",
+"kind": "word"
+},
+"w_afraid": {
+"text": "afraid",
+"kind": "word"
+},
+"w_afternoon": {
+"text": "afternoon",
+"kind": "word"
+},
+"w_alone": {
+"text": "alone",
+"kind": "word"
+},
+"w_angry": {
+"text": "angry",
+"kind": "word"
+},
+"w_asleep": {
+"text": "asleep",
+"kind": "word"
+},
+"w_awake": {
+"text": "awake",
+"kind": "word"
+},
+"w_beautiful": {
+"text": "beautiful",
+"kind": "word"
+},
+"w_behind": {
+"text": "behind",
+"kind": "word"
+},
+"w_below": {
+"text": "below",
+"kind": "word"
+},
+"w_beside": {
+"text": "beside",
+"kind": "word"
+},
+"w_brave": {
+"text": "brave",
+"kind": "word"
+},
+"w_breakfast": {
+"text": "breakfast",
+"kind": "word"
+},
+"w_bubble": {
+"text": "bubble",
+"kind": "word"
+},
+"w_build": {
+"text": "build",
+"kind": "word"
+},
+"w_busy": {
+"text": "busy",
+"kind": "word"
+},
+"w_calm": {
+"text": "calm",
+"kind": "word"
+},
+"w_careful": {
+"text": "careful",
+"kind": "word"
+},
+"w_cheer": {
+"text": "cheer",
+"kind": "word"
+},
+"w_chew": {
+"text": "chew",
+"kind": "word"
+},
+"w_climb": {
+"text": "climb",
+"kind": "word"
+},
+"w_colorful": {
+"text": "colorful",
+"kind": "word"
+},
+"w_crunchy": {
+"text": "crunchy",
+"kind": "word"
+},
+"w_curly": {
+"text": "curly",
+"kind": "word"
+},
+"w_dance": {
+"text": "dance",
+"kind": "word"
+},
+"w_dinner": {
+"text": "dinner",
+"kind": "word"
+},
+"w_dizzy": {
+"text": "dizzy",
+"kind": "word"
+},
+"w_doctor": {
+"text": "doctor",
+"kind": "word"
+},
+"w_early": {
+"text": "early",
+"kind": "word"
+},
+"w_easy": {
+"text": "easy",
+"kind": "word"
+},
+"w_empty": {
+"text": "empty",
+"kind": "word"
+},
+"w_enormous": {
+"text": "enormous",
+"kind": "word"
+},
+"w_evening": {
+"text": "evening",
+"kind": "word"
+},
+"w_family": {
+"text": "family",
+"kind": "word"
+},
+"w_fold": {
+"text": "fold",
+"kind": "word"
+},
+"w_friend": {
+"text": "friend",
+"kind": "word"
+},
+"w_friendly": {
+"text": "friendly",
+"kind": "word"
+},
+"w_fuzzy": {
+"text": "fuzzy",
+"kind": "word"
+},
+"w_gentle": {
+"text": "gentle",
+"kind": "word"
+},
+"w_giggle": {
+"text": "giggle",
+"kind": "word"
+},
+"w_glue": {
+"text": "glue",
+"kind": "word"
+},
+"w_grandma": {
+"text": "grandma",
+"kind": "word"
+},
+"w_grandpa": {
+"text": "grandpa",
+"kind": "word"
+},
+"w_grumpy": {
+"text": "grumpy",
+"kind": "word"
+},
+"w_hairy": {
+"text": "hairy",
+"kind": "word"
+},
+"w_heavy": {
+"text": "heavy",
+"kind": "word"
+},
+"w_hello": {
+"text": "hello",
+"kind": "word"
+},
+"w_hungry": {
+"text": "hungry",
+"kind": "word"
+},
+"w_hurry": {
+"text": "hurry",
+"kind": "word"
+},
+"w_jolly": {
+"text": "jolly",
+"kind": "word"
+},
+"w_juicy": {
+"text": "juicy",
+"kind": "word"
+},
+"w_knock": {
+"text": "knock",
+"kind": "word"
+},
+"w_large": {
+"text": "large",
+"kind": "word"
+},
+"w_lazy": {
+"text": "lazy",
+"kind": "word"
+},
+"w_lucky": {
+"text": "lucky",
+"kind": "word"
+},
+"w_lunch": {
+"text": "lunch",
+"kind": "word"
+},
+"w_messy": {
+"text": "messy",
+"kind": "word"
+},
+"w_middle": {
+"text": "middle",
+"kind": "word"
+},
+"w_noisy": {
+"text": "noisy",
+"kind": "word"
+},
+"w_plain": {
+"text": "plain",
+"kind": "word"
+},
+"w_pour": {
+"text": "pour",
+"kind": "word"
+},
+"w_push": {
+"text": "push",
+"kind": "word"
+},
+"w_quick": {
+"text": "quick",
+"kind": "word"
+},
+"w_quiet": {
+"text": "quiet",
+"kind": "word"
+},
+"w_rainy": {
+"text": "rainy",
+"kind": "word"
+},
+"w_roll": {
+"text": "roll",
+"kind": "word"
+},
+"w_rough": {
+"text": "rough",
+"kind": "word"
+},
+"w_share": {
+"text": "share",
+"kind": "word"
+},
+"w_shiny": {
+"text": "shiny",
+"kind": "word"
+},
+"w_silly": {
+"text": "silly",
+"kind": "word"
+},
+"w_sleepy": {
+"text": "sleepy",
+"kind": "word"
+},
+"w_smooth": {
+"text": "smooth",
+"kind": "word"
+},
+"w_sour": {
+"text": "sour",
+"kind": "word"
+},
+"w_sparkly": {
+"text": "sparkly",
+"kind": "word"
+},
+"w_sticky": {
+"text": "sticky",
+"kind": "word"
+},
+"w_stretch": {
+"text": "stretch",
+"kind": "word"
+},
+"w_strong": {
+"text": "strong",
+"kind": "word"
+},
+"w_super": {
+"text": "super",
+"kind": "word"
+},
+"w_tall": {
+"text": "tall",
+"kind": "word"
+},
+"w_teacher": {
+"text": "teacher",
+"kind": "word"
+},
+"w_tickle": {
+"text": "tickle",
+"kind": "word"
+},
+"w_tidy": {
+"text": "tidy",
+"kind": "word"
+},
+"w_tiny": {
+"text": "tiny",
+"kind": "word"
+},
+"w_tired": {
+"text": "tired",
+"kind": "word"
+},
+"w_tomorrow": {
+"text": "tomorrow",
+"kind": "word"
+},
+"w_wiggle": {
+"text": "wiggle",
+"kind": "word"
+},
+"w_windy": {
+"text": "windy",
+"kind": "word"
+},
+"w_wobble": {
+"text": "wobble",
+"kind": "word"
+},
+"w_yesterday": {
+"text": "yesterday",
+"kind": "word"
+},
+"w_young": {
+"text": "young",
+"kind": "word"
+},
+"w_a": {
+"text": "a",
+"kind": "word"
+},
+"w_and": {
+"text": "and",
+"kind": "word"
+},
+"w_away": {
+"text": "away",
+"kind": "word"
+},
+"w_bad": {
+"text": "bad",
+"kind": "word"
+},
+"w_bag": {
+"text": "bag",
+"kind": "word"
+},
+"w_bam": {
+"text": "bam",
+"kind": "word"
+},
+"w_ban": {
+"text": "ban",
+"kind": "word"
+},
+"w_bat": {
+"text": "bat",
+"kind": "word"
+},
+"w_bib": {
+"text": "bib",
+"kind": "word"
+},
+"w_bid": {
+"text": "bid",
+"kind": "word"
+},
+"w_big": {
+"text": "big",
+"kind": "word"
+},
+"w_bin": {
+"text": "bin",
+"kind": "word"
+},
+"w_bit": {
+"text": "bit",
+"kind": "word"
+},
+"w_blue": {
+"text": "blue",
+"kind": "word"
+},
+"w_cab": {
+"text": "cab",
+"kind": "word"
+},
+"w_can": {
+"text": "can",
+"kind": "word"
+},
+"w_cap": {
+"text": "cap",
+"kind": "word"
+},
+"w_cat": {
+"text": "cat",
+"kind": "word"
+},
+"w_come": {
+"text": "come",
+"kind": "word"
+},
+"w_dab": {
+"text": "dab",
+"kind": "word"
+},
+"w_dad": {
+"text": "dad",
+"kind": "word"
+},
+"w_dam": {
+"text": "dam",
+"kind": "word"
+},
+"w_did": {
+"text": "did",
+"kind": "word"
+},
+"w_dig": {
+"text": "dig",
+"kind": "word"
+},
+"w_dim": {
+"text": "dim",
+"kind": "word"
+},
+"w_dip": {
+"text": "dip",
+"kind": "word"
+},
+"w_down": {
+"text": "down",
+"kind": "word"
+},
+"w_fan": {
+"text": "fan",
+"kind": "word"
+},
+"w_fat": {
+"text": "fat",
+"kind": "word"
+},
+"w_fax": {
+"text": "fax",
+"kind": "word"
+},
+"w_fig": {
+"text": "fig",
+"kind": "word"
+},
+"w_fin": {
+"text": "fin",
+"kind": "word"
+},
+"w_find": {
+"text": "find",
+"kind": "word"
+},
+"w_fit": {
+"text": "fit",
+"kind": "word"
+},
+"w_fix": {
+"text": "fix",
+"kind": "word"
+},
+"w_for": {
+"text": "for",
+"kind": "word"
+},
+"w_funny": {
+"text": "funny",
+"kind": "word"
+},
+"w_gap": {
+"text": "gap",
+"kind": "word"
+},
+"w_gas": {
+"text": "gas",
+"kind": "word"
+},
+"w_go": {
+"text": "go",
+"kind": "word"
+},
+"w_had": {
+"text": "had",
+"kind": "word"
+},
+"w_ham": {
+"text": "ham",
+"kind": "word"
+},
+"w_has": {
+"text": "has",
+"kind": "word"
+},
+"w_hat": {
+"text": "hat",
+"kind": "word"
+},
+"w_help": {
+"text": "help",
+"kind": "word"
+},
+"w_here": {
+"text": "here",
+"kind": "word"
+},
+"w_hid": {
+"text": "hid",
+"kind": "word"
+},
+"w_him": {
+"text": "him",
+"kind": "word"
+},
+"w_hip": {
+"text": "hip",
+"kind": "word"
+},
+"w_his": {
+"text": "his",
+"kind": "word"
+},
+"w_hit": {
+"text": "hit",
+"kind": "word"
+},
+"w_i": {
+"text": "i",
+"kind": "word"
+},
+"w_in": {
+"text": "in",
+"kind": "word"
+},
+"w_is": {
+"text": "is",
+"kind": "word"
+},
+"w_it": {
+"text": "it",
+"kind": "word"
+},
+"w_jab": {
+"text": "jab",
+"kind": "word"
+},
+"w_jam": {
+"text": "jam",
+"kind": "word"
+},
+"w_jig": {
+"text": "jig",
+"kind": "word"
+},
+"w_jump": {
+"text": "jump",
+"kind": "word"
+},
+"w_kid": {
+"text": "kid",
+"kind": "word"
+},
+"w_kit": {
+"text": "kit",
+"kind": "word"
+},
+"w_lab": {
+"text": "lab",
+"kind": "word"
+},
+"w_lag": {
+"text": "lag",
+"kind": "word"
+},
+"w_lap": {
+"text": "lap",
+"kind": "word"
+},
+"w_lid": {
+"text": "lid",
+"kind": "word"
+},
+"w_lip": {
+"text": "lip",
+"kind": "word"
+},
+"w_lit": {
+"text": "lit",
+"kind": "word"
+},
+"w_little": {
+"text": "little",
+"kind": "word"
+},
+"w_look": {
+"text": "look",
+"kind": "word"
+},
+"w_mad": {
+"text": "mad",
+"kind": "word"
+},
+"w_make": {
+"text": "make",
+"kind": "word"
+},
+"w_man": {
+"text": "man",
+"kind": "word"
+},
+"w_map": {
+"text": "map",
+"kind": "word"
+},
+"w_mat": {
+"text": "mat",
+"kind": "word"
+},
+"w_max": {
+"text": "max",
+"kind": "word"
+},
+"w_me": {
+"text": "me",
+"kind": "word"
+},
+"w_mix": {
+"text": "mix",
+"kind": "word"
+},
+"w_my": {
+"text": "my",
+"kind": "word"
+},
+"w_nag": {
+"text": "nag",
+"kind": "word"
+},
+"w_nap": {
+"text": "nap",
+"kind": "word"
+},
+"w_nip": {
+"text": "nip",
+"kind": "word"
+},
+"w_not": {
+"text": "not",
+"kind": "word"
+},
+"w_one": {
+"text": "one",
+"kind": "word"
+},
+"w_pad": {
+"text": "pad",
+"kind": "word"
+},
+"w_pal": {
+"text": "pal",
+"kind": "word"
+},
+"w_pan": {
+"text": "pan",
+"kind": "word"
+},
+"w_pat": {
+"text": "pat",
+"kind": "word"
+},
+"w_pig": {
+"text": "pig",
+"kind": "word"
+},
+"w_pin": {
+"text": "pin",
+"kind": "word"
+},
+"w_pit": {
+"text": "pit",
+"kind": "word"
+},
+"w_play": {
+"text": "play",
+"kind": "word"
+},
+"w_quiz": {
+"text": "quiz",
+"kind": "word"
+},
+"w_rag": {
+"text": "rag",
+"kind": "word"
+},
+"w_ram": {
+"text": "ram",
+"kind": "word"
+},
+"w_ran": {
+"text": "ran",
+"kind": "word"
+},
+"w_rap": {
+"text": "rap",
+"kind": "word"
+},
+"w_rat": {
+"text": "rat",
+"kind": "word"
+},
+"w_red": {
+"text": "red",
+"kind": "word"
+},
+"w_rib": {
+"text": "rib",
+"kind": "word"
+},
+"w_rid": {
+"text": "rid",
+"kind": "word"
+},
+"w_rim": {
+"text": "rim",
+"kind": "word"
+},
+"w_rip": {
+"text": "rip",
+"kind": "word"
+},
+"w_run": {
+"text": "run",
+"kind": "word"
+},
+"w_sad": {
+"text": "sad",
+"kind": "word"
+},
+"w_said": {
+"text": "said",
+"kind": "word"
+},
+"w_sap": {
+"text": "sap",
+"kind": "word"
+},
+"w_sat": {
+"text": "sat",
+"kind": "word"
+},
+"w_see": {
+"text": "see",
+"kind": "word"
+},
+"w_sip": {
+"text": "sip",
+"kind": "word"
+},
+"w_sit": {
+"text": "sit",
+"kind": "word"
+},
+"w_six": {
+"text": "six",
+"kind": "word"
+},
+"w_tab": {
+"text": "tab",
+"kind": "word"
+},
+"w_tag": {
+"text": "tag",
+"kind": "word"
+},
+"w_tan": {
+"text": "tan",
+"kind": "word"
+},
+"w_tap": {
+"text": "tap",
+"kind": "word"
+},
+"w_tax": {
+"text": "tax",
+"kind": "word"
+},
+"w_the": {
+"text": "the",
+"kind": "word"
+},
+"w_three": {
+"text": "three",
+"kind": "word"
+},
+"w_tin": {
+"text": "tin",
+"kind": "word"
+},
+"w_tip": {
+"text": "tip",
+"kind": "word"
+},
+"w_to": {
+"text": "to",
+"kind": "word"
+},
+"w_two": {
+"text": "two",
+"kind": "word"
+},
+"w_up": {
+"text": "up",
+"kind": "word"
+},
+"w_van": {
+"text": "van",
+"kind": "word"
+},
+"w_wag": {
+"text": "wag",
+"kind": "word"
+},
+"w_wax": {
+"text": "wax",
+"kind": "word"
+},
+"w_we": {
+"text": "we",
+"kind": "word"
+},
+"w_where": {
+"text": "where",
+"kind": "word"
+},
+"w_wig": {
+"text": "wig",
+"kind": "word"
+},
+"w_win": {
+"text": "win",
+"kind": "word"
+},
+"w_wiz": {
+"text": "wiz",
+"kind": "word"
+},
+"w_yak": {
+"text": "yak",
+"kind": "word"
+},
+"w_yam": {
+"text": "yam",
+"kind": "word"
+},
+"w_yellow": {
+"text": "yellow",
+"kind": "word"
+},
+"w_you": {
+"text": "you",
+"kind": "word"
+},
+"w_zap": {
+"text": "zap",
+"kind": "word"
+},
+"w_zip": {
+"text": "zip",
+"kind": "word"
+},
+"w_bed": {
+"text": "bed",
+"kind": "word"
+},
+"w_beg": {
+"text": "beg",
+"kind": "word"
+},
+"w_bet": {
+"text": "bet",
+"kind": "word"
+},
+"w_bog": {
+"text": "bog",
+"kind": "word"
+},
+"w_box": {
+"text": "box",
+"kind": "word"
+},
+"w_bud": {
+"text": "bud",
+"kind": "word"
+},
+"w_bug": {
+"text": "bug",
+"kind": "word"
+},
+"w_bun": {
+"text": "bun",
+"kind": "word"
+},
+"w_bus": {
+"text": "bus",
+"kind": "word"
+},
+"w_but": {
+"text": "but",
+"kind": "word"
+},
+"w_cob": {
+"text": "cob",
+"kind": "word"
+},
+"w_cog": {
+"text": "cog",
+"kind": "word"
+},
+"w_cop": {
+"text": "cop",
+"kind": "word"
+},
+"w_cot": {
+"text": "cot",
+"kind": "word"
+},
+"w_cub": {
+"text": "cub",
+"kind": "word"
+},
+"w_cup": {
+"text": "cup",
+"kind": "word"
+},
+"w_cut": {
+"text": "cut",
+"kind": "word"
+},
+"w_den": {
+"text": "den",
+"kind": "word"
+},
+"w_dog": {
+"text": "dog",
+"kind": "word"
+},
+"w_dot": {
+"text": "dot",
+"kind": "word"
+},
+"w_dug": {
+"text": "dug",
+"kind": "word"
+},
+"w_fed": {
+"text": "fed",
+"kind": "word"
+},
+"w_fog": {
+"text": "fog",
+"kind": "word"
+},
+"w_fox": {
+"text": "fox",
+"kind": "word"
+},
+"w_fun": {
+"text": "fun",
+"kind": "word"
+},
+"w_fuzz": {
+"text": "fuzz",
+"kind": "word"
+},
+"w_gem": {
+"text": "gem",
+"kind": "word"
+},
+"w_get": {
+"text": "get",
+"kind": "word"
+},
+"w_got": {
+"text": "got",
+"kind": "word"
+},
+"w_gum": {
+"text": "gum",
+"kind": "word"
+},
+"w_hem": {
+"text": "hem",
+"kind": "word"
+},
+"w_hen": {
+"text": "hen",
+"kind": "word"
+},
+"w_hog": {
+"text": "hog",
+"kind": "word"
+},
+"w_hop": {
+"text": "hop",
+"kind": "word"
+},
+"w_hot": {
+"text": "hot",
+"kind": "word"
+},
+"w_hub": {
+"text": "hub",
+"kind": "word"
+},
+"w_hug": {
+"text": "hug",
+"kind": "word"
+},
+"w_hum": {
+"text": "hum",
+"kind": "word"
+},
+"w_hut": {
+"text": "hut",
+"kind": "word"
+},
+"w_jet": {
+"text": "jet",
+"kind": "word"
+},
+"w_job": {
+"text": "job",
+"kind": "word"
+},
+"w_jog": {
+"text": "jog",
+"kind": "word"
+},
+"w_jug": {
+"text": "jug",
+"kind": "word"
+},
+"w_keg": {
+"text": "keg",
+"kind": "word"
+},
+"w_led": {
+"text": "led",
+"kind": "word"
+},
+"w_leg": {
+"text": "leg",
+"kind": "word"
+},
+"w_let": {
+"text": "let",
+"kind": "word"
+},
+"w_log": {
+"text": "log",
+"kind": "word"
+},
+"w_lot": {
+"text": "lot",
+"kind": "word"
+},
+"w_men": {
+"text": "men",
+"kind": "word"
+},
+"w_met": {
+"text": "met",
+"kind": "word"
+},
+"w_mom": {
+"text": "mom",
+"kind": "word"
+},
+"w_mop": {
+"text": "mop",
+"kind": "word"
+},
+"w_mud": {
+"text": "mud",
+"kind": "word"
+},
+"w_mug": {
+"text": "mug",
+"kind": "word"
+},
+"w_net": {
+"text": "net",
+"kind": "word"
+},
+"w_nod": {
+"text": "nod",
+"kind": "word"
+},
+"w_nut": {
+"text": "nut",
+"kind": "word"
+},
+"w_on": {
+"text": "on",
+"kind": "word"
+},
+"w_ox": {
+"text": "ox",
+"kind": "word"
+},
+"w_peg": {
+"text": "peg",
+"kind": "word"
+},
+"w_pen": {
+"text": "pen",
+"kind": "word"
+},
+"w_pet": {
+"text": "pet",
+"kind": "word"
+},
+"w_pod": {
+"text": "pod",
+"kind": "word"
+},
+"w_pop": {
+"text": "pop",
+"kind": "word"
+},
+"w_pup": {
+"text": "pup",
+"kind": "word"
+},
+"w_rob": {
+"text": "rob",
+"kind": "word"
+},
+"w_rod": {
+"text": "rod",
+"kind": "word"
+},
+"w_rub": {
+"text": "rub",
+"kind": "word"
+},
+"w_rug": {
+"text": "rug",
+"kind": "word"
+},
+"w_set": {
+"text": "set",
+"kind": "word"
+},
+"w_sob": {
+"text": "sob",
+"kind": "word"
+},
+"w_sub": {
+"text": "sub",
+"kind": "word"
+},
+"w_sum": {
+"text": "sum",
+"kind": "word"
+},
+"w_sun": {
+"text": "sun",
+"kind": "word"
+},
+"w_ten": {
+"text": "ten",
+"kind": "word"
+},
+"w_top": {
+"text": "top",
+"kind": "word"
+},
+"w_tub": {
+"text": "tub",
+"kind": "word"
+},
+"w_tug": {
+"text": "tug",
+"kind": "word"
+},
+"w_vet": {
+"text": "vet",
+"kind": "word"
+},
+"w_web": {
+"text": "web",
+"kind": "word"
+},
+"w_wed": {
+"text": "wed",
+"kind": "word"
+},
+"w_wet": {
+"text": "wet",
+"kind": "word"
+},
+"w_yes": {
+"text": "yes",
+"kind": "word"
+},
+"w_yet": {
+"text": "yet",
+"kind": "word"
+},
+"w_yum": {
+"text": "yum",
+"kind": "word"
+},
+"w_yup": {
+"text": "yup",
+"kind": "word"
+},
+"w_all": {
+"text": "all",
+"kind": "word"
+},
+"w_am": {
+"text": "am",
+"kind": "word"
+},
+"w_are": {
+"text": "are",
+"kind": "word"
+},
+"w_at": {
+"text": "at",
+"kind": "word"
+},
+"w_ate": {
+"text": "ate",
+"kind": "word"
+},
+"w_back": {
+"text": "back",
+"kind": "word"
+},
+"w_bang": {
+"text": "bang",
+"kind": "word"
+},
+"w_batch": {
+"text": "batch",
+"kind": "word"
+},
+"w_bath": {
+"text": "bath",
+"kind": "word"
+},
+"w_be": {
+"text": "be",
+"kind": "word"
+},
+"w_bell": {
+"text": "bell",
+"kind": "word"
+},
+"w_black": {
+"text": "black",
+"kind": "word"
+},
+"w_boss": {
+"text": "boss",
+"kind": "word"
+},
+"w_brown": {
+"text": "brown",
+"kind": "word"
+},
+"w_buzz": {
+"text": "buzz",
+"kind": "word"
+},
+"w_came": {
+"text": "came",
+"kind": "word"
+},
+"w_cash": {
+"text": "cash",
+"kind": "word"
+},
+"w_catch": {
+"text": "catch",
+"kind": "word"
+},
+"w_chat": {
+"text": "chat",
+"kind": "word"
+},
+"w_check": {
+"text": "check",
+"kind": "word"
+},
+"w_chess": {
+"text": "chess",
+"kind": "word"
+},
+"w_chick": {
+"text": "chick",
+"kind": "word"
+},
+"w_chin": {
+"text": "chin",
+"kind": "word"
+},
+"w_chip": {
+"text": "chip",
+"kind": "word"
+},
+"w_chop": {
+"text": "chop",
+"kind": "word"
+},
+"w_cliff": {
+"text": "cliff",
+"kind": "word"
+},
+"w_cuff": {
+"text": "cuff",
+"kind": "word"
+},
+"w_dash": {
+"text": "dash",
+"kind": "word"
+},
+"w_deck": {
+"text": "deck",
+"kind": "word"
+},
+"w_ding": {
+"text": "ding",
+"kind": "word"
+},
+"w_dish": {
+"text": "dish",
+"kind": "word"
+},
+"w_do": {
+"text": "do",
+"kind": "word"
+},
+"w_dock": {
+"text": "dock",
+"kind": "word"
+},
+"w_doll": {
+"text": "doll",
+"kind": "word"
+},
+"w_duck": {
+"text": "duck",
+"kind": "word"
+},
+"w_dull": {
+"text": "dull",
+"kind": "word"
+},
+"w_eat": {
+"text": "eat",
+"kind": "word"
+},
+"w_fell": {
+"text": "fell",
+"kind": "word"
+},
+"w_fetch": {
+"text": "fetch",
+"kind": "word"
+},
+"w_fill": {
+"text": "fill",
+"kind": "word"
+},
+"w_fish": {
+"text": "fish",
+"kind": "word"
+},
+"w_fizz": {
+"text": "fizz",
+"kind": "word"
+},
+"w_four": {
+"text": "four",
+"kind": "word"
+},
+"w_fuss": {
+"text": "fuss",
+"kind": "word"
+},
+"w_gong": {
+"text": "gong",
+"kind": "word"
+},
+"w_good": {
+"text": "good",
+"kind": "word"
+},
+"w_gull": {
+"text": "gull",
+"kind": "word"
+},
+"w_hang": {
+"text": "hang",
+"kind": "word"
+},
+"w_hatch": {
+"text": "hatch",
+"kind": "word"
+},
+"w_have": {
+"text": "have",
+"kind": "word"
+},
+"w_he": {
+"text": "he",
+"kind": "word"
+},
+"w_hill": {
+"text": "hill",
+"kind": "word"
+},
+"w_hiss": {
+"text": "hiss",
+"kind": "word"
+},
+"w_huff": {
+"text": "huff",
+"kind": "word"
+},
+"w_hull": {
+"text": "hull",
+"kind": "word"
+},
+"w_hung": {
+"text": "hung",
+"kind": "word"
+},
+"w_hush": {
+"text": "hush",
+"kind": "word"
+},
+"w_into": {
+"text": "into",
+"kind": "word"
+},
+"w_itch": {
+"text": "itch",
+"kind": "word"
+},
+"w_jack": {
+"text": "jack",
+"kind": "word"
+},
+"w_jazz": {
+"text": "jazz",
+"kind": "word"
+},
+"w_kick": {
+"text": "kick",
+"kind": "word"
+},
+"w_king": {
+"text": "king",
+"kind": "word"
+},
+"w_kiss": {
+"text": "kiss",
+"kind": "word"
+},
+"w_lack": {
+"text": "lack",
+"kind": "word"
+},
+"w_lash": {
+"text": "lash",
+"kind": "word"
+},
+"w_latch": {
+"text": "latch",
+"kind": "word"
+},
+"w_less": {
+"text": "less",
+"kind": "word"
+},
+"w_lick": {
+"text": "lick",
+"kind": "word"
+},
+"w_like": {
+"text": "like",
+"kind": "word"
+},
+"w_lock": {
+"text": "lock",
+"kind": "word"
+},
+"w_long": {
+"text": "long",
+"kind": "word"
+},
+"w_luck": {
+"text": "luck",
+"kind": "word"
+},
+"w_lung": {
+"text": "lung",
+"kind": "word"
+},
+"w_mash": {
+"text": "mash",
+"kind": "word"
+},
+"w_match": {
+"text": "match",
+"kind": "word"
+},
+"w_math": {
+"text": "math",
+"kind": "word"
+},
+"w_mess": {
+"text": "mess",
+"kind": "word"
+},
+"w_mill": {
+"text": "mill",
+"kind": "word"
+},
+"w_miss": {
+"text": "miss",
+"kind": "word"
+},
+"w_moss": {
+"text": "moss",
+"kind": "word"
+},
+"w_moth": {
+"text": "moth",
+"kind": "word"
+},
+"w_much": {
+"text": "much",
+"kind": "word"
+},
+"w_muck": {
+"text": "muck",
+"kind": "word"
+},
+"w_must": {
+"text": "must",
+"kind": "word"
+},
+"w_neck": {
+"text": "neck",
+"kind": "word"
+},
+"w_new": {
+"text": "new",
+"kind": "word"
+},
+"w_no": {
+"text": "no",
+"kind": "word"
+},
+"w_now": {
+"text": "now",
+"kind": "word"
+},
+"w_off": {
+"text": "off",
+"kind": "word"
+},
+"w_our": {
+"text": "our",
+"kind": "word"
+},
+"w_out": {
+"text": "out",
+"kind": "word"
+},
+"w_pack": {
+"text": "pack",
+"kind": "word"
+},
+"w_patch": {
+"text": "patch",
+"kind": "word"
+},
+"w_path": {
+"text": "path",
+"kind": "word"
+},
+"w_peck": {
+"text": "peck",
+"kind": "word"
+},
+"w_pick": {
+"text": "pick",
+"kind": "word"
+},
+"w_pill": {
+"text": "pill",
+"kind": "word"
+},
+"w_pitch": {
+"text": "pitch",
+"kind": "word"
+},
+"w_please": {
+"text": "please",
+"kind": "word"
+},
+"w_pretty": {
+"text": "pretty",
+"kind": "word"
+},
+"w_puck": {
+"text": "puck",
+"kind": "word"
+},
+"w_puff": {
+"text": "puff",
+"kind": "word"
+},
+"w_rack": {
+"text": "rack",
+"kind": "word"
+},
+"w_rang": {
+"text": "rang",
+"kind": "word"
+},
+"w_rich": {
+"text": "rich",
+"kind": "word"
+},
+"w_ride": {
+"text": "ride",
+"kind": "word"
+},
+"w_ring": {
+"text": "ring",
+"kind": "word"
+},
+"w_rock": {
+"text": "rock",
+"kind": "word"
+},
+"w_rung": {
+"text": "rung",
+"kind": "word"
+},
+"w_rush": {
+"text": "rush",
+"kind": "word"
+},
+"w_sack": {
+"text": "sack",
+"kind": "word"
+},
+"w_sang": {
+"text": "sang",
+"kind": "word"
+},
+"w_sash": {
+"text": "sash",
+"kind": "word"
+},
+"w_saw": {
+"text": "saw",
+"kind": "word"
+},
+"w_say": {
+"text": "say",
+"kind": "word"
+},
+"w_sell": {
+"text": "sell",
+"kind": "word"
+},
+"w_shack": {
+"text": "shack",
+"kind": "word"
+},
+"w_she": {
+"text": "she",
+"kind": "word"
+},
+"w_shed": {
+"text": "shed",
+"kind": "word"
+},
+"w_shell": {
+"text": "shell",
+"kind": "word"
+},
+"w_shin": {
+"text": "shin",
+"kind": "word"
+},
+"w_ship": {
+"text": "ship",
+"kind": "word"
+},
+"w_shop": {
+"text": "shop",
+"kind": "word"
+},
+"w_shot": {
+"text": "shot",
+"kind": "word"
+},
+"w_shut": {
+"text": "shut",
+"kind": "word"
+},
+"w_sick": {
+"text": "sick",
+"kind": "word"
+},
+"w_sing": {
+"text": "sing",
+"kind": "word"
+},
+"w_so": {
+"text": "so",
+"kind": "word"
+},
+"w_sock": {
+"text": "sock",
+"kind": "word"
+},
+"w_song": {
+"text": "song",
+"kind": "word"
+},
+"w_soon": {
+"text": "soon",
+"kind": "word"
+},
+"w_stuff": {
+"text": "stuff",
+"kind": "word"
+},
+"w_such": {
+"text": "such",
+"kind": "word"
+},
+"w_suck": {
+"text": "suck",
+"kind": "word"
+},
+"w_sung": {
+"text": "sung",
+"kind": "word"
+},
+"w_tack": {
+"text": "tack",
+"kind": "word"
+},
+"w_tell": {
+"text": "tell",
+"kind": "word"
+},
+"w_that": {
+"text": "that",
+"kind": "word"
+},
+"w_them": {
+"text": "them",
+"kind": "word"
+},
+"w_then": {
+"text": "then",
+"kind": "word"
+},
+"w_there": {
+"text": "there",
+"kind": "word"
+},
+"w_they": {
+"text": "they",
+"kind": "word"
+},
+"w_thick": {
+"text": "thick",
+"kind": "word"
+},
+"w_thin": {
+"text": "thin",
+"kind": "word"
+},
+"w_this": {
+"text": "this",
+"kind": "word"
+},
+"w_thud": {
+"text": "thud",
+"kind": "word"
+},
+"w_tick": {
+"text": "tick",
+"kind": "word"
+},
+"w_too": {
+"text": "too",
+"kind": "word"
+},
+"w_toss": {
+"text": "toss",
+"kind": "word"
+},
+"w_tuck": {
+"text": "tuck",
+"kind": "word"
+},
+"w_under": {
+"text": "under",
+"kind": "word"
+},
+"w_want": {
+"text": "want",
+"kind": "word"
+},
+"w_was": {
+"text": "was",
+"kind": "word"
+},
+"w_well": {
+"text": "well",
+"kind": "word"
+},
+"w_went": {
+"text": "went",
+"kind": "word"
+},
+"w_whack": {
+"text": "whack",
+"kind": "word"
+},
+"w_what": {
+"text": "what",
+"kind": "word"
+},
+"w_when": {
+"text": "when",
+"kind": "word"
+},
+"w_which": {
+"text": "which",
+"kind": "word"
+},
+"w_whip": {
+"text": "whip",
+"kind": "word"
+},
+"w_white": {
+"text": "white",
+"kind": "word"
+},
+"w_whiz": {
+"text": "whiz",
+"kind": "word"
+},
+"w_who": {
+"text": "who",
+"kind": "word"
+},
+"w_wick": {
+"text": "wick",
+"kind": "word"
+},
+"w_will": {
+"text": "will",
+"kind": "word"
+},
+"w_wing": {
+"text": "wing",
+"kind": "word"
+},
+"w_wish": {
+"text": "wish",
+"kind": "word"
+},
+"w_with": {
+"text": "with",
+"kind": "word"
+},
+"w_yell": {
+"text": "yell",
+"kind": "word"
+},
+"w_apple": {
+"text": "apple",
+"kind": "word"
+},
+"w_baby": {
+"text": "baby",
+"kind": "word"
+},
+"w_ball": {
+"text": "ball",
+"kind": "word"
+},
+"w_bear": {
+"text": "bear",
+"kind": "word"
+},
+"w_bird": {
+"text": "bird",
+"kind": "word"
+},
+"w_birthday": {
+"text": "birthday",
+"kind": "word"
+},
+"w_blob": {
+"text": "blob",
+"kind": "word"
+},
+"w_block": {
+"text": "block",
+"kind": "word"
+},
+"w_blot": {
+"text": "blot",
+"kind": "word"
+},
+"w_blush": {
+"text": "blush",
+"kind": "word"
+},
+"w_boat": {
+"text": "boat",
+"kind": "word"
+},
+"w_boy": {
+"text": "boy",
+"kind": "word"
+},
+"w_brag": {
+"text": "brag",
+"kind": "word"
+},
+"w_brat": {
+"text": "brat",
+"kind": "word"
+},
+"w_bread": {
+"text": "bread",
+"kind": "word"
+},
+"w_bred": {
+"text": "bred",
+"kind": "word"
+},
+"w_brick": {
+"text": "brick",
+"kind": "word"
+},
+"w_brim": {
+"text": "brim",
+"kind": "word"
+},
+"w_brother": {
+"text": "brother",
+"kind": "word"
+},
+"w_brush": {
+"text": "brush",
+"kind": "word"
+},
+"w_cake": {
+"text": "cake",
+"kind": "word"
+},
+"w_car": {
+"text": "car",
+"kind": "word"
+},
+"w_chair": {
+"text": "chair",
+"kind": "word"
+},
+"w_chicken": {
+"text": "chicken",
+"kind": "word"
+},
+"w_children": {
+"text": "children",
+"kind": "word"
+},
+"w_clam": {
+"text": "clam",
+"kind": "word"
+},
+"w_clan": {
+"text": "clan",
+"kind": "word"
+},
+"w_clap": {
+"text": "clap",
+"kind": "word"
+},
+"w_clasp": {
+"text": "clasp",
+"kind": "word"
+},
+"w_class": {
+"text": "class",
+"kind": "word"
+},
+"w_click": {
+"text": "click",
+"kind": "word"
+},
+"w_cling": {
+"text": "cling",
+"kind": "word"
+},
+"w_clip": {
+"text": "clip",
+"kind": "word"
+},
+"w_clock": {
+"text": "clock",
+"kind": "word"
+},
+"w_clog": {
+"text": "clog",
+"kind": "word"
+},
+"w_club": {
+"text": "club",
+"kind": "word"
+},
+"w_clung": {
+"text": "clung",
+"kind": "word"
+},
+"w_coat": {
+"text": "coat",
+"kind": "word"
+},
+"w_corn": {
+"text": "corn",
+"kind": "word"
+},
+"w_cow": {
+"text": "cow",
+"kind": "word"
+},
+"w_crab": {
+"text": "crab",
+"kind": "word"
+},
+"w_cram": {
+"text": "cram",
+"kind": "word"
+},
+"w_crash": {
+"text": "crash",
+"kind": "word"
+},
+"w_crib": {
+"text": "crib",
+"kind": "word"
+},
+"w_crisp": {
+"text": "crisp",
+"kind": "word"
+},
+"w_crop": {
+"text": "crop",
+"kind": "word"
+},
+"w_cross": {
+"text": "cross",
+"kind": "word"
+},
+"w_crush": {
+"text": "crush",
+"kind": "word"
+},
+"w_crust": {
+"text": "crust",
+"kind": "word"
+},
+"w_day": {
+"text": "day",
+"kind": "word"
+},
+"w_door": {
+"text": "door",
+"kind": "word"
+},
+"w_drab": {
+"text": "drab",
+"kind": "word"
+},
+"w_drag": {
+"text": "drag",
+"kind": "word"
+},
+"w_dress": {
+"text": "dress",
+"kind": "word"
+},
+"w_drift": {
+"text": "drift",
+"kind": "word"
+},
+"w_drip": {
+"text": "drip",
+"kind": "word"
+},
+"w_drop": {
+"text": "drop",
+"kind": "word"
+},
+"w_drug": {
+"text": "drug",
+"kind": "word"
+},
+"w_drum": {
+"text": "drum",
+"kind": "word"
+},
+"w_egg": {
+"text": "egg",
+"kind": "word"
+},
+"w_eye": {
+"text": "eye",
+"kind": "word"
+},
+"w_farm": {
+"text": "farm",
+"kind": "word"
+},
+"w_farmer": {
+"text": "farmer",
+"kind": "word"
+},
+"w_father": {
+"text": "father",
+"kind": "word"
+},
+"w_feet": {
+"text": "feet",
+"kind": "word"
+},
+"w_fire": {
+"text": "fire",
+"kind": "word"
+},
+"w_flag": {
+"text": "flag",
+"kind": "word"
+},
+"w_flap": {
+"text": "flap",
+"kind": "word"
+},
+"w_flash": {
+"text": "flash",
+"kind": "word"
+},
+"w_flat": {
+"text": "flat",
+"kind": "word"
+},
+"w_fled": {
+"text": "fled",
+"kind": "word"
+},
+"w_flip": {
+"text": "flip",
+"kind": "word"
+},
+"w_flock": {
+"text": "flock",
+"kind": "word"
+},
+"w_floor": {
+"text": "floor",
+"kind": "word"
+},
+"w_flop": {
+"text": "flop",
+"kind": "word"
+},
+"w_flower": {
+"text": "flower",
+"kind": "word"
+},
+"w_fluff": {
+"text": "fluff",
+"kind": "word"
+},
+"w_fresh": {
+"text": "fresh",
+"kind": "word"
+},
+"w_frog": {
+"text": "frog",
+"kind": "word"
+},
+"w_from": {
+"text": "from",
+"kind": "word"
+},
+"w_frost": {
+"text": "frost",
+"kind": "word"
+},
+"w_game": {
+"text": "game",
+"kind": "word"
+},
+"w_garden": {
+"text": "garden",
+"kind": "word"
+},
+"w_girl": {
+"text": "girl",
+"kind": "word"
+},
+"w_glad": {
+"text": "glad",
+"kind": "word"
+},
+"w_glass": {
+"text": "glass",
+"kind": "word"
+},
+"w_glint": {
+"text": "glint",
+"kind": "word"
+},
+"w_gloss": {
+"text": "gloss",
+"kind": "word"
+},
+"w_goodbye": {
+"text": "goodbye",
+"kind": "word"
+},
+"w_grab": {
+"text": "grab",
+"kind": "word"
+},
+"w_grand": {
+"text": "grand",
+"kind": "word"
+},
+"w_grass": {
+"text": "grass",
+"kind": "word"
+},
+"w_grill": {
+"text": "grill",
+"kind": "word"
+},
+"w_grin": {
+"text": "grin",
+"kind": "word"
+},
+"w_grip": {
+"text": "grip",
+"kind": "word"
+},
+"w_ground": {
+"text": "ground",
+"kind": "word"
+},
+"w_grub": {
+"text": "grub",
+"kind": "word"
+},
+"w_grunt": {
+"text": "grunt",
+"kind": "word"
+},
+"w_hand": {
+"text": "hand",
+"kind": "word"
+},
+"w_head": {
+"text": "head",
+"kind": "word"
+},
+"w_home": {
+"text": "home",
+"kind": "word"
+},
+"w_horse": {
+"text": "horse",
+"kind": "word"
+},
+"w_house": {
+"text": "house",
+"kind": "word"
+},
+"w_kitty": {
+"text": "kitty",
+"kind": "word"
+},
+"w_letter": {
+"text": "letter",
+"kind": "word"
+},
+"w_milk": {
+"text": "milk",
+"kind": "word"
+},
+"w_money": {
+"text": "money",
+"kind": "word"
+},
+"w_morning": {
+"text": "morning",
+"kind": "word"
+},
+"w_mother": {
+"text": "mother",
+"kind": "word"
+},
+"w_name": {
+"text": "name",
+"kind": "word"
+},
+"w_nest": {
+"text": "nest",
+"kind": "word"
+},
+"w_night": {
+"text": "night",
+"kind": "word"
+},
+"w_paper": {
+"text": "paper",
+"kind": "word"
+},
+"w_party": {
+"text": "party",
+"kind": "word"
+},
+"w_picture": {
+"text": "picture",
+"kind": "word"
+},
+"w_plan": {
+"text": "plan",
+"kind": "word"
+},
+"w_plank": {
+"text": "plank",
+"kind": "word"
+},
+"w_plop": {
+"text": "plop",
+"kind": "word"
+},
+"w_plot": {
+"text": "plot",
+"kind": "word"
+},
+"w_plug": {
+"text": "plug",
+"kind": "word"
+},
+"w_plum": {
+"text": "plum",
+"kind": "word"
+},
+"w_plus": {
+"text": "plus",
+"kind": "word"
+},
+"w_press": {
+"text": "press",
+"kind": "word"
+},
+"w_prim": {
+"text": "prim",
+"kind": "word"
+},
+"w_print": {
+"text": "print",
+"kind": "word"
+},
+"w_prop": {
+"text": "prop",
+"kind": "word"
+},
+"w_rabbit": {
+"text": "rabbit",
+"kind": "word"
+},
+"w_rain": {
+"text": "rain",
+"kind": "word"
+},
+"w_robin": {
+"text": "robin",
+"kind": "word"
+},
+"w_scab": {
+"text": "scab",
+"kind": "word"
+},
+"w_scalp": {
+"text": "scalp",
+"kind": "word"
+},
+"w_scan": {
+"text": "scan",
+"kind": "word"
+},
+"w_scat": {
+"text": "scat",
+"kind": "word"
+},
+"w_school": {
+"text": "school",
+"kind": "word"
+},
+"w_scrub": {
+"text": "scrub",
+"kind": "word"
+},
+"w_seed": {
+"text": "seed",
+"kind": "word"
+},
+"w_sheep": {
+"text": "sheep",
+"kind": "word"
+},
+"w_shoe": {
+"text": "shoe",
+"kind": "word"
+},
+"w_shrimp": {
+"text": "shrimp",
+"kind": "word"
+},
+"w_shrub": {
+"text": "shrub",
+"kind": "word"
+},
+"w_sister": {
+"text": "sister",
+"kind": "word"
+},
+"w_skid": {
+"text": "skid",
+"kind": "word"
+},
+"w_skin": {
+"text": "skin",
+"kind": "word"
+},
+"w_skip": {
+"text": "skip",
+"kind": "word"
+},
+"w_skit": {
+"text": "skit",
+"kind": "word"
+},
+"w_skunk": {
+"text": "skunk",
+"kind": "word"
+},
+"w_slam": {
+"text": "slam",
+"kind": "word"
+},
+"w_slant": {
+"text": "slant",
+"kind": "word"
+},
+"w_slap": {
+"text": "slap",
+"kind": "word"
+},
+"w_sled": {
+"text": "sled",
+"kind": "word"
+},
+"w_slid": {
+"text": "slid",
+"kind": "word"
+},
+"w_sling": {
+"text": "sling",
+"kind": "word"
+},
+"w_slip": {
+"text": "slip",
+"kind": "word"
+},
+"w_slot": {
+"text": "slot",
+"kind": "word"
+},
+"w_slug": {
+"text": "slug",
+"kind": "word"
+},
+"w_smash": {
+"text": "smash",
+"kind": "word"
+},
+"w_smell": {
+"text": "smell",
+"kind": "word"
+},
+"w_snack": {
+"text": "snack",
+"kind": "word"
+},
+"w_snap": {
+"text": "snap",
+"kind": "word"
+},
+"w_sniff": {
+"text": "sniff",
+"kind": "word"
+},
+"w_snip": {
+"text": "snip",
+"kind": "word"
+},
+"w_snob": {
+"text": "snob",
+"kind": "word"
+},
+"w_snow": {
+"text": "snow",
+"kind": "word"
+},
+"w_snub": {
+"text": "snub",
+"kind": "word"
+},
+"w_snug": {
+"text": "snug",
+"kind": "word"
+},
+"w_spat": {
+"text": "spat",
+"kind": "word"
+},
+"w_sped": {
+"text": "sped",
+"kind": "word"
+},
+"w_spell": {
+"text": "spell",
+"kind": "word"
+},
+"w_spin": {
+"text": "spin",
+"kind": "word"
+},
+"w_spit": {
+"text": "spit",
+"kind": "word"
+},
+"w_splash": {
+"text": "splash",
+"kind": "word"
+},
+"w_splint": {
+"text": "splint",
+"kind": "word"
+},
+"w_spot": {
+"text": "spot",
+"kind": "word"
+},
+"w_spring": {
+"text": "spring",
+"kind": "word"
+},
+"w_sprint": {
+"text": "sprint",
+"kind": "word"
+},
+"w_spun": {
+"text": "spun",
+"kind": "word"
+},
+"w_squirrel": {
+"text": "squirrel",
+"kind": "word"
+},
+"w_stab": {
+"text": "stab",
+"kind": "word"
+},
+"w_stack": {
+"text": "stack",
+"kind": "word"
+},
+"w_stag": {
+"text": "stag",
+"kind": "word"
+},
+"w_stem": {
+"text": "stem",
+"kind": "word"
+},
+"w_step": {
+"text": "step",
+"kind": "word"
+},
+"w_stick": {
+"text": "stick",
+"kind": "word"
+},
+"w_stiff": {
+"text": "stiff",
+"kind": "word"
+},
+"w_stomp": {
+"text": "stomp",
+"kind": "word"
+},
+"w_stop": {
+"text": "stop",
+"kind": "word"
+},
+"w_strand": {
+"text": "strand",
+"kind": "word"
+},
+"w_strap": {
+"text": "strap",
+"kind": "word"
+},
+"w_street": {
+"text": "street",
+"kind": "word"
+},
+"w_string": {
+"text": "string",
+"kind": "word"
+},
+"w_strip": {
+"text": "strip",
+"kind": "word"
+},
+"w_struck": {
+"text": "struck",
+"kind": "word"
+},
+"w_stub": {
+"text": "stub",
+"kind": "word"
+},
+"w_stuck": {
+"text": "stuck",
+"kind": "word"
+},
+"w_swam": {
+"text": "swam",
+"kind": "word"
+},
+"w_swell": {
+"text": "swell",
+"kind": "word"
+},
+"w_swim": {
+"text": "swim",
+"kind": "word"
+},
+"w_swing": {
+"text": "swing",
+"kind": "word"
+},
+"w_table": {
+"text": "table",
+"kind": "word"
+},
+"w_thing": {
+"text": "thing",
+"kind": "word"
+},
+"w_thrill": {
+"text": "thrill",
+"kind": "word"
+},
+"w_throb": {
+"text": "throb",
+"kind": "word"
+},
+"w_time": {
+"text": "time",
+"kind": "word"
+},
+"w_toy": {
+"text": "toy",
+"kind": "word"
+},
+"w_tram": {
+"text": "tram",
+"kind": "word"
+},
+"w_trap": {
+"text": "trap",
+"kind": "word"
+},
+"w_tree": {
+"text": "tree",
+"kind": "word"
+},
+"w_trick": {
+"text": "trick",
+"kind": "word"
+},
+"w_trim": {
+"text": "trim",
+"kind": "word"
+},
+"w_trip": {
+"text": "trip",
+"kind": "word"
+},
+"w_trot": {
+"text": "trot",
+"kind": "word"
+},
+"w_truck": {
+"text": "truck",
+"kind": "word"
+},
+"w_trust": {
+"text": "trust",
+"kind": "word"
+},
+"w_twig": {
+"text": "twig",
+"kind": "word"
+},
+"w_twin": {
+"text": "twin",
+"kind": "word"
+},
+"w_twist": {
+"text": "twist",
+"kind": "word"
+},
+"w_watch": {
+"text": "watch",
+"kind": "word"
+},
+"w_water": {
+"text": "water",
+"kind": "word"
+},
+"w_way": {
+"text": "way",
+"kind": "word"
+},
+"w_wind": {
+"text": "wind",
+"kind": "word"
+},
+"w_window": {
+"text": "window",
+"kind": "word"
+},
+"w_wood": {
+"text": "wood",
+"kind": "word"
+},
+"w_after": {
+"text": "after",
+"kind": "word"
+},
+"w_again": {
+"text": "again",
+"kind": "word"
+},
+"w_an": {
+"text": "an",
+"kind": "word"
+},
+"w_ant": {
+"text": "ant",
+"kind": "word"
+},
+"w_ants": {
+"text": "ants",
+"kind": "word"
+},
+"w_any": {
+"text": "any",
+"kind": "word"
+},
+"w_apples": {
+"text": "apples",
+"kind": "word"
+},
+"w_as": {
+"text": "as",
+"kind": "word"
+},
+"w_ask": {
+"text": "ask",
+"kind": "word"
+},
+"w_bags": {
+"text": "bags",
+"kind": "word"
+},
+"w_band": {
+"text": "band",
+"kind": "word"
+},
+"w_bank": {
+"text": "bank",
+"kind": "word"
+},
+"w_banks": {
+"text": "banks",
+"kind": "word"
+},
+"w_baths": {
+"text": "baths",
+"kind": "word"
+},
+"w_bats": {
+"text": "bats",
+"kind": "word"
+},
+"w_beds": {
+"text": "beds",
+"kind": "word"
+},
+"w_bells": {
+"text": "bells",
+"kind": "word"
+},
+"w_belt": {
+"text": "belt",
+"kind": "word"
+},
+"w_bend": {
+"text": "bend",
+"kind": "word"
+},
+"w_bent": {
+"text": "bent",
+"kind": "word"
+},
+"w_best": {
+"text": "best",
+"kind": "word"
+},
+"w_birds": {
+"text": "birds",
+"kind": "word"
+},
+"w_blacks": {
+"text": "blacks",
+"kind": "word"
+},
+"w_boats": {
+"text": "boats",
+"kind": "word"
+},
+"w_bond": {
+"text": "bond",
+"kind": "word"
+},
+"w_boxes": {
+"text": "boxes",
+"kind": "word"
+},
+"w_boys": {
+"text": "boys",
+"kind": "word"
+},
+"w_bricks": {
+"text": "bricks",
+"kind": "word"
+},
+"w_browns": {
+"text": "browns",
+"kind": "word"
+},
+"w_bugs": {
+"text": "bugs",
+"kind": "word"
+},
+"w_bulb": {
+"text": "bulb",
+"kind": "word"
+},
+"w_bulbs": {
+"text": "bulbs",
+"kind": "word"
+},
+"w_bump": {
+"text": "bump",
+"kind": "word"
+},
+"w_bunk": {
+"text": "bunk",
+"kind": "word"
+},
+"w_buns": {
+"text": "buns",
+"kind": "word"
+},
+"w_buses": {
+"text": "buses",
+"kind": "word"
+},
+"w_by": {
+"text": "by",
+"kind": "word"
+},
+"w_cabs": {
+"text": "cabs",
+"kind": "word"
+},
+"w_cakes": {
+"text": "cakes",
+"kind": "word"
+},
+"w_camp": {
+"text": "camp",
+"kind": "word"
+},
+"w_camps": {
+"text": "camps",
+"kind": "word"
+},
+"w_caps": {
+"text": "caps",
+"kind": "word"
+},
+"w_cars": {
+"text": "cars",
+"kind": "word"
+},
+"w_cast": {
+"text": "cast",
+"kind": "word"
+},
+"w_cats": {
+"text": "cats",
+"kind": "word"
+},
+"w_chicks": {
+"text": "chicks",
+"kind": "word"
+},
+"w_clips": {
+"text": "clips",
+"kind": "word"
+},
+"w_clocks": {
+"text": "clocks",
+"kind": "word"
+},
+"w_coats": {
+"text": "coats",
+"kind": "word"
+},
+"w_cots": {
+"text": "cots",
+"kind": "word"
+},
+"w_could": {
+"text": "could",
+"kind": "word"
+},
+"w_cows": {
+"text": "cows",
+"kind": "word"
+},
+"w_crabs": {
+"text": "crabs",
+"kind": "word"
+},
+"w_cribs": {
+"text": "cribs",
+"kind": "word"
+},
+"w_cubs": {
+"text": "cubs",
+"kind": "word"
+},
+"w_cups": {
+"text": "cups",
+"kind": "word"
+},
+"w_damp": {
+"text": "damp",
+"kind": "word"
+},
+"w_decks": {
+"text": "decks",
+"kind": "word"
+},
+"w_dent": {
+"text": "dent",
+"kind": "word"
+},
+"w_desk": {
+"text": "desk",
+"kind": "word"
+},
+"w_desks": {
+"text": "desks",
+"kind": "word"
+},
+"w_dishes": {
+"text": "dishes",
+"kind": "word"
+},
+"w_dogs": {
+"text": "dogs",
+"kind": "word"
+},
+"w_dolls": {
+"text": "dolls",
+"kind": "word"
+},
+"w_dots": {
+"text": "dots",
+"kind": "word"
+},
+"w_dresses": {
+"text": "dresses",
+"kind": "word"
+},
+"w_drink": {
+"text": "drink",
+"kind": "word"
+},
+"w_drinks": {
+"text": "drinks",
+"kind": "word"
+},
+"w_drips": {
+"text": "drips",
+"kind": "word"
+},
+"w_drums": {
+"text": "drums",
+"kind": "word"
+},
+"w_ducks": {
+"text": "ducks",
+"kind": "word"
+},
+"w_dump": {
+"text": "dump",
+"kind": "word"
+},
+"w_dust": {
+"text": "dust",
+"kind": "word"
+},
+"w_elf": {
+"text": "elf",
+"kind": "word"
+},
+"w_every": {
+"text": "every",
+"kind": "word"
+},
+"w_fans": {
+"text": "fans",
+"kind": "word"
+},
+"w_farms": {
+"text": "farms",
+"kind": "word"
+},
+"w_fast": {
+"text": "fast",
+"kind": "word"
+},
+"w_fathers": {
+"text": "fathers",
+"kind": "word"
+},
+"w_felt": {
+"text": "felt",
+"kind": "word"
+},
+"w_figs": {
+"text": "figs",
+"kind": "word"
+},
+"w_film": {
+"text": "film",
+"kind": "word"
+},
+"w_films": {
+"text": "films",
+"kind": "word"
+},
+"w_fishes": {
+"text": "fishes",
+"kind": "word"
+},
+"w_fist": {
+"text": "fist",
+"kind": "word"
+},
+"w_flags": {
+"text": "flags",
+"kind": "word"
+},
+"w_flowers": {
+"text": "flowers",
+"kind": "word"
+},
+"w_fly": {
+"text": "fly",
+"kind": "word"
+},
+"w_fond": {
+"text": "fond",
+"kind": "word"
+},
+"w_foxes": {
+"text": "foxes",
+"kind": "word"
+},
+"w_frogs": {
+"text": "frogs",
+"kind": "word"
+},
+"w_fund": {
+"text": "fund",
+"kind": "word"
+},
+"w_games": {
+"text": "games",
+"kind": "word"
+},
+"w_gardens": {
+"text": "gardens",
+"kind": "word"
+},
+"w_gems": {
+"text": "gems",
+"kind": "word"
+},
+"w_gift": {
+"text": "gift",
+"kind": "word"
+},
+"w_gifts": {
+"text": "gifts",
+"kind": "word"
+},
+"w_girls": {
+"text": "girls",
+"kind": "word"
+},
+"w_give": {
+"text": "give",
+"kind": "word"
+},
+"w_going": {
+"text": "going",
+"kind": "word"
+},
+"w_golf": {
+"text": "golf",
+"kind": "word"
+},
+"w_grasses": {
+"text": "grasses",
+"kind": "word"
+},
+"w_grounds": {
+"text": "grounds",
+"kind": "word"
+},
+"w_gums": {
+"text": "gums",
+"kind": "word"
+},
+"w_hams": {
+"text": "hams",
+"kind": "word"
+},
+"w_hands": {
+"text": "hands",
+"kind": "word"
+},
+"w_hats": {
+"text": "hats",
+"kind": "word"
+},
+"w_held": {
+"text": "held",
+"kind": "word"
+},
+"w_hens": {
+"text": "hens",
+"kind": "word"
+},
+"w_her": {
+"text": "her",
+"kind": "word"
+},
+"w_hills": {
+"text": "hills",
+"kind": "word"
+},
+"w_hint": {
+"text": "hint",
+"kind": "word"
+},
+"w_homes": {
+"text": "homes",
+"kind": "word"
+},
+"w_horses": {
+"text": "horses",
+"kind": "word"
+},
+"w_houses": {
+"text": "houses",
+"kind": "word"
+},
+"w_how": {
+"text": "how",
+"kind": "word"
+},
+"w_hugs": {
+"text": "hugs",
+"kind": "word"
+},
+"w_hump": {
+"text": "hump",
+"kind": "word"
+},
+"w_hunt": {
+"text": "hunt",
+"kind": "word"
+},
+"w_jams": {
+"text": "jams",
+"kind": "word"
+},
+"w_jets": {
+"text": "jets",
+"kind": "word"
+},
+"w_jugs": {
+"text": "jugs",
+"kind": "word"
+},
+"w_just": {
+"text": "just",
+"kind": "word"
+},
+"w_kings": {
+"text": "kings",
+"kind": "word"
+},
+"w_kisses": {
+"text": "kisses",
+"kind": "word"
+},
+"w_kits": {
+"text": "kits",
+"kind": "word"
+},
+"w_know": {
+"text": "know",
+"kind": "word"
+},
+"w_lamp": {
+"text": "lamp",
+"kind": "word"
+},
+"w_lamps": {
+"text": "lamps",
+"kind": "word"
+},
+"w_land": {
+"text": "land",
+"kind": "word"
+},
+"w_last": {
+"text": "last",
+"kind": "word"
+},
+"w_left": {
+"text": "left",
+"kind": "word"
+},
+"w_legs": {
+"text": "legs",
+"kind": "word"
+},
+"w_lend": {
+"text": "lend",
+"kind": "word"
+},
+"w_lids": {
+"text": "lids",
+"kind": "word"
+},
+"w_lift": {
+"text": "lift",
+"kind": "word"
+},
+"w_link": {
+"text": "link",
+"kind": "word"
+},
+"w_list": {
+"text": "list",
+"kind": "word"
+},
+"w_live": {
+"text": "live",
+"kind": "word"
+},
+"w_locks": {
+"text": "locks",
+"kind": "word"
+},
+"w_logs": {
+"text": "logs",
+"kind": "word"
+},
+"w_lump": {
+"text": "lump",
+"kind": "word"
+},
+"w_lungs": {
+"text": "lungs",
+"kind": "word"
+},
+"w_mans": {
+"text": "mans",
+"kind": "word"
+},
+"w_maps": {
+"text": "maps",
+"kind": "word"
+},
+"w_mask": {
+"text": "mask",
+"kind": "word"
+},
+"w_masks": {
+"text": "masks",
+"kind": "word"
+},
+"w_mast": {
+"text": "mast",
+"kind": "word"
+},
+"w_may": {
+"text": "may",
+"kind": "word"
+},
+"w_melt": {
+"text": "melt",
+"kind": "word"
+},
+"w_mend": {
+"text": "mend",
+"kind": "word"
+},
+"w_mint": {
+"text": "mint",
+"kind": "word"
+},
+"w_mist": {
+"text": "mist",
+"kind": "word"
+},
+"w_moneys": {
+"text": "moneys",
+"kind": "word"
+},
+"w_mothers": {
+"text": "mothers",
+"kind": "word"
+},
+"w_moths": {
+"text": "moths",
+"kind": "word"
+},
+"w_mugs": {
+"text": "mugs",
+"kind": "word"
+},
+"w_necks": {
+"text": "necks",
+"kind": "word"
+},
+"w_nests": {
+"text": "nests",
+"kind": "word"
+},
+"w_nets": {
+"text": "nets",
+"kind": "word"
+},
+"w_nights": {
+"text": "nights",
+"kind": "word"
+},
+"w_nuts": {
+"text": "nuts",
+"kind": "word"
+},
+"w_of": {
+"text": "of",
+"kind": "word"
+},
+"w_old": {
+"text": "old",
+"kind": "word"
+},
+"w_once": {
+"text": "once",
+"kind": "word"
+},
+"w_open": {
+"text": "open",
+"kind": "word"
+},
+"w_over": {
+"text": "over",
+"kind": "word"
+},
+"w_pans": {
+"text": "pans",
+"kind": "word"
+},
+"w_pant": {
+"text": "pant",
+"kind": "word"
+},
+"w_papers": {
+"text": "papers",
+"kind": "word"
+},
+"w_past": {
+"text": "past",
+"kind": "word"
+},
+"w_paths": {
+"text": "paths",
+"kind": "word"
+},
+"w_pens": {
+"text": "pens",
+"kind": "word"
+},
+"w_pest": {
+"text": "pest",
+"kind": "word"
+},
+"w_pigs": {
+"text": "pigs",
+"kind": "word"
+},
+"w_pills": {
+"text": "pills",
+"kind": "word"
+},
+"w_pink": {
+"text": "pink",
+"kind": "word"
+},
+"w_pinks": {
+"text": "pinks",
+"kind": "word"
+},
+"w_pins": {
+"text": "pins",
+"kind": "word"
+},
+"w_plant": {
+"text": "plant",
+"kind": "word"
+},
+"w_plants": {
+"text": "plants",
+"kind": "word"
+},
+"w_plays": {
+"text": "plays",
+"kind": "word"
+},
+"w_plugs": {
+"text": "plugs",
+"kind": "word"
+},
+"w_plums": {
+"text": "plums",
+"kind": "word"
+},
+"w_pond": {
+"text": "pond",
+"kind": "word"
+},
+"w_ponds": {
+"text": "ponds",
+"kind": "word"
+},
+"w_pump": {
+"text": "pump",
+"kind": "word"
+},
+"w_pumps": {
+"text": "pumps",
+"kind": "word"
+},
+"w_pups": {
+"text": "pups",
+"kind": "word"
+},
+"w_put": {
+"text": "put",
+"kind": "word"
+},
+"w_rabbits": {
+"text": "rabbits",
+"kind": "word"
+},
+"w_raft": {
+"text": "raft",
+"kind": "word"
+},
+"w_rains": {
+"text": "rains",
+"kind": "word"
+},
+"w_ramp": {
+"text": "ramp",
+"kind": "word"
+},
+"w_ramps": {
+"text": "ramps",
+"kind": "word"
+},
+"w_rams": {
+"text": "rams",
+"kind": "word"
+},
+"w_reds": {
+"text": "reds",
+"kind": "word"
+},
+"w_rent": {
+"text": "rent",
+"kind": "word"
+},
+"w_rest": {
+"text": "rest",
+"kind": "word"
+},
+"w_rings": {
+"text": "rings",
+"kind": "word"
+},
+"w_risk": {
+"text": "risk",
+"kind": "word"
+},
+"w_robins": {
+"text": "robins",
+"kind": "word"
+},
+"w_rocks": {
+"text": "rocks",
+"kind": "word"
+},
+"w_round": {
+"text": "round",
+"kind": "word"
+},
+"w_rounds": {
+"text": "rounds",
+"kind": "word"
+},
+"w_rust": {
+"text": "rust",
+"kind": "word"
+},
+"w_sacks": {
+"text": "sacks",
+"kind": "word"
+},
+"w_sand": {
+"text": "sand",
+"kind": "word"
+},
+"w_sands": {
+"text": "sands",
+"kind": "word"
+},
+"w_sank": {
+"text": "sank",
+"kind": "word"
+},
+"w_saws": {
+"text": "saws",
+"kind": "word"
+},
+"w_schools": {
+"text": "schools",
+"kind": "word"
+},
+"w_seeds": {
+"text": "seeds",
+"kind": "word"
+},
+"w_self": {
+"text": "self",
+"kind": "word"
+},
+"w_send": {
+"text": "send",
+"kind": "word"
+},
+"w_sent": {
+"text": "sent",
+"kind": "word"
+},
+"w_shelf": {
+"text": "shelf",
+"kind": "word"
+},
+"w_shells": {
+"text": "shells",
+"kind": "word"
+},
+"w_ships": {
+"text": "ships",
+"kind": "word"
+},
+"w_silk": {
+"text": "silk",
+"kind": "word"
+},
+"w_silks": {
+"text": "silks",
+"kind": "word"
+},
+"w_sink": {
+"text": "sink",
+"kind": "word"
+},
+"w_sinks": {
+"text": "sinks",
+"kind": "word"
+},
+"w_sisters": {
+"text": "sisters",
+"kind": "word"
+},
+"w_sixes": {
+"text": "sixes",
+"kind": "word"
+},
+"w_skips": {
+"text": "skips",
+"kind": "word"
+},
+"w_smells": {
+"text": "smells",
+"kind": "word"
+},
+"w_snacks": {
+"text": "snacks",
+"kind": "word"
+},
+"w_snows": {
+"text": "snows",
+"kind": "word"
+},
+"w_socks": {
+"text": "socks",
+"kind": "word"
+},
+"w_soft": {
+"text": "soft",
+"kind": "word"
+},
+"w_some": {
+"text": "some",
+"kind": "word"
+},
+"w_songs": {
+"text": "songs",
+"kind": "word"
+},
+"w_spins": {
+"text": "spins",
+"kind": "word"
+},
+"w_springs": {
+"text": "springs",
+"kind": "word"
+},
+"w_stops": {
+"text": "stops",
+"kind": "word"
+},
+"w_streets": {
+"text": "streets",
+"kind": "word"
+},
+"w_strings": {
+"text": "strings",
+"kind": "word"
+},
+"w_suns": {
+"text": "suns",
+"kind": "word"
+},
+"w_swings": {
+"text": "swings",
+"kind": "word"
+},
+"w_tables": {
+"text": "tables",
+"kind": "word"
+},
+"w_take": {
+"text": "take",
+"kind": "word"
+},
+"w_tank": {
+"text": "tank",
+"kind": "word"
+},
+"w_tanks": {
+"text": "tanks",
+"kind": "word"
+},
+"w_tend": {
+"text": "tend",
+"kind": "word"
+},
+"w_tens": {
+"text": "tens",
+"kind": "word"
+},
+"w_tent": {
+"text": "tent",
+"kind": "word"
+},
+"w_tents": {
+"text": "tents",
+"kind": "word"
+},
+"w_test": {
+"text": "test",
+"kind": "word"
+},
+"w_thank": {
+"text": "thank",
+"kind": "word"
+},
+"w_think": {
+"text": "think",
+"kind": "word"
+},
+"w_thinks": {
+"text": "thinks",
+"kind": "word"
+},
+"w_threes": {
+"text": "threes",
+"kind": "word"
+},
+"w_tops": {
+"text": "tops",
+"kind": "word"
+},
+"w_toys": {
+"text": "toys",
+"kind": "word"
+},
+"w_trees": {
+"text": "trees",
+"kind": "word"
+},
+"w_trucks": {
+"text": "trucks",
+"kind": "word"
+},
+"w_trunk": {
+"text": "trunk",
+"kind": "word"
+},
+"w_trunks": {
+"text": "trunks",
+"kind": "word"
+},
+"w_tubs": {
+"text": "tubs",
+"kind": "word"
+},
+"w_tusk": {
+"text": "tusk",
+"kind": "word"
+},
+"w_vans": {
+"text": "vans",
+"kind": "word"
+},
+"w_vest": {
+"text": "vest",
+"kind": "word"
+},
+"w_vests": {
+"text": "vests",
+"kind": "word"
+},
+"w_vets": {
+"text": "vets",
+"kind": "word"
+},
+"w_walk": {
+"text": "walk",
+"kind": "word"
+},
+"w_waters": {
+"text": "waters",
+"kind": "word"
+},
+"w_webs": {
+"text": "webs",
+"kind": "word"
+},
+"w_were": {
+"text": "were",
+"kind": "word"
+},
+"w_west": {
+"text": "west",
+"kind": "word"
+},
+"w_whites": {
+"text": "whites",
+"kind": "word"
+},
+"w_wigs": {
+"text": "wigs",
+"kind": "word"
+},
+"w_wings": {
+"text": "wings",
+"kind": "word"
+},
+"w_wink": {
+"text": "wink",
+"kind": "word"
+},
+"w_winks": {
+"text": "winks",
+"kind": "word"
+},
+"w_wishes": {
+"text": "wishes",
+"kind": "word"
+},
+"w_woods": {
+"text": "woods",
+"kind": "word"
+},
+"w_yams": {
+"text": "yams",
+"kind": "word"
+},
+"w_yelp": {
+"text": "yelp",
+"kind": "word"
+},
+"w_zips": {
+"text": "zips",
+"kind": "word"
+},
+"w_ape": {
+"text": "ape",
+"kind": "word"
+},
+"w_bake": {
+"text": "bake",
+"kind": "word"
+},
+"w_bike": {
+"text": "bike",
+"kind": "word"
+},
+"w_bikes": {
+"text": "bikes",
+"kind": "word"
+},
+"w_bite": {
+"text": "bite",
+"kind": "word"
+},
+"w_blade": {
+"text": "blade",
+"kind": "word"
+},
+"w_blades": {
+"text": "blades",
+"kind": "word"
+},
+"w_bone": {
+"text": "bone",
+"kind": "word"
+},
+"w_bones": {
+"text": "bones",
+"kind": "word"
+},
+"w_brake": {
+"text": "brake",
+"kind": "word"
+},
+"w_bride": {
+"text": "bride",
+"kind": "word"
+},
+"w_broke": {
+"text": "broke",
+"kind": "word"
+},
+"w_cane": {
+"text": "cane",
+"kind": "word"
+},
+"w_cape": {
+"text": "cape",
+"kind": "word"
+},
+"w_cave": {
+"text": "cave",
+"kind": "word"
+},
+"w_caves": {
+"text": "caves",
+"kind": "word"
+},
+"w_chime": {
+"text": "chime",
+"kind": "word"
+},
+"w_code": {
+"text": "code",
+"kind": "word"
+},
+"w_cone": {
+"text": "cone",
+"kind": "word"
+},
+"w_cones": {
+"text": "cones",
+"kind": "word"
+},
+"w_crane": {
+"text": "crane",
+"kind": "word"
+},
+"w_crime": {
+"text": "crime",
+"kind": "word"
+},
+"w_cube": {
+"text": "cube",
+"kind": "word"
+},
+"w_cubes": {
+"text": "cubes",
+"kind": "word"
+},
+"w_cure": {
+"text": "cure",
+"kind": "word"
+},
+"w_cute": {
+"text": "cute",
+"kind": "word"
+},
+"w_date": {
+"text": "date",
+"kind": "word"
+},
+"w_dime": {
+"text": "dime",
+"kind": "word"
+},
+"w_dimes": {
+"text": "dimes",
+"kind": "word"
+},
+"w_dine": {
+"text": "dine",
+"kind": "word"
+},
+"w_dive": {
+"text": "dive",
+"kind": "word"
+},
+"w_dives": {
+"text": "dives",
+"kind": "word"
+},
+"w_dome": {
+"text": "dome",
+"kind": "word"
+},
+"w_drape": {
+"text": "drape",
+"kind": "word"
+},
+"w_drive": {
+"text": "drive",
+"kind": "word"
+},
+"w_drove": {
+"text": "drove",
+"kind": "word"
+},
+"w_face": {
+"text": "face",
+"kind": "word"
+},
+"w_faces": {
+"text": "faces",
+"kind": "word"
+},
+"w_file": {
+"text": "file",
+"kind": "word"
+},
+"w_fine": {
+"text": "fine",
+"kind": "word"
+},
+"w_five": {
+"text": "five",
+"kind": "word"
+},
+"w_fives": {
+"text": "fives",
+"kind": "word"
+},
+"w_flake": {
+"text": "flake",
+"kind": "word"
+},
+"w_flame": {
+"text": "flame",
+"kind": "word"
+},
+"w_flames": {
+"text": "flames",
+"kind": "word"
+},
+"w_flute": {
+"text": "flute",
+"kind": "word"
+},
+"w_flutes": {
+"text": "flutes",
+"kind": "word"
+},
+"w_froze": {
+"text": "froze",
+"kind": "word"
+},
+"w_fume": {
+"text": "fume",
+"kind": "word"
+},
+"w_gate": {
+"text": "gate",
+"kind": "word"
+},
+"w_gave": {
+"text": "gave",
+"kind": "word"
+},
+"w_glide": {
+"text": "glide",
+"kind": "word"
+},
+"w_globe": {
+"text": "globe",
+"kind": "word"
+},
+"w_globes": {
+"text": "globes",
+"kind": "word"
+},
+"w_grade": {
+"text": "grade",
+"kind": "word"
+},
+"w_grape": {
+"text": "grape",
+"kind": "word"
+},
+"w_graze": {
+"text": "graze",
+"kind": "word"
+},
+"w_gripe": {
+"text": "gripe",
+"kind": "word"
+},
+"w_grove": {
+"text": "grove",
+"kind": "word"
+},
+"w_haze": {
+"text": "haze",
+"kind": "word"
+},
+"w_hide": {
+"text": "hide",
+"kind": "word"
+},
+"w_hike": {
+"text": "hike",
+"kind": "word"
+},
+"w_hive": {
+"text": "hive",
+"kind": "word"
+},
+"w_hives": {
+"text": "hives",
+"kind": "word"
+},
+"w_hole": {
+"text": "hole",
+"kind": "word"
+},
+"w_hope": {
+"text": "hope",
+"kind": "word"
+},
+"w_hose": {
+"text": "hose",
+"kind": "word"
+},
+"w_hoses": {
+"text": "hoses",
+"kind": "word"
+},
+"w_huge": {
+"text": "huge",
+"kind": "word"
+},
+"w_joke": {
+"text": "joke",
+"kind": "word"
+},
+"w_kite": {
+"text": "kite",
+"kind": "word"
+},
+"w_kites": {
+"text": "kites",
+"kind": "word"
+},
+"w_lace": {
+"text": "lace",
+"kind": "word"
+},
+"w_laces": {
+"text": "laces",
+"kind": "word"
+},
+"w_lake": {
+"text": "lake",
+"kind": "word"
+},
+"w_lakes": {
+"text": "lakes",
+"kind": "word"
+},
+"w_lane": {
+"text": "lane",
+"kind": "word"
+},
+"w_late": {
+"text": "late",
+"kind": "word"
+},
+"w_lime": {
+"text": "lime",
+"kind": "word"
+},
+"w_limes": {
+"text": "limes",
+"kind": "word"
+},
+"w_line": {
+"text": "line",
+"kind": "word"
+},
+"w_lone": {
+"text": "lone",
+"kind": "word"
+},
+"w_made": {
+"text": "made",
+"kind": "word"
+},
+"w_mane": {
+"text": "mane",
+"kind": "word"
+},
+"w_maze": {
+"text": "maze",
+"kind": "word"
+},
+"w_mice": {
+"text": "mice",
+"kind": "word"
+},
+"w_mile": {
+"text": "mile",
+"kind": "word"
+},
+"w_mine": {
+"text": "mine",
+"kind": "word"
+},
+"w_mole": {
+"text": "mole",
+"kind": "word"
+},
+"w_moles": {
+"text": "moles",
+"kind": "word"
+},
+"w_mule": {
+"text": "mule",
+"kind": "word"
+},
+"w_mules": {
+"text": "mules",
+"kind": "word"
+},
+"w_mute": {
+"text": "mute",
+"kind": "word"
+},
+"w_nice": {
+"text": "nice",
+"kind": "word"
+},
+"w_nine": {
+"text": "nine",
+"kind": "word"
+},
+"w_nines": {
+"text": "nines",
+"kind": "word"
+},
+"w_nose": {
+"text": "nose",
+"kind": "word"
+},
+"w_noses": {
+"text": "noses",
+"kind": "word"
+},
+"w_note": {
+"text": "note",
+"kind": "word"
+},
+"w_notes": {
+"text": "notes",
+"kind": "word"
+},
+"w_pete": {
+"text": "pete",
+"kind": "word"
+},
+"w_phone": {
+"text": "phone",
+"kind": "word"
+},
+"w_phones": {
+"text": "phones",
+"kind": "word"
+},
+"w_pile": {
+"text": "pile",
+"kind": "word"
+},
+"w_pine": {
+"text": "pine",
+"kind": "word"
+},
+"w_pines": {
+"text": "pines",
+"kind": "word"
+},
+"w_pipe": {
+"text": "pipe",
+"kind": "word"
+},
+"w_pipes": {
+"text": "pipes",
+"kind": "word"
+},
+"w_place": {
+"text": "place",
+"kind": "word"
+},
+"w_plane": {
+"text": "plane",
+"kind": "word"
+},
+"w_plate": {
+"text": "plate",
+"kind": "word"
+},
+"w_plates": {
+"text": "plates",
+"kind": "word"
+},
+"w_poke": {
+"text": "poke",
+"kind": "word"
+},
+"w_pole": {
+"text": "pole",
+"kind": "word"
+},
+"w_price": {
+"text": "price",
+"kind": "word"
+},
+"w_pride": {
+"text": "pride",
+"kind": "word"
+},
+"w_prize": {
+"text": "prize",
+"kind": "word"
+},
+"w_prizes": {
+"text": "prizes",
+"kind": "word"
+},
+"w_prune": {
+"text": "prune",
+"kind": "word"
+},
+"w_quake": {
+"text": "quake",
+"kind": "word"
+},
+"w_quite": {
+"text": "quite",
+"kind": "word"
+},
+"w_quote": {
+"text": "quote",
+"kind": "word"
+},
+"w_race": {
+"text": "race",
+"kind": "word"
+},
+"w_rake": {
+"text": "rake",
+"kind": "word"
+},
+"w_rice": {
+"text": "rice",
+"kind": "word"
+},
+"w_ripe": {
+"text": "ripe",
+"kind": "word"
+},
+"w_rise": {
+"text": "rise",
+"kind": "word"
+},
+"w_rode": {
+"text": "rode",
+"kind": "word"
+},
+"w_role": {
+"text": "role",
+"kind": "word"
+},
+"w_rope": {
+"text": "rope",
+"kind": "word"
+},
+"w_ropes": {
+"text": "ropes",
+"kind": "word"
+},
+"w_rose": {
+"text": "rose",
+"kind": "word"
+},
+"w_roses": {
+"text": "roses",
+"kind": "word"
+},
+"w_rule": {
+"text": "rule",
+"kind": "word"
+},
+"w_same": {
+"text": "same",
+"kind": "word"
+},
+"w_save": {
+"text": "save",
+"kind": "word"
+},
+"w_scone": {
+"text": "scone",
+"kind": "word"
+},
+"w_scrape": {
+"text": "scrape",
+"kind": "word"
+},
+"w_shade": {
+"text": "shade",
+"kind": "word"
+},
+"w_shake": {
+"text": "shake",
+"kind": "word"
+},
+"w_shine": {
+"text": "shine",
+"kind": "word"
+},
+"w_side": {
+"text": "side",
+"kind": "word"
+},
+"w_site": {
+"text": "site",
+"kind": "word"
+},
+"w_skate": {
+"text": "skate",
+"kind": "word"
+},
+"w_skates": {
+"text": "skates",
+"kind": "word"
+},
+"w_slice": {
+"text": "slice",
+"kind": "word"
+},
+"w_slices": {
+"text": "slices",
+"kind": "word"
+},
+"w_slide": {
+"text": "slide",
+"kind": "word"
+},
+"w_slope": {
+"text": "slope",
+"kind": "word"
+},
+"w_smile": {
+"text": "smile",
+"kind": "word"
+},
+"w_smiles": {
+"text": "smiles",
+"kind": "word"
+},
+"w_snake": {
+"text": "snake",
+"kind": "word"
+},
+"w_snakes": {
+"text": "snakes",
+"kind": "word"
+},
+"w_space": {
+"text": "space",
+"kind": "word"
+},
+"w_spice": {
+"text": "spice",
+"kind": "word"
+},
+"w_spine": {
+"text": "spine",
+"kind": "word"
+},
+"w_spoke": {
+"text": "spoke",
+"kind": "word"
+},
+"w_stage": {
+"text": "stage",
+"kind": "word"
+},
+"w_stone": {
+"text": "stone",
+"kind": "word"
+},
+"w_stones": {
+"text": "stones",
+"kind": "word"
+},
+"w_stove": {
+"text": "stove",
+"kind": "word"
+},
+"w_stoves": {
+"text": "stoves",
+"kind": "word"
+},
+"w_stride": {
+"text": "stride",
+"kind": "word"
+},
+"w_strike": {
+"text": "strike",
+"kind": "word"
+},
+"w_stripe": {
+"text": "stripe",
+"kind": "word"
+},
+"w_stroke": {
+"text": "stroke",
+"kind": "word"
+},
+"w_swipe": {
+"text": "swipe",
+"kind": "word"
+},
+"w_tame": {
+"text": "tame",
+"kind": "word"
+},
+"w_tape": {
+"text": "tape",
+"kind": "word"
+},
+"w_tapes": {
+"text": "tapes",
+"kind": "word"
+},
+"w_theme": {
+"text": "theme",
+"kind": "word"
+},
+"w_these": {
+"text": "these",
+"kind": "word"
+},
+"w_those": {
+"text": "those",
+"kind": "word"
+},
+"w_throne": {
+"text": "throne",
+"kind": "word"
+},
+"w_tile": {
+"text": "tile",
+"kind": "word"
+},
+"w_tiles": {
+"text": "tiles",
+"kind": "word"
+},
+"w_trade": {
+"text": "trade",
+"kind": "word"
+},
+"w_tribe": {
+"text": "tribe",
+"kind": "word"
+},
+"w_tube": {
+"text": "tube",
+"kind": "word"
+},
+"w_tubes": {
+"text": "tubes",
+"kind": "word"
+},
+"w_tune": {
+"text": "tune",
+"kind": "word"
+},
+"w_tunes": {
+"text": "tunes",
+"kind": "word"
+},
+"w_twine": {
+"text": "twine",
+"kind": "word"
+},
+"w_vase": {
+"text": "vase",
+"kind": "word"
+},
+"w_vases": {
+"text": "vases",
+"kind": "word"
+},
+"w_vine": {
+"text": "vine",
+"kind": "word"
+},
+"w_vines": {
+"text": "vines",
+"kind": "word"
+},
+"w_vote": {
+"text": "vote",
+"kind": "word"
+},
+"w_wake": {
+"text": "wake",
+"kind": "word"
+},
+"w_wave": {
+"text": "wave",
+"kind": "word"
+},
+"w_waves": {
+"text": "waves",
+"kind": "word"
+},
+"w_whole": {
+"text": "whole",
+"kind": "word"
+},
+"w_wide": {
+"text": "wide",
+"kind": "word"
+},
+"w_wipe": {
+"text": "wipe",
+"kind": "word"
+},
+"w_woke": {
+"text": "woke",
+"kind": "word"
+},
+"w_zone": {
+"text": "zone",
+"kind": "word"
+},
+"w_aid": {
+"text": "aid",
+"kind": "word"
+},
+"w_always": {
+"text": "always",
+"kind": "word"
+},
+"w_around": {
+"text": "around",
+"kind": "word"
+},
+"w_bait": {
+"text": "bait",
+"kind": "word"
+},
+"w_bay": {
+"text": "bay",
+"kind": "word"
+},
+"w_beach": {
+"text": "beach",
+"kind": "word"
+},
+"w_beaches": {
+"text": "beaches",
+"kind": "word"
+},
+"w_bead": {
+"text": "bead",
+"kind": "word"
+},
+"w_beak": {
+"text": "beak",
+"kind": "word"
+},
+"w_bean": {
+"text": "bean",
+"kind": "word"
+},
+"w_beans": {
+"text": "beans",
+"kind": "word"
+},
+"w_beat": {
+"text": "beat",
+"kind": "word"
+},
+"w_because": {
+"text": "because",
+"kind": "word"
+},
+"w_bee": {
+"text": "bee",
+"kind": "word"
+},
+"w_beef": {
+"text": "beef",
+"kind": "word"
+},
+"w_been": {
+"text": "been",
+"kind": "word"
+},
+"w_bees": {
+"text": "bees",
+"kind": "word"
+},
+"w_beet": {
+"text": "beet",
+"kind": "word"
+},
+"w_before": {
+"text": "before",
+"kind": "word"
+},
+"w_bleach": {
+"text": "bleach",
+"kind": "word"
+},
+"w_bleed": {
+"text": "bleed",
+"kind": "word"
+},
+"w_blow": {
+"text": "blow",
+"kind": "word"
+},
+"w_blown": {
+"text": "blown",
+"kind": "word"
+},
+"w_boast": {
+"text": "boast",
+"kind": "word"
+},
+"w_both": {
+"text": "both",
+"kind": "word"
+},
+"w_bowl": {
+"text": "bowl",
+"kind": "word"
+},
+"w_bowls": {
+"text": "bowls",
+"kind": "word"
+},
+"w_braid": {
+"text": "braid",
+"kind": "word"
+},
+"w_brain": {
+"text": "brain",
+"kind": "word"
+},
+"w_brains": {
+"text": "brains",
+"kind": "word"
+},
+"w_breeze": {
+"text": "breeze",
+"kind": "word"
+},
+"w_bright": {
+"text": "bright",
+"kind": "word"
+},
+"w_buy": {
+"text": "buy",
+"kind": "word"
+},
+"w_call": {
+"text": "call",
+"kind": "word"
+},
+"w_chain": {
+"text": "chain",
+"kind": "word"
+},
+"w_chains": {
+"text": "chains",
+"kind": "word"
+},
+"w_cheek": {
+"text": "cheek",
+"kind": "word"
+},
+"w_clay": {
+"text": "clay",
+"kind": "word"
+},
+"w_clays": {
+"text": "clays",
+"kind": "word"
+},
+"w_clean": {
+"text": "clean",
+"kind": "word"
+},
+"w_cloak": {
+"text": "cloak",
+"kind": "word"
+},
+"w_coal": {
+"text": "coal",
+"kind": "word"
+},
+"w_coals": {
+"text": "coals",
+"kind": "word"
+},
+"w_coast": {
+"text": "coast",
+"kind": "word"
+},
+"w_cold": {
+"text": "cold",
+"kind": "word"
+},
+"w_cream": {
+"text": "cream",
+"kind": "word"
+},
+"w_creams": {
+"text": "creams",
+"kind": "word"
+},
+"w_creek": {
+"text": "creek",
+"kind": "word"
+},
+"w_crow": {
+"text": "crow",
+"kind": "word"
+},
+"w_crows": {
+"text": "crows",
+"kind": "word"
+},
+"w_cry": {
+"text": "cry",
+"kind": "word"
+},
+"w_deep": {
+"text": "deep",
+"kind": "word"
+},
+"w_does": {
+"text": "does",
+"kind": "word"
+},
+"w_dont": {
+"text": "don't",
+"kind": "word"
+},
+"w_dream": {
+"text": "dream",
+"kind": "word"
+},
+"w_dreams": {
+"text": "dreams",
+"kind": "word"
+},
+"w_dry": {
+"text": "dry",
+"kind": "word"
+},
+"w_ear": {
+"text": "ear",
+"kind": "word"
+},
+"w_ears": {
+"text": "ears",
+"kind": "word"
+},
+"w_faint": {
+"text": "faint",
+"kind": "word"
+},
+"w_feed": {
+"text": "feed",
+"kind": "word"
+},
+"w_feel": {
+"text": "feel",
+"kind": "word"
+},
+"w_fight": {
+"text": "fight",
+"kind": "word"
+},
+"w_fights": {
+"text": "fights",
+"kind": "word"
+},
+"w_first": {
+"text": "first",
+"kind": "word"
+},
+"w_flea": {
+"text": "flea",
+"kind": "word"
+},
+"w_fleet": {
+"text": "fleet",
+"kind": "word"
+},
+"w_flight": {
+"text": "flight",
+"kind": "word"
+},
+"w_flights": {
+"text": "flights",
+"kind": "word"
+},
+"w_float": {
+"text": "float",
+"kind": "word"
+},
+"w_floats": {
+"text": "floats",
+"kind": "word"
+},
+"w_flown": {
+"text": "flown",
+"kind": "word"
+},
+"w_foal": {
+"text": "foal",
+"kind": "word"
+},
+"w_foam": {
+"text": "foam",
+"kind": "word"
+},
+"w_foams": {
+"text": "foams",
+"kind": "word"
+},
+"w_found": {
+"text": "found",
+"kind": "word"
+},
+"w_frail": {
+"text": "frail",
+"kind": "word"
+},
+"w_free": {
+"text": "free",
+"kind": "word"
+},
+"w_fright": {
+"text": "fright",
+"kind": "word"
+},
+"w_fry": {
+"text": "fry",
+"kind": "word"
+},
+"w_gain": {
+"text": "gain",
+"kind": "word"
+},
+"w_glow": {
+"text": "glow",
+"kind": "word"
+},
+"w_goal": {
+"text": "goal",
+"kind": "word"
+},
+"w_goals": {
+"text": "goals",
+"kind": "word"
+},
+"w_goat": {
+"text": "goat",
+"kind": "word"
+},
+"w_goats": {
+"text": "goats",
+"kind": "word"
+},
+"w_goes": {
+"text": "goes",
+"kind": "word"
+},
+"w_grain": {
+"text": "grain",
+"kind": "word"
+},
+"w_gray": {
+"text": "gray",
+"kind": "word"
+},
+"w_grays": {
+"text": "grays",
+"kind": "word"
+},
+"w_grease": {
+"text": "grease",
+"kind": "word"
+},
+"w_greed": {
+"text": "greed",
+"kind": "word"
+},
+"w_green": {
+"text": "green",
+"kind": "word"
+},
+"w_greens": {
+"text": "greens",
+"kind": "word"
+},
+"w_groan": {
+"text": "groan",
+"kind": "word"
+},
+"w_grow": {
+"text": "grow",
+"kind": "word"
+},
+"w_grown": {
+"text": "grown",
+"kind": "word"
+},
+"w_hay": {
+"text": "hay",
+"kind": "word"
+},
+"w_hays": {
+"text": "hays",
+"kind": "word"
+},
+"w_hear": {
+"text": "hear",
+"kind": "word"
+},
+"w_heat": {
+"text": "heat",
+"kind": "word"
+},
+"w_heel": {
+"text": "heel",
+"kind": "word"
+},
+"w_high": {
+"text": "high",
+"kind": "word"
+},
+"w_highs": {
+"text": "highs",
+"kind": "word"
+},
+"w_its": {
+"text": "its",
+"kind": "word"
+},
+"w_jail": {
+"text": "jail",
+"kind": "word"
+},
+"w_jay": {
+"text": "jay",
+"kind": "word"
+},
+"w_jean": {
+"text": "jean",
+"kind": "word"
+},
+"w_jeep": {
+"text": "jeep",
+"kind": "word"
+},
+"w_jeeps": {
+"text": "jeeps",
+"kind": "word"
+},
+"w_keep": {
+"text": "keep",
+"kind": "word"
+},
+"w_knee": {
+"text": "knee",
+"kind": "word"
+},
+"w_knees": {
+"text": "knees",
+"kind": "word"
+},
+"w_lay": {
+"text": "lay",
+"kind": "word"
+},
+"w_leaf": {
+"text": "leaf",
+"kind": "word"
+},
+"w_leafs": {
+"text": "leafs",
+"kind": "word"
+},
+"w_leak": {
+"text": "leak",
+"kind": "word"
+},
+"w_lean": {
+"text": "lean",
+"kind": "word"
+},
+"w_least": {
+"text": "least",
+"kind": "word"
+},
+"w_light": {
+"text": "light",
+"kind": "word"
+},
+"w_lights": {
+"text": "lights",
+"kind": "word"
+},
+"w_load": {
+"text": "load",
+"kind": "word"
+},
+"w_loaf": {
+"text": "loaf",
+"kind": "word"
+},
+"w_low": {
+"text": "low",
+"kind": "word"
+},
+"w_maid": {
+"text": "maid",
+"kind": "word"
+},
+"w_mail": {
+"text": "mail",
+"kind": "word"
+},
+"w_mails": {
+"text": "mails",
+"kind": "word"
+},
+"w_main": {
+"text": "main",
+"kind": "word"
+},
+"w_many": {
+"text": "many",
+"kind": "word"
+},
+"w_mean": {
+"text": "mean",
+"kind": "word"
+},
+"w_meat": {
+"text": "meat",
+"kind": "word"
+},
+"w_meats": {
+"text": "meats",
+"kind": "word"
+},
+"w_meet": {
+"text": "meet",
+"kind": "word"
+},
+"w_might": {
+"text": "might",
+"kind": "word"
+},
+"w_moan": {
+"text": "moan",
+"kind": "word"
+},
+"w_mow": {
+"text": "mow",
+"kind": "word"
+},
+"w_nail": {
+"text": "nail",
+"kind": "word"
+},
+"w_nails": {
+"text": "nails",
+"kind": "word"
+},
+"w_near": {
+"text": "near",
+"kind": "word"
+},
+"w_neat": {
+"text": "neat",
+"kind": "word"
+},
+"w_need": {
+"text": "need",
+"kind": "word"
+},
+"w_oak": {
+"text": "oak",
+"kind": "word"
+},
+"w_oaks": {
+"text": "oaks",
+"kind": "word"
+},
+"w_or": {
+"text": "or",
+"kind": "word"
+},
+"w_own": {
+"text": "own",
+"kind": "word"
+},
+"w_paid": {
+"text": "paid",
+"kind": "word"
+},
+"w_pail": {
+"text": "pail",
+"kind": "word"
+},
+"w_pain": {
+"text": "pain",
+"kind": "word"
+},
+"w_paint": {
+"text": "paint",
+"kind": "word"
+},
+"w_paints": {
+"text": "paints",
+"kind": "word"
+},
+"w_pay": {
+"text": "pay",
+"kind": "word"
+},
+"w_pea": {
+"text": "pea",
+"kind": "word"
+},
+"w_peach": {
+"text": "peach",
+"kind": "word"
+},
+"w_peaches": {
+"text": "peaches",
+"kind": "word"
+},
+"w_peak": {
+"text": "peak",
+"kind": "word"
+},
+"w_peek": {
+"text": "peek",
+"kind": "word"
+},
+"w_peep": {
+"text": "peep",
+"kind": "word"
+},
+"w_plead": {
+"text": "plead",
+"kind": "word"
+},
+"w_plight": {
+"text": "plight",
+"kind": "word"
+},
+"w_pray": {
+"text": "pray",
+"kind": "word"
+},
+"w_pull": {
+"text": "pull",
+"kind": "word"
+},
+"w_quail": {
+"text": "quail",
+"kind": "word"
+},
+"w_queen": {
+"text": "queen",
+"kind": "word"
+},
+"w_queens": {
+"text": "queens",
+"kind": "word"
+},
+"w_raid": {
+"text": "raid",
+"kind": "word"
+},
+"w_ray": {
+"text": "ray",
+"kind": "word"
+},
+"w_reach": {
+"text": "reach",
+"kind": "word"
+},
+"w_read": {
+"text": "read",
+"kind": "word"
+},
+"w_reef": {
+"text": "reef",
+"kind": "word"
+},
+"w_right": {
+"text": "right",
+"kind": "word"
+},
+"w_road": {
+"text": "road",
+"kind": "word"
+},
+"w_roads": {
+"text": "roads",
+"kind": "word"
+},
+"w_roam": {
+"text": "roam",
+"kind": "word"
+},
+"w_roast": {
+"text": "roast",
+"kind": "word"
+},
+"w_sail": {
+"text": "sail",
+"kind": "word"
+},
+"w_sails": {
+"text": "sails",
+"kind": "word"
+},
+"w_saint": {
+"text": "saint",
+"kind": "word"
+},
+"w_scream": {
+"text": "scream",
+"kind": "word"
+},
+"w_sea": {
+"text": "sea",
+"kind": "word"
+},
+"w_seas": {
+"text": "seas",
+"kind": "word"
+},
+"w_seat": {
+"text": "seat",
+"kind": "word"
+},
+"w_seek": {
+"text": "seek",
+"kind": "word"
+},
+"w_sheet": {
+"text": "sheet",
+"kind": "word"
+},
+"w_show": {
+"text": "show",
+"kind": "word"
+},
+"w_shown": {
+"text": "shown",
+"kind": "word"
+},
+"w_shy": {
+"text": "shy",
+"kind": "word"
+},
+"w_sigh": {
+"text": "sigh",
+"kind": "word"
+},
+"w_sight": {
+"text": "sight",
+"kind": "word"
+},
+"w_sky": {
+"text": "sky",
+"kind": "word"
+},
+"w_sleep": {
+"text": "sleep",
+"kind": "word"
+},
+"w_sleeps": {
+"text": "sleeps",
+"kind": "word"
+},
+"w_sleet": {
+"text": "sleet",
+"kind": "word"
+},
+"w_slight": {
+"text": "slight",
+"kind": "word"
+},
+"w_slow": {
+"text": "slow",
+"kind": "word"
+},
+"w_snail": {
+"text": "snail",
+"kind": "word"
+},
+"w_snails": {
+"text": "snails",
+"kind": "word"
+},
+"w_sneak": {
+"text": "sneak",
+"kind": "word"
+},
+"w_sneeze": {
+"text": "sneeze",
+"kind": "word"
+},
+"w_sneezes": {
+"text": "sneezes",
+"kind": "word"
+},
+"w_soak": {
+"text": "soak",
+"kind": "word"
+},
+"w_soap": {
+"text": "soap",
+"kind": "word"
+},
+"w_soaps": {
+"text": "soaps",
+"kind": "word"
+},
+"w_sown": {
+"text": "sown",
+"kind": "word"
+},
+"w_speak": {
+"text": "speak",
+"kind": "word"
+},
+"w_speaks": {
+"text": "speaks",
+"kind": "word"
+},
+"w_speed": {
+"text": "speed",
+"kind": "word"
+},
+"w_spray": {
+"text": "spray",
+"kind": "word"
+},
+"w_sprays": {
+"text": "sprays",
+"kind": "word"
+},
+"w_spy": {
+"text": "spy",
+"kind": "word"
+},
+"w_squeak": {
+"text": "squeak",
+"kind": "word"
+},
+"w_stain": {
+"text": "stain",
+"kind": "word"
+},
+"w_stay": {
+"text": "stay",
+"kind": "word"
+},
+"w_steam": {
+"text": "steam",
+"kind": "word"
+},
+"w_steep": {
+"text": "steep",
+"kind": "word"
+},
+"w_strain": {
+"text": "strain",
+"kind": "word"
+},
+"w_sway": {
+"text": "sway",
+"kind": "word"
+},
+"w_sweep": {
+"text": "sweep",
+"kind": "word"
+},
+"w_sweeps": {
+"text": "sweeps",
+"kind": "word"
+},
+"w_sweet": {
+"text": "sweet",
+"kind": "word"
+},
+"w_tail": {
+"text": "tail",
+"kind": "word"
+},
+"w_tails": {
+"text": "tails",
+"kind": "word"
+},
+"w_tea": {
+"text": "tea",
+"kind": "word"
+},
+"w_teach": {
+"text": "teach",
+"kind": "word"
+},
+"w_team": {
+"text": "team",
+"kind": "word"
+},
+"w_teas": {
+"text": "teas",
+"kind": "word"
+},
+"w_teeth": {
+"text": "teeth",
+"kind": "word"
+},
+"w_their": {
+"text": "their",
+"kind": "word"
+},
+"w_throat": {
+"text": "throat",
+"kind": "word"
+},
+"w_throw": {
+"text": "throw",
+"kind": "word"
+},
+"w_throws": {
+"text": "throws",
+"kind": "word"
+},
+"w_tight": {
+"text": "tight",
+"kind": "word"
+},
+"w_toad": {
+"text": "toad",
+"kind": "word"
+},
+"w_toads": {
+"text": "toads",
+"kind": "word"
+},
+"w_toast": {
+"text": "toast",
+"kind": "word"
+},
+"w_toasts": {
+"text": "toasts",
+"kind": "word"
+},
+"w_tow": {
+"text": "tow",
+"kind": "word"
+},
+"w_trail": {
+"text": "trail",
+"kind": "word"
+},
+"w_train": {
+"text": "train",
+"kind": "word"
+},
+"w_trains": {
+"text": "trains",
+"kind": "word"
+},
+"w_tray": {
+"text": "tray",
+"kind": "word"
+},
+"w_trays": {
+"text": "trays",
+"kind": "word"
+},
+"w_treat": {
+"text": "treat",
+"kind": "word"
+},
+"w_try": {
+"text": "try",
+"kind": "word"
+},
+"w_tweet": {
+"text": "tweet",
+"kind": "word"
+},
+"w_upon": {
+"text": "upon",
+"kind": "word"
+},
+"w_us": {
+"text": "us",
+"kind": "word"
+},
+"w_use": {
+"text": "use",
+"kind": "word"
+},
+"w_very": {
+"text": "very",
+"kind": "word"
+},
+"w_waist": {
+"text": "waist",
+"kind": "word"
+},
+"w_wait": {
+"text": "wait",
+"kind": "word"
+},
+"w_wash": {
+"text": "wash",
+"kind": "word"
+},
+"w_week": {
+"text": "week",
+"kind": "word"
+},
+"w_wheat": {
+"text": "wheat",
+"kind": "word"
+},
+"w_wheel": {
+"text": "wheel",
+"kind": "word"
+},
+"w_wheels": {
+"text": "wheels",
+"kind": "word"
+},
+"w_why": {
+"text": "why",
+"kind": "word"
+},
+"w_work": {
+"text": "work",
+"kind": "word"
+},
+"w_would": {
+"text": "would",
+"kind": "word"
+},
+"w_write": {
+"text": "write",
+"kind": "word"
+},
+"w_year": {
+"text": "year",
+"kind": "word"
+},
+"w_your": {
+"text": "your",
+"kind": "word"
+},
+"w_arch": {
+"text": "arch",
+"kind": "word"
+},
+"w_arm": {
+"text": "arm",
+"kind": "word"
+},
+"w_arms": {
+"text": "arms",
+"kind": "word"
+},
+"w_art": {
+"text": "art",
+"kind": "word"
+},
+"w_bar": {
+"text": "bar",
+"kind": "word"
+},
+"w_bark": {
+"text": "bark",
+"kind": "word"
+},
+"w_barks": {
+"text": "barks",
+"kind": "word"
+},
+"w_barn": {
+"text": "barn",
+"kind": "word"
+},
+"w_barns": {
+"text": "barns",
+"kind": "word"
+},
+"w_blur": {
+"text": "blur",
+"kind": "word"
+},
+"w_born": {
+"text": "born",
+"kind": "word"
+},
+"w_burn": {
+"text": "burn",
+"kind": "word"
+},
+"w_burst": {
+"text": "burst",
+"kind": "word"
+},
+"w_card": {
+"text": "card",
+"kind": "word"
+},
+"w_cards": {
+"text": "cards",
+"kind": "word"
+},
+"w_cart": {
+"text": "cart",
+"kind": "word"
+},
+"w_carts": {
+"text": "carts",
+"kind": "word"
+},
+"w_charm": {
+"text": "charm",
+"kind": "word"
+},
+"w_chart": {
+"text": "chart",
+"kind": "word"
+},
+"w_chirp": {
+"text": "chirp",
+"kind": "word"
+},
+"w_church": {
+"text": "church",
+"kind": "word"
+},
+"w_churches": {
+"text": "churches",
+"kind": "word"
+},
+"w_churn": {
+"text": "churn",
+"kind": "word"
+},
+"w_clerk": {
+"text": "clerk",
+"kind": "word"
+},
+"w_cord": {
+"text": "cord",
+"kind": "word"
+},
+"w_core": {
+"text": "core",
+"kind": "word"
+},
+"w_cork": {
+"text": "cork",
+"kind": "word"
+},
+"w_curb": {
+"text": "curb",
+"kind": "word"
+},
+"w_curl": {
+"text": "curl",
+"kind": "word"
+},
+"w_curls": {
+"text": "curls",
+"kind": "word"
+},
+"w_curve": {
+"text": "curve",
+"kind": "word"
+},
+"w_dark": {
+"text": "dark",
+"kind": "word"
+},
+"w_dart": {
+"text": "dart",
+"kind": "word"
+},
+"w_darts": {
+"text": "darts",
+"kind": "word"
+},
+"w_dirt": {
+"text": "dirt",
+"kind": "word"
+},
+"w_far": {
+"text": "far",
+"kind": "word"
+},
+"w_fern": {
+"text": "fern",
+"kind": "word"
+},
+"w_ferns": {
+"text": "ferns",
+"kind": "word"
+},
+"w_firm": {
+"text": "firm",
+"kind": "word"
+},
+"w_fork": {
+"text": "fork",
+"kind": "word"
+},
+"w_forks": {
+"text": "forks",
+"kind": "word"
+},
+"w_fort": {
+"text": "fort",
+"kind": "word"
+},
+"w_fur": {
+"text": "fur",
+"kind": "word"
+},
+"w_germ": {
+"text": "germ",
+"kind": "word"
+},
+"w_hard": {
+"text": "hard",
+"kind": "word"
+},
+"w_harm": {
+"text": "harm",
+"kind": "word"
+},
+"w_herd": {
+"text": "herd",
+"kind": "word"
+},
+"w_horn": {
+"text": "horn",
+"kind": "word"
+},
+"w_horns": {
+"text": "horns",
+"kind": "word"
+},
+"w_hurt": {
+"text": "hurt",
+"kind": "word"
+},
+"w_jar": {
+"text": "jar",
+"kind": "word"
+},
+"w_jars": {
+"text": "jars",
+"kind": "word"
+},
+"w_jerk": {
+"text": "jerk",
+"kind": "word"
+},
+"w_lark": {
+"text": "lark",
+"kind": "word"
+},
+"w_lurk": {
+"text": "lurk",
+"kind": "word"
+},
+"w_march": {
+"text": "march",
+"kind": "word"
+},
+"w_mark": {
+"text": "mark",
+"kind": "word"
+},
+"w_more": {
+"text": "more",
+"kind": "word"
+},
+"w_nerve": {
+"text": "nerve",
+"kind": "word"
+},
+"w_north": {
+"text": "north",
+"kind": "word"
+},
+"w_nurse": {
+"text": "nurse",
+"kind": "word"
+},
+"w_nurses": {
+"text": "nurses",
+"kind": "word"
+},
+"w_park": {
+"text": "park",
+"kind": "word"
+},
+"w_parks": {
+"text": "parks",
+"kind": "word"
+},
+"w_part": {
+"text": "part",
+"kind": "word"
+},
+"w_perch": {
+"text": "perch",
+"kind": "word"
+},
+"w_porch": {
+"text": "porch",
+"kind": "word"
+},
+"w_porches": {
+"text": "porches",
+"kind": "word"
+},
+"w_purple": {
+"text": "purple",
+"kind": "word"
+},
+"w_purr": {
+"text": "purr",
+"kind": "word"
+},
+"w_scar": {
+"text": "scar",
+"kind": "word"
+},
+"w_scarf": {
+"text": "scarf",
+"kind": "word"
+},
+"w_scorn": {
+"text": "scorn",
+"kind": "word"
+},
+"w_serve": {
+"text": "serve",
+"kind": "word"
+},
+"w_shark": {
+"text": "shark",
+"kind": "word"
+},
+"w_sharks": {
+"text": "sharks",
+"kind": "word"
+},
+"w_sharp": {
+"text": "sharp",
+"kind": "word"
+},
+"w_shirt": {
+"text": "shirt",
+"kind": "word"
+},
+"w_shirts": {
+"text": "shirts",
+"kind": "word"
+},
+"w_shore": {
+"text": "shore",
+"kind": "word"
+},
+"w_shores": {
+"text": "shores",
+"kind": "word"
+},
+"w_short": {
+"text": "short",
+"kind": "word"
+},
+"w_sir": {
+"text": "sir",
+"kind": "word"
+},
+"w_skirt": {
+"text": "skirt",
+"kind": "word"
+},
+"w_skirts": {
+"text": "skirts",
+"kind": "word"
+},
+"w_smart": {
+"text": "smart",
+"kind": "word"
+},
+"w_snore": {
+"text": "snore",
+"kind": "word"
+},
+"w_snort": {
+"text": "snort",
+"kind": "word"
+},
+"w_sore": {
+"text": "sore",
+"kind": "word"
+},
+"w_sort": {
+"text": "sort",
+"kind": "word"
+},
+"w_spark": {
+"text": "spark",
+"kind": "word"
+},
+"w_sport": {
+"text": "sport",
+"kind": "word"
+},
+"w_sports": {
+"text": "sports",
+"kind": "word"
+},
+"w_spur": {
+"text": "spur",
+"kind": "word"
+},
+"w_star": {
+"text": "star",
+"kind": "word"
+},
+"w_stars": {
+"text": "stars",
+"kind": "word"
+},
+"w_start": {
+"text": "start",
+"kind": "word"
+},
+"w_stir": {
+"text": "stir",
+"kind": "word"
+},
+"w_store": {
+"text": "store",
+"kind": "word"
+},
+"w_stork": {
+"text": "stork",
+"kind": "word"
+},
+"w_storm": {
+"text": "storm",
+"kind": "word"
+},
+"w_storms": {
+"text": "storms",
+"kind": "word"
+},
+"w_surf": {
+"text": "surf",
+"kind": "word"
+},
+"w_swirl": {
+"text": "swirl",
+"kind": "word"
+},
+"w_tar": {
+"text": "tar",
+"kind": "word"
+},
+"w_term": {
+"text": "term",
+"kind": "word"
+},
+"w_third": {
+"text": "third",
+"kind": "word"
+},
+"w_thorn": {
+"text": "thorn",
+"kind": "word"
+},
+"w_torch": {
+"text": "torch",
+"kind": "word"
+},
+"w_torn": {
+"text": "torn",
+"kind": "word"
+},
+"w_turn": {
+"text": "turn",
+"kind": "word"
+},
+"w_turns": {
+"text": "turns",
+"kind": "word"
+},
+"w_turtle": {
+"text": "turtle",
+"kind": "word"
+},
+"w_turtles": {
+"text": "turtles",
+"kind": "word"
+},
+"w_twirl": {
+"text": "twirl",
+"kind": "word"
+},
+"w_verb": {
+"text": "verb",
+"kind": "word"
+},
+"w_whirl": {
+"text": "whirl",
+"kind": "word"
+},
+"w_worn": {
+"text": "worn",
+"kind": "word"
+},
+"w_yard": {
+"text": "yard",
+"kind": "word"
+},
+"w_yarn": {
+"text": "yarn",
+"kind": "word"
+},
+"w_yarns": {
+"text": "yarns",
+"kind": "word"
+},
+"w_about": {
+"text": "about",
+"kind": "word"
+},
+"w_annoy": {
+"text": "annoy",
+"kind": "word"
+},
+"w_baking": {
+"text": "baking",
+"kind": "word"
+},
+"w_batting": {
+"text": "batting",
+"kind": "word"
+},
+"w_better": {
+"text": "better",
+"kind": "word"
+},
+"w_bloom": {
+"text": "bloom",
+"kind": "word"
+},
+"w_boil": {
+"text": "boil",
+"kind": "word"
+},
+"w_boils": {
+"text": "boils",
+"kind": "word"
+},
+"w_boo": {
+"text": "boo",
+"kind": "word"
+},
+"w_book": {
+"text": "book",
+"kind": "word"
+},
+"w_books": {
+"text": "books",
+"kind": "word"
+},
+"w_boos": {
+"text": "boos",
+"kind": "word"
+},
+"w_boost": {
+"text": "boost",
+"kind": "word"
+},
+"w_boot": {
+"text": "boot",
+"kind": "word"
+},
+"w_booth": {
+"text": "booth",
+"kind": "word"
+},
+"w_boots": {
+"text": "boots",
+"kind": "word"
+},
+"w_bounce": {
+"text": "bounce",
+"kind": "word"
+},
+"w_brawl": {
+"text": "brawl",
+"kind": "word"
+},
+"w_bring": {
+"text": "bring",
+"kind": "word"
+},
+"w_brook": {
+"text": "brook",
+"kind": "word"
+},
+"w_broom": {
+"text": "broom",
+"kind": "word"
+},
+"w_brooms": {
+"text": "brooms",
+"kind": "word"
+},
+"w_carry": {
+"text": "carry",
+"kind": "word"
+},
+"w_cause": {
+"text": "cause",
+"kind": "word"
+},
+"w_choice": {
+"text": "choice",
+"kind": "word"
+},
+"w_chow": {
+"text": "chow",
+"kind": "word"
+},
+"w_clapping": {
+"text": "clapping",
+"kind": "word"
+},
+"w_claw": {
+"text": "claw",
+"kind": "word"
+},
+"w_claws": {
+"text": "claws",
+"kind": "word"
+},
+"w_cloud": {
+"text": "cloud",
+"kind": "word"
+},
+"w_clouds": {
+"text": "clouds",
+"kind": "word"
+},
+"w_clown": {
+"text": "clown",
+"kind": "word"
+},
+"w_clowns": {
+"text": "clowns",
+"kind": "word"
+},
+"w_coil": {
+"text": "coil",
+"kind": "word"
+},
+"w_coin": {
+"text": "coin",
+"kind": "word"
+},
+"w_coins": {
+"text": "coins",
+"kind": "word"
+},
+"w_cook": {
+"text": "cook",
+"kind": "word"
+},
+"w_cooking": {
+"text": "cooking",
+"kind": "word"
+},
+"w_cooks": {
+"text": "cooks",
+"kind": "word"
+},
+"w_cool": {
+"text": "cool",
+"kind": "word"
+},
+"w_couch": {
+"text": "couch",
+"kind": "word"
+},
+"w_couches": {
+"text": "couches",
+"kind": "word"
+},
+"w_count": {
+"text": "count",
+"kind": "word"
+},
+"w_counts": {
+"text": "counts",
+"kind": "word"
+},
+"w_cowboy": {
+"text": "cowboy",
+"kind": "word"
+},
+"w_cowl": {
+"text": "cowl",
+"kind": "word"
+},
+"w_crawl": {
+"text": "crawl",
+"kind": "word"
+},
+"w_crawls": {
+"text": "crawls",
+"kind": "word"
+},
+"w_crook": {
+"text": "crook",
+"kind": "word"
+},
+"w_crown": {
+"text": "crown",
+"kind": "word"
+},
+"w_crowns": {
+"text": "crowns",
+"kind": "word"
+},
+"w_crying": {
+"text": "crying",
+"kind": "word"
+},
+"w_dancing": {
+"text": "dancing",
+"kind": "word"
+},
+"w_dawn": {
+"text": "dawn",
+"kind": "word"
+},
+"w_dawns": {
+"text": "dawns",
+"kind": "word"
+},
+"w_digging": {
+"text": "digging",
+"kind": "word"
+},
+"w_done": {
+"text": "done",
+"kind": "word"
+},
+"w_draw": {
+"text": "draw",
+"kind": "word"
+},
+"w_drawing": {
+"text": "drawing",
+"kind": "word"
+},
+"w_draws": {
+"text": "draws",
+"kind": "word"
+},
+"w_drinking": {
+"text": "drinking",
+"kind": "word"
+},
+"w_drown": {
+"text": "drown",
+"kind": "word"
+},
+"w_eating": {
+"text": "eating",
+"kind": "word"
+},
+"w_eight": {
+"text": "eight",
+"kind": "word"
+},
+"w_enjoy": {
+"text": "enjoy",
+"kind": "word"
+},
+"w_fall": {
+"text": "fall",
+"kind": "word"
+},
+"w_fault": {
+"text": "fault",
+"kind": "word"
+},
+"w_fawn": {
+"text": "fawn",
+"kind": "word"
+},
+"w_fishing": {
+"text": "fishing",
+"kind": "word"
+},
+"w_flour": {
+"text": "flour",
+"kind": "word"
+},
+"w_flying": {
+"text": "flying",
+"kind": "word"
+},
+"w_foil": {
+"text": "foil",
+"kind": "word"
+},
+"w_food": {
+"text": "food",
+"kind": "word"
+},
+"w_foot": {
+"text": "foot",
+"kind": "word"
+},
+"w_frown": {
+"text": "frown",
+"kind": "word"
+},
+"w_full": {
+"text": "full",
+"kind": "word"
+},
+"w_gloom": {
+"text": "gloom",
+"kind": "word"
+},
+"w_goose": {
+"text": "goose",
+"kind": "word"
+},
+"w_gown": {
+"text": "gown",
+"kind": "word"
+},
+"w_gowns": {
+"text": "gowns",
+"kind": "word"
+},
+"w_growing": {
+"text": "growing",
+"kind": "word"
+},
+"w_growl": {
+"text": "growl",
+"kind": "word"
+},
+"w_growls": {
+"text": "growls",
+"kind": "word"
+},
+"w_haul": {
+"text": "haul",
+"kind": "word"
+},
+"w_haunt": {
+"text": "haunt",
+"kind": "word"
+},
+"w_hawk": {
+"text": "hawk",
+"kind": "word"
+},
+"w_helping": {
+"text": "helping",
+"kind": "word"
+},
+"w_hiding": {
+"text": "hiding",
+"kind": "word"
+},
+"w_hold": {
+"text": "hold",
+"kind": "word"
+},
+"w_hood": {
+"text": "hood",
+"kind": "word"
+},
+"w_hoods": {
+"text": "hoods",
+"kind": "word"
+},
+"w_hook": {
+"text": "hook",
+"kind": "word"
+},
+"w_hooks": {
+"text": "hooks",
+"kind": "word"
+},
+"w_hoop": {
+"text": "hoop",
+"kind": "word"
+},
+"w_hoops": {
+"text": "hoops",
+"kind": "word"
+},
+"w_hoot": {
+"text": "hoot",
+"kind": "word"
+},
+"w_hopping": {
+"text": "hopping",
+"kind": "word"
+},
+"w_howl": {
+"text": "howl",
+"kind": "word"
+},
+"w_hugging": {
+"text": "hugging",
+"kind": "word"
+},
+"w_if": {
+"text": "if",
+"kind": "word"
+},
+"w_jaw": {
+"text": "jaw",
+"kind": "word"
+},
+"w_jaws": {
+"text": "jaws",
+"kind": "word"
+},
+"w_jogging": {
+"text": "jogging",
+"kind": "word"
+},
+"w_join": {
+"text": "join",
+"kind": "word"
+},
+"w_joint": {
+"text": "joint",
+"kind": "word"
+},
+"w_joy": {
+"text": "joy",
+"kind": "word"
+},
+"w_joys": {
+"text": "joys",
+"kind": "word"
+},
+"w_jumping": {
+"text": "jumping",
+"kind": "word"
+},
+"w_kicking": {
+"text": "kicking",
+"kind": "word"
+},
+"w_kind": {
+"text": "kind",
+"kind": "word"
+},
+"w_laugh": {
+"text": "laugh",
+"kind": "word"
+},
+"w_launch": {
+"text": "launch",
+"kind": "word"
+},
+"w_law": {
+"text": "law",
+"kind": "word"
+},
+"w_lawn": {
+"text": "lawn",
+"kind": "word"
+},
+"w_lawns": {
+"text": "lawns",
+"kind": "word"
+},
+"w_looking": {
+"text": "looking",
+"kind": "word"
+},
+"w_loop": {
+"text": "loop",
+"kind": "word"
+},
+"w_loops": {
+"text": "loops",
+"kind": "word"
+},
+"w_loose": {
+"text": "loose",
+"kind": "word"
+},
+"w_loud": {
+"text": "loud",
+"kind": "word"
+},
+"w_making": {
+"text": "making",
+"kind": "word"
+},
+"w_melting": {
+"text": "melting",
+"kind": "word"
+},
+"w_moist": {
+"text": "moist",
+"kind": "word"
+},
+"w_moo": {
+"text": "moo",
+"kind": "word"
+},
+"w_mood": {
+"text": "mood",
+"kind": "word"
+},
+"w_moon": {
+"text": "moon",
+"kind": "word"
+},
+"w_moons": {
+"text": "moons",
+"kind": "word"
+},
+"w_moose": {
+"text": "moose",
+"kind": "word"
+},
+"w_mopping": {
+"text": "mopping",
+"kind": "word"
+},
+"w_mouse": {
+"text": "mouse",
+"kind": "word"
+},
+"w_mouth": {
+"text": "mouth",
+"kind": "word"
+},
+"w_mouths": {
+"text": "mouths",
+"kind": "word"
+},
+"w_myself": {
+"text": "myself",
+"kind": "word"
+},
+"w_napping": {
+"text": "napping",
+"kind": "word"
+},
+"w_never": {
+"text": "never",
+"kind": "word"
+},
+"w_noise": {
+"text": "noise",
+"kind": "word"
+},
+"w_noises": {
+"text": "noises",
+"kind": "word"
+},
+"w_noon": {
+"text": "noon",
+"kind": "word"
+},
+"w_oil": {
+"text": "oil",
+"kind": "word"
+},
+"w_oils": {
+"text": "oils",
+"kind": "word"
+},
+"w_only": {
+"text": "only",
+"kind": "word"
+},
+"w_ouch": {
+"text": "ouch",
+"kind": "word"
+},
+"w_owl": {
+"text": "owl",
+"kind": "word"
+},
+"w_owls": {
+"text": "owls",
+"kind": "word"
+},
+"w_oyster": {
+"text": "oyster",
+"kind": "word"
+},
+"w_packing": {
+"text": "packing",
+"kind": "word"
+},
+"w_painting": {
+"text": "painting",
+"kind": "word"
+},
+"w_pause": {
+"text": "pause",
+"kind": "word"
+},
+"w_paw": {
+"text": "paw",
+"kind": "word"
+},
+"w_paws": {
+"text": "paws",
+"kind": "word"
+},
+"w_picking": {
+"text": "picking",
+"kind": "word"
+},
+"w_playing": {
+"text": "playing",
+"kind": "word"
+},
+"w_point": {
+"text": "point",
+"kind": "word"
+},
+"w_points": {
+"text": "points",
+"kind": "word"
+},
+"w_pool": {
+"text": "pool",
+"kind": "word"
+},
+"w_pound": {
+"text": "pound",
+"kind": "word"
+},
+"w_prawn": {
+"text": "prawn",
+"kind": "word"
+},
+"w_proof": {
+"text": "proof",
+"kind": "word"
+},
+"w_proud": {
+"text": "proud",
+"kind": "word"
+},
+"w_prowl": {
+"text": "prowl",
+"kind": "word"
+},
+"w_raw": {
+"text": "raw",
+"kind": "word"
+},
+"w_reading": {
+"text": "reading",
+"kind": "word"
+},
+"w_resting": {
+"text": "resting",
+"kind": "word"
+},
+"w_riding": {
+"text": "riding",
+"kind": "word"
+},
+"w_ringing": {
+"text": "ringing",
+"kind": "word"
+},
+"w_rocking": {
+"text": "rocking",
+"kind": "word"
+},
+"w_roof": {
+"text": "roof",
+"kind": "word"
+},
+"w_roofs": {
+"text": "roofs",
+"kind": "word"
+},
+"w_room": {
+"text": "room",
+"kind": "word"
+},
+"w_root": {
+"text": "root",
+"kind": "word"
+},
+"w_royal": {
+"text": "royal",
+"kind": "word"
+},
+"w_rubbing": {
+"text": "rubbing",
+"kind": "word"
+},
+"w_running": {
+"text": "running",
+"kind": "word"
+},
+"w_sauce": {
+"text": "sauce",
+"kind": "word"
+},
+"w_sauces": {
+"text": "sauces",
+"kind": "word"
+},
+"w_scoop": {
+"text": "scoop",
+"kind": "word"
+},
+"w_scout": {
+"text": "scout",
+"kind": "word"
+},
+"w_seven": {
+"text": "seven",
+"kind": "word"
+},
+"w_sevens": {
+"text": "sevens",
+"kind": "word"
+},
+"w_shall": {
+"text": "shall",
+"kind": "word"
+},
+"w_shawl": {
+"text": "shawl",
+"kind": "word"
+},
+"w_shook": {
+"text": "shook",
+"kind": "word"
+},
+"w_shoot": {
+"text": "shoot",
+"kind": "word"
+},
+"w_shopping": {
+"text": "shopping",
+"kind": "word"
+},
+"w_shout": {
+"text": "shout",
+"kind": "word"
+},
+"w_shouts": {
+"text": "shouts",
+"kind": "word"
+},
+"w_singing": {
+"text": "singing",
+"kind": "word"
+},
+"w_sitting": {
+"text": "sitting",
+"kind": "word"
+},
+"w_skating": {
+"text": "skating",
+"kind": "word"
+},
+"w_skipping": {
+"text": "skipping",
+"kind": "word"
+},
+"w_sleeping": {
+"text": "sleeping",
+"kind": "word"
+},
+"w_small": {
+"text": "small",
+"kind": "word"
+},
+"w_smiling": {
+"text": "smiling",
+"kind": "word"
+},
+"w_snoop": {
+"text": "snoop",
+"kind": "word"
+},
+"w_snout": {
+"text": "snout",
+"kind": "word"
+},
+"w_soil": {
+"text": "soil",
+"kind": "word"
+},
+"w_soils": {
+"text": "soils",
+"kind": "word"
+},
+"w_sound": {
+"text": "sound",
+"kind": "word"
+},
+"w_sounds": {
+"text": "sounds",
+"kind": "word"
+},
+"w_south": {
+"text": "south",
+"kind": "word"
+},
+"w_soy": {
+"text": "soy",
+"kind": "word"
+},
+"w_spoil": {
+"text": "spoil",
+"kind": "word"
+},
+"w_spoon": {
+"text": "spoon",
+"kind": "word"
+},
+"w_spoons": {
+"text": "spoons",
+"kind": "word"
+},
+"w_sprout": {
+"text": "sprout",
+"kind": "word"
+},
+"w_stood": {
+"text": "stood",
+"kind": "word"
+},
+"w_stool": {
+"text": "stool",
+"kind": "word"
+},
+"w_stopping": {
+"text": "stopping",
+"kind": "word"
+},
+"w_straw": {
+"text": "straw",
+"kind": "word"
+},
+"w_straws": {
+"text": "straws",
+"kind": "word"
+},
+"w_swimming": {
+"text": "swimming",
+"kind": "word"
+},
+"w_swoop": {
+"text": "swoop",
+"kind": "word"
+},
+"w_taking": {
+"text": "taking",
+"kind": "word"
+},
+"w_talking": {
+"text": "talking",
+"kind": "word"
+},
+"w_tapping": {
+"text": "tapping",
+"kind": "word"
+},
+"w_throwing": {
+"text": "throwing",
+"kind": "word"
+},
+"w_today": {
+"text": "today",
+"kind": "word"
+},
+"w_together": {
+"text": "together",
+"kind": "word"
+},
+"w_toil": {
+"text": "toil",
+"kind": "word"
+},
+"w_took": {
+"text": "took",
+"kind": "word"
+},
+"w_tool": {
+"text": "tool",
+"kind": "word"
+},
+"w_tools": {
+"text": "tools",
+"kind": "word"
+},
+"w_tooth": {
+"text": "tooth",
+"kind": "word"
+},
+"w_towel": {
+"text": "towel",
+"kind": "word"
+},
+"w_towels": {
+"text": "towels",
+"kind": "word"
+},
+"w_town": {
+"text": "town",
+"kind": "word"
+},
+"w_towns": {
+"text": "towns",
+"kind": "word"
+},
+"w_troop": {
+"text": "troop",
+"kind": "word"
+},
+"w_trout": {
+"text": "trout",
+"kind": "word"
+},
+"w_vowel": {
+"text": "vowel",
+"kind": "word"
+},
+"w_walking": {
+"text": "walking",
+"kind": "word"
+},
+"w_warm": {
+"text": "warm",
+"kind": "word"
+},
+"w_waving": {
+"text": "waving",
+"kind": "word"
+},
+"w_winning": {
+"text": "winning",
+"kind": "word"
+},
+"w_wool": {
+"text": "wool",
+"kind": "word"
+},
+"w_wow": {
+"text": "wow",
+"kind": "word"
+},
+"w_yawn": {
+"text": "yawn",
+"kind": "word"
+},
+"w_yawns": {
+"text": "yawns",
+"kind": "word"
+},
+"w_zipping": {
+"text": "zipping",
+"kind": "word"
+},
+"w_zoo": {
+"text": "zoo",
+"kind": "word"
+},
+"w_zoom": {
+"text": "zoom",
+"kind": "word"
+},
+"w_zoos": {
+"text": "zoos",
+"kind": "word"
+},
+"w_airplane": {
+"text": "airplane",
+"kind": "word"
+},
+"w_airplanes": {
+"text": "airplanes",
+"kind": "word"
+},
+"w_backpack": {
+"text": "backpack",
+"kind": "word"
+},
+"w_balloon": {
+"text": "balloon",
+"kind": "word"
+},
+"w_balloons": {
+"text": "balloons",
+"kind": "word"
+},
+"w_banana": {
+"text": "banana",
+"kind": "word"
+},
+"w_bananas": {
+"text": "bananas",
+"kind": "word"
+},
+"w_baseball": {
+"text": "baseball",
+"kind": "word"
+},
+"w_basket": {
+"text": "basket",
+"kind": "word"
+},
+"w_basketball": {
+"text": "basketball",
+"kind": "word"
+},
+"w_baskets": {
+"text": "baskets",
+"kind": "word"
+},
+"w_bathtub": {
+"text": "bathtub",
+"kind": "word"
+},
+"w_bedroom": {
+"text": "bedroom",
+"kind": "word"
+},
+"w_bedtime": {
+"text": "bedtime",
+"kind": "word"
+},
+"w_belly": {
+"text": "belly",
+"kind": "word"
+},
+"w_blueberry": {
+"text": "blueberry",
+"kind": "word"
+},
+"w_bookshelf": {
+"text": "bookshelf",
+"kind": "word"
+},
+"w_bucket": {
+"text": "bucket",
+"kind": "word"
+},
+"w_buckets": {
+"text": "buckets",
+"kind": "word"
+},
+"w_bunny": {
+"text": "bunny",
+"kind": "word"
+},
+"w_butterfly": {
+"text": "butterfly",
+"kind": "word"
+},
+"w_button": {
+"text": "button",
+"kind": "word"
+},
+"w_buttons": {
+"text": "buttons",
+"kind": "word"
+},
+"w_cabin": {
+"text": "cabin",
+"kind": "word"
+},
+"w_cabins": {
+"text": "cabins",
+"kind": "word"
+},
+"w_candy": {
+"text": "candy",
+"kind": "word"
+},
+"w_carrot": {
+"text": "carrot",
+"kind": "word"
+},
+"w_carrots": {
+"text": "carrots",
+"kind": "word"
+},
+"w_cherry": {
+"text": "cherry",
+"kind": "word"
+},
+"w_chipmunk": {
+"text": "chipmunk",
+"kind": "word"
+},
+"w_chipmunks": {
+"text": "chipmunks",
+"kind": "word"
+},
+"w_cooked": {
+"text": "cooked",
+"kind": "word"
+},
+"w_cookie": {
+"text": "cookie",
+"kind": "word"
+},
+"w_cookies": {
+"text": "cookies",
+"kind": "word"
+},
+"w_cupcake": {
+"text": "cupcake",
+"kind": "word"
+},
+"w_cupcakes": {
+"text": "cupcakes",
+"kind": "word"
+},
+"w_daytime": {
+"text": "daytime",
+"kind": "word"
+},
+"w_donkey": {
+"text": "donkey",
+"kind": "word"
+},
+"w_donkeys": {
+"text": "donkeys",
+"kind": "word"
+},
+"w_doorbell": {
+"text": "doorbell",
+"kind": "word"
+},
+"w_downstairs": {
+"text": "downstairs",
+"kind": "word"
+},
+"w_dragon": {
+"text": "dragon",
+"kind": "word"
+},
+"w_dragons": {
+"text": "dragons",
+"kind": "word"
+},
+"w_eggs": {
+"text": "eggs",
+"kind": "word"
+},
+"w_eyelash": {
+"text": "eyelash",
+"kind": "word"
+},
+"w_filled": {
+"text": "filled",
+"kind": "word"
+},
+"w_fingernail": {
+"text": "fingernail",
+"kind": "word"
+},
+"w_firefly": {
+"text": "firefly",
+"kind": "word"
+},
+"w_football": {
+"text": "football",
+"kind": "word"
+},
+"w_footprint": {
+"text": "footprint",
+"kind": "word"
+},
+"w_goldfish": {
+"text": "goldfish",
+"kind": "word"
+},
+"w_grasshopper": {
+"text": "grasshopper",
+"kind": "word"
+},
+"w_haircut": {
+"text": "haircut",
+"kind": "word"
+},
+"w_hamster": {
+"text": "hamster",
+"kind": "word"
+},
+"w_hamsters": {
+"text": "hamsters",
+"kind": "word"
+},
+"w_happy": {
+"text": "happy",
+"kind": "word"
+},
+"w_helped": {
+"text": "helped",
+"kind": "word"
+},
+"w_hilltop": {
+"text": "hilltop",
+"kind": "word"
+},
+"w_homework": {
+"text": "homework",
+"kind": "word"
+},
+"w_honey": {
+"text": "honey",
+"kind": "word"
+},
+"w_hotdog": {
+"text": "hotdog",
+"kind": "word"
+},
+"w_hotdogs": {
+"text": "hotdogs",
+"kind": "word"
+},
+"w_inside": {
+"text": "inside",
+"kind": "word"
+},
+"w_jacket": {
+"text": "jacket",
+"kind": "word"
+},
+"w_jackets": {
+"text": "jackets",
+"kind": "word"
+},
+"w_jelly": {
+"text": "jelly",
+"kind": "word"
+},
+"w_jellyfish": {
+"text": "jellyfish",
+"kind": "word"
+},
+"w_jumped": {
+"text": "jumped",
+"kind": "word"
+},
+"w_kicked": {
+"text": "kicked",
+"kind": "word"
+},
+"w_kitten": {
+"text": "kitten",
+"kind": "word"
+},
+"w_kittens": {
+"text": "kittens",
+"kind": "word"
+},
+"w_koala": {
+"text": "koala",
+"kind": "word"
+},
+"w_koalas": {
+"text": "koalas",
+"kind": "word"
+},
+"w_ladybug": {
+"text": "ladybug",
+"kind": "word"
+},
+"w_landed": {
+"text": "landed",
+"kind": "word"
+},
+"w_laptop": {
+"text": "laptop",
+"kind": "word"
+},
+"w_laptops": {
+"text": "laptops",
+"kind": "word"
+},
+"w_lemon": {
+"text": "lemon",
+"kind": "word"
+},
+"w_lemons": {
+"text": "lemons",
+"kind": "word"
+},
+"w_likes": {
+"text": "likes",
+"kind": "word"
+},
+"w_lipstick": {
+"text": "lipstick",
+"kind": "word"
+},
+"w_looked": {
+"text": "looked",
+"kind": "word"
+},
+"w_magnet": {
+"text": "magnet",
+"kind": "word"
+},
+"w_magnets": {
+"text": "magnets",
+"kind": "word"
+},
+"w_mailbox": {
+"text": "mailbox",
+"kind": "word"
+},
+"w_melon": {
+"text": "melon",
+"kind": "word"
+},
+"w_melons": {
+"text": "melons",
+"kind": "word"
+},
+"w_melted": {
+"text": "melted",
+"kind": "word"
+},
+"w_monkey": {
+"text": "monkey",
+"kind": "word"
+},
+"w_monkeys": {
+"text": "monkeys",
+"kind": "word"
+},
+"w_moonlight": {
+"text": "moonlight",
+"kind": "word"
+},
+"w_muffin": {
+"text": "muffin",
+"kind": "word"
+},
+"w_muffins": {
+"text": "muffins",
+"kind": "word"
+},
+"w_napkin": {
+"text": "napkin",
+"kind": "word"
+},
+"w_napkins": {
+"text": "napkins",
+"kind": "word"
+},
+"w_nighttime": {
+"text": "nighttime",
+"kind": "word"
+},
+"w_notebook": {
+"text": "notebook",
+"kind": "word"
+},
+"w_outside": {
+"text": "outside",
+"kind": "word"
+},
+"w_packed": {
+"text": "packed",
+"kind": "word"
+},
+"w_painted": {
+"text": "painted",
+"kind": "word"
+},
+"w_pancake": {
+"text": "pancake",
+"kind": "word"
+},
+"w_panda": {
+"text": "panda",
+"kind": "word"
+},
+"w_pandas": {
+"text": "pandas",
+"kind": "word"
+},
+"w_pencil": {
+"text": "pencil",
+"kind": "word"
+},
+"w_pencils": {
+"text": "pencils",
+"kind": "word"
+},
+"w_picked": {
+"text": "picked",
+"kind": "word"
+},
+"w_picnic": {
+"text": "picnic",
+"kind": "word"
+},
+"w_picnics": {
+"text": "picnics",
+"kind": "word"
+},
+"w_pineapple": {
+"text": "pineapple",
+"kind": "word"
+},
+"w_pineapples": {
+"text": "pineapples",
+"kind": "word"
+},
+"w_pizza": {
+"text": "pizza",
+"kind": "word"
+},
+"w_pizzas": {
+"text": "pizzas",
+"kind": "word"
+},
+"w_planted": {
+"text": "planted",
+"kind": "word"
+},
+"w_played": {
+"text": "played",
+"kind": "word"
+},
+"w_playground": {
+"text": "playground",
+"kind": "word"
+},
+"w_pocket": {
+"text": "pocket",
+"kind": "word"
+},
+"w_pockets": {
+"text": "pockets",
+"kind": "word"
+},
+"w_pony": {
+"text": "pony",
+"kind": "word"
+},
+"w_popcorn": {
+"text": "popcorn",
+"kind": "word"
+},
+"w_potato": {
+"text": "potato",
+"kind": "word"
+},
+"w_pulled": {
+"text": "pulled",
+"kind": "word"
+},
+"w_pumpkin": {
+"text": "pumpkin",
+"kind": "word"
+},
+"w_pumpkins": {
+"text": "pumpkins",
+"kind": "word"
+},
+"w_puppet": {
+"text": "puppet",
+"kind": "word"
+},
+"w_puppets": {
+"text": "puppets",
+"kind": "word"
+},
+"w_puppy": {
+"text": "puppy",
+"kind": "word"
+},
+"w_quack": {
+"text": "quack",
+"kind": "word"
+},
+"w_rainbow": {
+"text": "rainbow",
+"kind": "word"
+},
+"w_rainbows": {
+"text": "rainbows",
+"kind": "word"
+},
+"w_raincoat": {
+"text": "raincoat",
+"kind": "word"
+},
+"w_rained": {
+"text": "rained",
+"kind": "word"
+},
+"w_rested": {
+"text": "rested",
+"kind": "word"
+},
+"w_rocked": {
+"text": "rocked",
+"kind": "word"
+},
+"w_rocket": {
+"text": "rocket",
+"kind": "word"
+},
+"w_rockets": {
+"text": "rockets",
+"kind": "word"
+},
+"w_rosebud": {
+"text": "rosebud",
+"kind": "word"
+},
+"w_sailboat": {
+"text": "sailboat",
+"kind": "word"
+},
+"w_sandbox": {
+"text": "sandbox",
+"kind": "word"
+},
+"w_says": {
+"text": "says",
+"kind": "word"
+},
+"w_seaweed": {
+"text": "seaweed",
+"kind": "word"
+},
+"w_sidewalk": {
+"text": "sidewalk",
+"kind": "word"
+},
+"w_smelled": {
+"text": "smelled",
+"kind": "word"
+},
+"w_snowball": {
+"text": "snowball",
+"kind": "word"
+},
+"w_snowflake": {
+"text": "snowflake",
+"kind": "word"
+},
+"w_snowflakes": {
+"text": "snowflakes",
+"kind": "word"
+},
+"w_snowman": {
+"text": "snowman",
+"kind": "word"
+},
+"w_spider": {
+"text": "spider",
+"kind": "word"
+},
+"w_spiders": {
+"text": "spiders",
+"kind": "word"
+},
+"w_spilled": {
+"text": "spilled",
+"kind": "word"
+},
+"w_starfish": {
+"text": "starfish",
+"kind": "word"
+},
+"w_strawberry": {
+"text": "strawberry",
+"kind": "word"
+},
+"w_summer": {
+"text": "summer",
+"kind": "word"
+},
+"w_summers": {
+"text": "summers",
+"kind": "word"
+},
+"w_sunlight": {
+"text": "sunlight",
+"kind": "word"
+},
+"w_sunny": {
+"text": "sunny",
+"kind": "word"
+},
+"w_sunset": {
+"text": "sunset",
+"kind": "word"
+},
+"w_sunsets": {
+"text": "sunsets",
+"kind": "word"
+},
+"w_sunshine": {
+"text": "sunshine",
+"kind": "word"
+},
+"w_talked": {
+"text": "talked",
+"kind": "word"
+},
+"w_teacup": {
+"text": "teacup",
+"kind": "word"
+},
+"w_teapot": {
+"text": "teapot",
+"kind": "word"
+},
+"w_teddy": {
+"text": "teddy",
+"kind": "word"
+},
+"w_ticket": {
+"text": "ticket",
+"kind": "word"
+},
+"w_tickets": {
+"text": "tickets",
+"kind": "word"
+},
+"w_tiger": {
+"text": "tiger",
+"kind": "word"
+},
+"w_tigers": {
+"text": "tigers",
+"kind": "word"
+},
+"w_tomato": {
+"text": "tomato",
+"kind": "word"
+},
+"w_toothbrush": {
+"text": "toothbrush",
+"kind": "word"
+},
+"w_toothbrushes": {
+"text": "toothbrushes",
+"kind": "word"
+},
+"w_toothpaste": {
+"text": "toothpaste",
+"kind": "word"
+},
+"w_turkey": {
+"text": "turkey",
+"kind": "word"
+},
+"w_turkeys": {
+"text": "turkeys",
+"kind": "word"
+},
+"w_upstairs": {
+"text": "upstairs",
+"kind": "word"
+},
+"w_wagon": {
+"text": "wagon",
+"kind": "word"
+},
+"w_wagons": {
+"text": "wagons",
+"kind": "word"
+},
+"w_walked": {
+"text": "walked",
+"kind": "word"
+},
+"w_watermelon": {
+"text": "watermelon",
+"kind": "word"
+},
+"w_watermelons": {
+"text": "watermelons",
+"kind": "word"
+},
+"w_weekend": {
+"text": "weekend",
+"kind": "word"
+},
+"w_windmill": {
+"text": "windmill",
+"kind": "word"
+},
+"w_winter": {
+"text": "winter",
+"kind": "word"
+},
+"w_winters": {
+"text": "winters",
+"kind": "word"
+},
+"w_yelled": {
+"text": "yelled",
+"kind": "word"
+},
+"w_zebra": {
+"text": "zebra",
+"kind": "word"
+},
+"w_zebras": {
+"text": "zebras",
+"kind": "word"
+},
+"ln_s": {
+"text": "S",
+"kind": "letter_name"
+},
+"ls_s": {
+"phonemes": "sss",
+"kind": "letter_sound"
+},
+"ln_a": {
+"text": "A.",
+"kind": "letter_name"
+},
+"ls_a": {
+"phonemes": "æ",
+"kind": "letter_sound"
+},
+"ln_t": {
+"text": "T",
+"kind": "letter_name"
+},
+"ls_t": {
+"phonemes": "tə",
+"kind": "letter_sound"
+},
+"ln_p": {
+"text": "P",
+"kind": "letter_name"
+},
+"ls_p": {
+"phonemes": "pə",
+"kind": "letter_sound"
+},
+"ln_i": {
+"text": "I",
+"kind": "letter_name"
+},
+"ls_i": {
+"phonemes": "ɪ",
+"kind": "letter_sound"
+},
+"ln_n": {
+"text": "N",
+"kind": "letter_name"
+},
+"ls_n": {
+"phonemes": "nnn",
+"kind": "letter_sound"
+},
+"ln_m": {
+"text": "M",
+"kind": "letter_name"
+},
+"ls_m": {
+"phonemes": "mmm",
+"kind": "letter_sound"
+},
+"ln_d": {
+"text": "D",
+"kind": "letter_name"
+},
+"ls_d": {
+"phonemes": "də",
+"kind": "letter_sound"
+},
+"ln_g": {
+"text": "G",
+"kind": "letter_name"
+},
+"ls_g": {
+"phonemes": "ɡə",
+"kind": "letter_sound"
+},
+"ln_o": {
+"text": "O",
+"kind": "letter_name"
+},
+"ls_o": {
+"phonemes": "ɑ",
+"kind": "letter_sound"
+},
+"ln_c": {
+"text": "C",
+"kind": "letter_name"
+},
+"ls_c": {
+"phonemes": "kə",
+"kind": "letter_sound"
+},
+"ln_k": {
+"text": "K",
+"kind": "letter_name"
+},
+"ls_k": {
+"phonemes": "kə",
+"kind": "letter_sound"
+},
+"ln_e": {
+"text": "E",
+"kind": "letter_name"
+},
+"ls_e": {
+"phonemes": "ɛ",
+"kind": "letter_sound"
+},
+"ln_u": {
+"text": "U",
+"kind": "letter_name"
+},
+"ls_u": {
+"phonemes": "ʌ",
+"kind": "letter_sound"
+},
+"ln_r": {
+"text": "R",
+"kind": "letter_name"
+},
+"ls_r": {
+"phonemes": "ɹɹɹ",
+"kind": "letter_sound"
+},
+"ln_h": {
+"text": "H",
+"kind": "letter_name"
+},
+"ls_h": {
+"phonemes": "hə",
+"kind": "letter_sound"
+},
+"ln_b": {
+"text": "B",
+"kind": "letter_name"
+},
+"ls_b": {
+"phonemes": "bə",
+"kind": "letter_sound"
+},
+"ln_f": {
+"text": "F",
+"kind": "letter_name"
+},
+"ls_f": {
+"phonemes": "fff",
+"kind": "letter_sound"
+},
+"ln_l": {
+"text": "L",
+"kind": "letter_name"
+},
+"ls_l": {
+"phonemes": "lll",
+"kind": "letter_sound"
+},
+"ln_j": {
+"text": "J",
+"kind": "letter_name"
+},
+"ls_j": {
+"phonemes": "ʤə",
+"kind": "letter_sound"
+},
+"ln_v": {
+"text": "V",
+"kind": "letter_name"
+},
+"ls_v": {
+"phonemes": "vvv",
+"kind": "letter_sound"
+},
+"ln_w": {
+"text": "W",
+"kind": "letter_name"
+},
+"ls_w": {
+"phonemes": "wə",
+"kind": "letter_sound"
+},
+"ln_x": {
+"text": "X",
+"kind": "letter_name"
+},
+"ls_x": {
+"phonemes": "ks",
+"kind": "letter_sound"
+},
+"ln_y": {
+"text": "Y",
+"kind": "letter_name"
+},
+"ls_y": {
+"phonemes": "jə",
+"kind": "letter_sound"
+},
+"ln_z": {
+"text": "Z",
+"kind": "letter_name"
+},
+"ls_z": {
+"phonemes": "zzz",
+"kind": "letter_sound"
+},
+"ln_q": {
+"text": "Q",
+"kind": "letter_name"
+},
+"ls_q": {
+"phonemes": "kwə",
+"kind": "letter_sound"
+},
+"gs_sh": {
+"phonemes": "ʃʃʃ",
+"kind": "grapheme_sound"
+},
+"gs_ch": {
+"phonemes": "ʧə",
+"kind": "grapheme_sound"
+},
+"gs_th": {
+"phonemes": "θθθ",
+"kind": "grapheme_sound"
+},
+"gs_wh": {
+"phonemes": "wə",
+"kind": "grapheme_sound"
+},
+"gs_ck": {
+"phonemes": "kə",
+"kind": "grapheme_sound"
+},
+"gs_ng": {
+"phonemes": "ŋŋ",
+"kind": "grapheme_sound"
+},
+"gs_qu": {
+"phonemes": "kwə",
+"kind": "grapheme_sound"
+},
+"gs_ai": {
+"phonemes": "A",
+"kind": "grapheme_sound"
+},
+"gs_ay": {
+"phonemes": "A",
+"kind": "grapheme_sound"
+},
+"gs_ee": {
+"phonemes": "i",
+"kind": "grapheme_sound"
+},
+"gs_ea": {
+"phonemes": "i",
+"kind": "grapheme_sound"
+},
+"gs_oa": {
+"phonemes": "O",
+"kind": "grapheme_sound"
+},
+"gs_ow": {
+"phonemes": "O",
+"kind": "grapheme_sound"
+},
+"gs_oo": {
+"phonemes": "u",
+"kind": "grapheme_sound"
+},
+"gs_ou": {
+"phonemes": "W",
+"kind": "grapheme_sound"
+},
+"gs_oi": {
+"phonemes": "Y",
+"kind": "grapheme_sound"
+},
+"gs_oy": {
+"phonemes": "Y",
+"kind": "grapheme_sound"
+},
+"gs_aw": {
+"phonemes": "ɔ",
+"kind": "grapheme_sound"
+},
+"gs_au": {
+"phonemes": "ɔ",
+"kind": "grapheme_sound"
+},
+"gs_oo_short": {
+"phonemes": "ʊ",
+"kind": "grapheme_sound"
+},
+"gs_ow_cow": {
+"phonemes": "W",
+"kind": "grapheme_sound"
+},
+"gs_y_long_i": {
+"phonemes": "I",
+"kind": "grapheme_sound"
+},
+"gs_ar": {
+"phonemes": "ɑɹ",
+"kind": "grapheme_sound"
+},
+"gs_or": {
+"phonemes": "ɔɹ",
+"kind": "grapheme_sound"
+},
+"gs_er": {
+"phonemes": "ɜɹ",
+"kind": "grapheme_sound"
+},
+"gs_ir": {
+"phonemes": "ɜɹ",
+"kind": "grapheme_sound"
+},
+"gs_ur": {
+"phonemes": "ɜɹ",
+"kind": "grapheme_sound"
+},
+"gs_igh": {
+"phonemes": "I",
+"kind": "grapheme_sound"
+},
+"gs_ff": {
+"phonemes": "fff",
+"kind": "grapheme_sound"
+},
+"gs_ll": {
+"phonemes": "lll",
+"kind": "grapheme_sound"
+},
+"gs_ss": {
+"phonemes": "sss",
+"kind": "grapheme_sound"
+},
+"gs_zz": {
+"phonemes": "zzz",
+"kind": "grapheme_sound"
+},
+"gs_tch": {
+"phonemes": "ʧə",
+"kind": "grapheme_sound"
+},
+"gs_dge": {
+"phonemes": "ʤə",
+"kind": "grapheme_sound"
+},
+"gs_ph": {
+"phonemes": "fff",
+"kind": "grapheme_sound"
+},
+"gs_kn": {
+"phonemes": "nnn",
+"kind": "grapheme_sound"
+},
+"gs_wr": {
+"phonemes": "ɹɹɹ",
+"kind": "grapheme_sound"
+},
+"s_5cb884a82b": {
+"text": "The cat sat.",
+"kind": "sentence"
+},
+"s_e556701a88": {
+"text": "The cat is fat.",
+"kind": "sentence"
+},
+"s_40d1581bef": {
+"text": "A cat can nap.",
+"kind": "sentence"
+},
+"s_032bb35bd8": {
+"text": "The dog can run.",
+"kind": "sentence"
+},
+"s_d99886f881": {
+"text": "The dog is big.",
+"kind": "sentence"
+},
+"s_257cea3e4f": {
+"text": "I see a dog.",
+"kind": "sentence"
+},
+"s_67e3a36965": {
+"text": "The pig is in the mud.",
+"kind": "sentence"
+},
+"s_1bfa1bd323": {
+"text": "A pig can dig.",
+"kind": "sentence"
+},
+"s_060ab2a894": {
+"text": "The big pig sat.",
+"kind": "sentence"
+},
+"s_86fcd1ba23": {
+"text": "The hen is red.",
+"kind": "sentence"
+},
+"s_4a2e5ddf3d": {
+"text": "The hen sat on ten eggs.",
+"kind": "sentence"
+},
+"s_56df359317": {
+"text": "A fox ran.",
+"kind": "sentence"
+},
+"s_c9a64c3f70": {
+"text": "The fox is in a box.",
+"kind": "sentence"
+},
+"s_407593e9a5": {
+"text": "The bug is on a rug.",
+"kind": "sentence"
+},
+"s_8dbef099fb": {
+"text": "A bug can hop.",
+"kind": "sentence"
+},
+"s_e649e0ba7a": {
+"text": "The sun is hot.",
+"kind": "sentence"
+},
+"s_158bcbd826": {
+"text": "I can see the sun.",
+"kind": "sentence"
+},
+"s_f63c35279f": {
+"text": "The bus is red.",
+"kind": "sentence"
+},
+"s_00561185fd": {
+"text": "We go on the bus.",
+"kind": "sentence"
+},
+"s_7678e403ac": {
+"text": "The man has a hat.",
+"kind": "sentence"
+},
+"s_507339ad44": {
+"text": "I like my hat.",
+"kind": "sentence"
+},
+"s_4c64eaf5b7": {
+"text": "The cup is on the mat.",
+"kind": "sentence"
+},
+"s_97a23e4072": {
+"text": "Dad has a map.",
+"kind": "sentence"
+},
+"s_7ba49b00dc": {
+"text": "Mom has a pen.",
+"kind": "sentence"
+},
+"s_633efc4ed4": {
+"text": "I sit on the bed.",
+"kind": "sentence"
+},
+"s_a4c2e0aea3": {
+"text": "The jet can go up.",
+"kind": "sentence"
+},
+"s_44c6210c4d": {
+"text": "The van is tan.",
+"kind": "sentence"
+},
+"s_d6f2df958b": {
+"text": "A frog can jump.",
+"kind": "sentence"
+},
+"s_e17f3bdd28": {
+"text": "The frog is on a log.",
+"kind": "sentence"
+},
+"s_fb667872b3": {
+"text": "The fish can swim.",
+"kind": "sentence"
+},
+"s_de0d8d0552": {
+"text": "I wish for a fish.",
+"kind": "sentence"
+},
+"s_f171d7835f": {
+"text": "The ship is big.",
+"kind": "sentence"
+},
+"s_465eace201": {
+"text": "The duck is in the pond.",
+"kind": "sentence"
+},
+"s_fd7d16db27": {
+"text": "A duck can quack.",
+"kind": "sentence"
+},
+"s_1fb7318212": {
+"text": "The chick is little.",
+"kind": "sentence"
+},
+"s_3e837fcda9": {
+"text": "The bell can ring.",
+"kind": "sentence"
+},
+"s_ad11d89d89": {
+"text": "The king has a ring.",
+"kind": "sentence"
+},
+"s_19ee4b1f45": {
+"text": "I can sing a song.",
+"kind": "sentence"
+},
+"s_634368aa9d": {
+"text": "The crab is red.",
+"kind": "sentence"
+},
+"s_f568376042": {
+"text": "The drum is fun.",
+"kind": "sentence"
+},
+"s_5d33a3795a": {
+"text": "I can hit the drum.",
+"kind": "sentence"
+},
+"s_973c13845d": {
+"text": "The truck is big.",
+"kind": "sentence"
+},
+"s_e194e43e23": {
+"text": "A clock can tick.",
+"kind": "sentence"
+},
+"s_a436f9591b": {
+"text": "The sled is fast.",
+"kind": "sentence"
+},
+"s_85c5537fe8": {
+"text": "The tent is up.",
+"kind": "sentence"
+},
+"s_c865d3bb9a": {
+"text": "I can jump.",
+"kind": "sentence"
+},
+"s_5ca7aa046f": {
+"text": "The skunk is black.",
+"kind": "sentence"
+},
+"s_391c2d7308": {
+"text": "The lamp is on the desk.",
+"kind": "sentence"
+},
+"s_3a4fd6670a": {
+"text": "I like milk.",
+"kind": "sentence"
+},
+"s_d818f5f51e": {
+"text": "A plant can grow.",
+"kind": "sentence"
+},
+"s_d37b063f21": {
+"text": "The nest is in the tree.",
+"kind": "sentence"
+},
+"s_8b2681163c": {
+"text": "I like cake.",
+"kind": "sentence"
+},
+"s_10ce88cc52": {
+"text": "The snake is green.",
+"kind": "sentence"
+},
+"s_c0faa6eb79": {
+"text": "I can make a cake.",
+"kind": "sentence"
+},
+"s_2b2fb7a7f3": {
+"text": "The kite can fly.",
+"kind": "sentence"
+},
+"s_2266a77fe4": {
+"text": "I ride my bike.",
+"kind": "sentence"
+},
+"s_56b43bc44f": {
+"text": "Nine mice ran.",
+"kind": "sentence"
+},
+"s_dd234d522e": {
+"text": "The bone is for the dog.",
+"kind": "sentence"
+},
+"s_f721133994": {
+"text": "I have a red nose.",
+"kind": "sentence"
+},
+"s_d8190fc7ed": {
+"text": "The rose is red.",
+"kind": "sentence"
+},
+"s_56dac48539": {
+"text": "I can see a cube.",
+"kind": "sentence"
+},
+"s_e736cc9a55": {
+"text": "The train is fast.",
+"kind": "sentence"
+},
+"s_54e7ce6f6c": {
+"text": "A snail is slow.",
+"kind": "sentence"
+},
+"s_5ae07db0f2": {
+"text": "I play in the rain.",
+"kind": "sentence"
+},
+"s_410fdacabd": {
+"text": "The bee is on the tree.",
+"kind": "sentence"
+},
+"s_1a71940af0": {
+"text": "Three sheep sleep.",
+"kind": "sentence"
+},
+"s_115fe14a4e": {
+"text": "I see the sea.",
+"kind": "sentence"
+},
+"s_a2d6a30cfe": {
+"text": "I eat a peach.",
+"kind": "sentence"
+},
+"s_e37bac028a": {
+"text": "The goat is on the road.",
+"kind": "sentence"
+},
+"s_75286ab4bb": {
+"text": "The boat can float.",
+"kind": "sentence"
+},
+"s_4620a91ee9": {
+"text": "I like snow.",
+"kind": "sentence"
+},
+"s_43c54496d6": {
+"text": "The night is dark.",
+"kind": "sentence"
+},
+"s_b895fc7e4f": {
+"text": "A bird can fly in the sky.",
+"kind": "sentence"
+},
+"s_878db36d14": {
+"text": "The car is far.",
+"kind": "sentence"
+},
+"s_b21f7a0e09": {
+"text": "I see a star.",
+"kind": "sentence"
+},
+"s_4a10f4e61a": {
+"text": "The shark is in the sea.",
+"kind": "sentence"
+},
+"s_0c297ca6d6": {
+"text": "A horse can run.",
+"kind": "sentence"
+},
+"s_0003096c48": {
+"text": "I eat corn.",
+"kind": "sentence"
+},
+"s_3bdc6758fe": {
+"text": "The bird is in the nest.",
+"kind": "sentence"
+},
+"s_8e0d5fad02": {
+"text": "The girl has a shirt.",
+"kind": "sentence"
+},
+"s_a41c2b9114": {
+"text": "The turtle is slow.",
+"kind": "sentence"
+},
+"s_3d4a34a77e": {
+"text": "The moon is up.",
+"kind": "sentence"
+},
+"s_0e6d8d464a": {
+"text": "I can see the moon.",
+"kind": "sentence"
+},
+"s_2a6ba01206": {
+"text": "I have a book.",
+"kind": "sentence"
+},
+"s_f56c803dff": {
+"text": "The mouse is in the house.",
+"kind": "sentence"
+},
+"s_a864e8b258": {
+"text": "The cloud is gray.",
+"kind": "sentence"
+},
+"s_a00235e874": {
+"text": "The cow is brown.",
+"kind": "sentence"
+},
+"s_bf6cb76d64": {
+"text": "The owl says hoot.",
+"kind": "sentence"
+},
+"s_9e4465251a": {
+"text": "The boy has a toy.",
+"kind": "sentence"
+},
+"s_690b3a3155": {
+"text": "I have a coin.",
+"kind": "sentence"
+},
+"s_be21ba83b6": {
+"text": "The dog has a paw.",
+"kind": "sentence"
+},
+"s_fd0f3f927e": {
+"text": "I can draw.",
+"kind": "sentence"
+},
+"s_7f04309f9b": {
+"text": "The rabbit can hop.",
+"kind": "sentence"
+},
+"s_394a408efe": {
+"text": "The kitten is soft.",
+"kind": "sentence"
+},
+"s_379552651e": {
+"text": "The rocket can go up.",
+"kind": "sentence"
+},
+"s_ce5cf3ee84": {
+"text": "I like my teddy.",
+"kind": "sentence"
+},
+"s_54aa2f9708": {
+"text": "The pumpkin is orange.",
+"kind": "sentence"
+},
+"s_2e82767a38": {
+"text": "The apple is red.",
+"kind": "sentence"
+},
+"s_9c6dfc97dc": {
+"text": "The tiger is big.",
+"kind": "sentence"
+},
+"s_7c1b628114": {
+"text": "The spider has a web.",
+"kind": "sentence"
+},
+"s_78598e1445": {
+"text": "The zebra can run.",
+"kind": "sentence"
+},
+"s_33e289766c": {
+"text": "I have a balloon.",
+"kind": "sentence"
+},
+"s_c171787a9b": {
+"text": "The baby is happy.",
+"kind": "sentence"
+},
+"s_586f76b5d7": {
+"text": "The puppy is funny.",
+"kind": "sentence"
+},
+"s_ef5b32db3b": {
+"text": "I like to eat pizza.",
+"kind": "sentence"
+},
+"s_2fd0feb49c": {
+"text": "The panda is black and white.",
+"kind": "sentence"
+},
+"s_c301267bcd": {
+"text": "The monkey can jump.",
+"kind": "sentence"
+},
+"s_08681947cd": {
+"text": "I like the banana.",
+"kind": "sentence"
+},
+"s_7f889fcda2": {
+"text": "The flower is pretty.",
+"kind": "sentence"
+},
+"s_6256c0c3b8": {
+"text": "The tree is green.",
+"kind": "sentence"
+},
+"s_e7318f50ff": {
+"text": "I see a rainbow.",
+"kind": "sentence"
+},
+"s_dc57fd5626": {
+"text": "The lion is big.",
+"kind": "sentence"
+},
+"s_3add0d3e2e": {
+"text": "The whale is in the sea.",
+"kind": "sentence"
+},
+"s_086a80f8a2": {
+"text": "The penguin is cold.",
+"kind": "sentence"
+},
+"s_ea4f93718a": {
+"text": "The bear is brown.",
+"kind": "sentence"
+},
+"s_bcd9bd0a34": {
+"text": "The elephant is gray.",
+"kind": "sentence"
+},
+"s_b2bf124766": {
+"text": "I can play with the ball.",
+"kind": "sentence"
+},
+"s_03b5ce2f19": {
+"text": "The ball is round.",
+"kind": "sentence"
+},
+"s_9bae9f9d4c": {
+"text": "The bus can stop.",
+"kind": "sentence"
+},
+"s_e36c7eb3f2": {
+"text": "A bat can fly.",
+"kind": "sentence"
+},
+"s_21ea807ff6": {
+"text": "The ant is little.",
+"kind": "sentence"
+},
+"s_2e82a393cb": {
+"text": "The crown is for the queen.",
+"kind": "sentence"
+},
+"s_668a640282": {
+"text": "The king is on the chair.",
+"kind": "sentence"
+},
+"s_c78fd415dc": {
+"text": "I brush my teeth.",
+"kind": "sentence"
+},
+"s_7eee3d3b95": {
+"text": "The sock is on my foot.",
+"kind": "sentence"
+},
+"s_2d89199f04": {
+"text": "I put on my coat.",
+"kind": "sentence"
+},
+"s_0b8a2bac5b": {
+"text": "I like my shoe.",
+"kind": "sentence"
+},
+"s_7bb5dd81e8": {
+"text": "The cookie is good.",
+"kind": "sentence"
+},
+"s_7cf9d75353": {
+"text": "I can see a robot.",
+"kind": "sentence"
+},
+"s_067b5f3839": {
+"text": "The ladybug is red.",
+"kind": "sentence"
+},
+"s_ba5d94aa29": {
+"text": "The castle is big.",
+"kind": "sentence"
+},
+"s_23dbb0aa4e": {
+"text": "I sleep in my bed.",
+"kind": "sentence"
+},
+"s_ad0af8501c": {
+"text": "The door is open.",
+"kind": "sentence"
+},
+"s_686ffe6abc": {
+"text": "The key is in the lock.",
+"kind": "sentence"
+},
+"s_e8204cdaa4": {
+"text": "I go to school.",
+"kind": "sentence"
+},
+"s_39f5018b91": {
+"text": "I can wash my hands.",
+"kind": "sentence"
+},
+"s_6084c62e29": {
+"text": "The egg is white.",
+"kind": "sentence"
+},
+"s_9fd865d003": {
+"text": "The cheese is yellow.",
+"kind": "sentence"
+},
+"s_9d5d37738c": {
+"text": "I like grapes.",
+"kind": "sentence"
+},
+"s_3145b4e13a": {
+"text": "The lemon is yellow.",
+"kind": "sentence"
+},
+"s_0c5ade32d6": {
+"text": "The carrot is orange.",
+"kind": "sentence"
+},
+"s_e3378b22b0": {
+"text": "The bunny likes the carrot.",
+"kind": "sentence"
+},
+"s_ae83a5e679": {
+"text": "The fire is hot.",
+"kind": "sentence"
+},
+"s_3973091b47": {
+"text": "The snowflake is cold.",
+"kind": "sentence"
+},
+"s_42186e9799": {
+"text": "I can see the moon and stars.",
+"kind": "sentence"
+},
+"s_90bfbcf7ca": {
+"text": "The farm has a red barn.",
+"kind": "sentence"
+},
+"s_d806ed2ce0": {
+"text": "The pig is pink.",
+"kind": "sentence"
+},
+"s_a5282b4e0f": {
+"text": "The frog is green.",
+"kind": "sentence"
+},
+"s_6e9f1b6787": {
+"text": "Look at the big wave.",
+"kind": "sentence"
+},
+"s_8fa140041c": {
+"text": "I like to read a book.",
+"kind": "sentence"
+},
+"s_9677f10fbc": {
+"text": "The gift is for you.",
+"kind": "sentence"
+},
+"s_70f8bdc968": {
+"text": "Thank you for the cake.",
+"kind": "sentence"
+},
+"s_989f1cd2e8": {
+"text": "Look at the bag.",
+"kind": "sentence"
+},
+"s_fd171db912": {
+"text": "Look at the bat.",
+"kind": "sentence"
+},
+"s_2a4b25512e": {
+"text": "Look at the cab.",
+"kind": "sentence"
+},
+"s_e63b80598f": {
+"text": "It is a cap.",
+"kind": "sentence"
+},
+"s_a89fcf0741": {
+"text": "Look at the cat.",
+"kind": "sentence"
+},
+"s_39340263d2": {
+"text": "Look at the fan.",
+"kind": "sentence"
+},
+"s_6bcb05242a": {
+"text": "Look at the hat.",
+"kind": "sentence"
+},
+"s_38e40b8241": {
+"text": "It is a map.",
+"kind": "sentence"
+},
+"s_8d98f2e503": {
+"text": "I see a pan.",
+"kind": "sentence"
+},
+"s_a7db364e9e": {
+"text": "Look at the pig.",
+"kind": "sentence"
+},
+"s_20be20ee44": {
+"text": "Look at the pin.",
+"kind": "sentence"
+},
+"s_c27762b9d0": {
+"text": "Look at the ram.",
+"kind": "sentence"
+},
+"s_e3894ad5dc": {
+"text": "Look at the van.",
+"kind": "sentence"
+},
+"s_24fd591c17": {
+"text": "Here is a yak.",
+"kind": "sentence"
+},
+"s_b1702dff0a": {
+"text": "It is a bed.",
+"kind": "sentence"
+},
+"s_2b101ec5c8": {
+"text": "I see a box.",
+"kind": "sentence"
+},
+"s_8404535b1b": {
+"text": "Look at the bug.",
+"kind": "sentence"
+},
+"s_aacc9a34f3": {
+"text": "I see a bun.",
+"kind": "sentence"
+},
+"s_df04c03427": {
+"text": "This is a bus.",
+"kind": "sentence"
+},
+"s_be91c1ffaf": {
+"text": "Here is a cup.",
+"kind": "sentence"
+},
+"s_80c3698a45": {
+"text": "It is a fog.",
+"kind": "sentence"
+},
+"s_08b8888cdc": {
+"text": "Here is a fox.",
+"kind": "sentence"
+},
+"s_8de9233057": {
+"text": "It is a hen.",
+"kind": "sentence"
+},
+"s_0c1b76d38d": {
+"text": "This is a jet.",
+"kind": "sentence"
+},
+"s_b2083f5063": {
+"text": "I see a jug.",
+"kind": "sentence"
+},
+"s_464d7146bb": {
+"text": "I see a log.",
+"kind": "sentence"
+},
+"s_8147a776b0": {
+"text": "This is a mug.",
+"kind": "sentence"
+},
+"s_b09e1d4512": {
+"text": "I see a net.",
+"kind": "sentence"
+},
+"s_26df8d1ff2": {
+"text": "This is a pen.",
+"kind": "sentence"
+},
+"s_52bdf79e1c": {
+"text": "It is a pup.",
+"kind": "sentence"
+},
+"s_c18518a043": {
+"text": "Look at the sun.",
+"kind": "sentence"
+},
+"s_0cf9e00ccd": {
+"text": "This is a tub.",
+"kind": "sentence"
+},
+"s_0ff1bcc1d3": {
+"text": "Here is a web.",
+"kind": "sentence"
+},
+"s_25986fcaa5": {
+"text": "It is a bath.",
+"kind": "sentence"
+},
+"s_2774751245": {
+"text": "I see a bell.",
+"kind": "sentence"
+},
+"s_143d1d428f": {
+"text": "Here is a chick.",
+"kind": "sentence"
+},
+"s_e9c978122a": {
+"text": "I see a doll.",
+"kind": "sentence"
+},
+"s_93a5e2d747": {
+"text": "This is a duck.",
+"kind": "sentence"
+},
+"s_6073b7495f": {
+"text": "It is a fish.",
+"kind": "sentence"
+},
+"s_774aa0b14f": {
+"text": "I see a hill.",
+"kind": "sentence"
+},
+"s_1c825bd72f": {
+"text": "It is a lock.",
+"kind": "sentence"
+},
+"s_c361a8947c": {
+"text": "I see a path.",
+"kind": "sentence"
+},
+"s_a3371bb041": {
+"text": "Here is a pill.",
+"kind": "sentence"
+},
+"s_fd327e0628": {
+"text": "This is a ring.",
+"kind": "sentence"
+},
+"s_6e849bfe33": {
+"text": "It is a rock.",
+"kind": "sentence"
+},
+"s_c5387fbce0": {
+"text": "Look at the shell.",
+"kind": "sentence"
+},
+"s_fd15bfafff": {
+"text": "This is a ship.",
+"kind": "sentence"
+},
+"s_d93f0a7e77": {
+"text": "I see a sock.",
+"kind": "sentence"
+},
+"s_b37820c8d3": {
+"text": "This is an apple.",
+"kind": "sentence"
+},
+"s_af7a138ede": {
+"text": "It is a bird.",
+"kind": "sentence"
+},
+"s_9698bdb2e3": {
+"text": "I see a boat.",
+"kind": "sentence"
+},
+"s_95975ef26b": {
+"text": "Look at the brick.",
+"kind": "sentence"
+},
+"s_b1ce33dc0a": {
+"text": "It is a cake.",
+"kind": "sentence"
+},
+"s_81480b10ff": {
+"text": "I see a car.",
+"kind": "sentence"
+},
+"s_3662769a2e": {
+"text": "It is a clip.",
+"kind": "sentence"
+},
+"s_a108b97721": {
+"text": "This is a clock.",
+"kind": "sentence"
+},
+"s_8e1f84088a": {
+"text": "I see a coat.",
+"kind": "sentence"
+},
+"s_1d91a7648f": {
+"text": "Here is a corn.",
+"kind": "sentence"
+},
+"s_c6677ba07f": {
+"text": "Look at the cow.",
+"kind": "sentence"
+},
+"s_c53aa95bf6": {
+"text": "Here is a crab.",
+"kind": "sentence"
+},
+"s_49a0f0073e": {
+"text": "This is a crib.",
+"kind": "sentence"
+},
+"s_f3c43cfa7b": {
+"text": "I see a dress.",
+"kind": "sentence"
+},
+"s_de01a331c8": {
+"text": "Look at the drum.",
+"kind": "sentence"
+},
+"s_d3e025d66e": {
+"text": "Here is a flag.",
+"kind": "sentence"
+},
+"s_8d32a61bb3": {
+"text": "I see a flower.",
+"kind": "sentence"
+},
+"s_426a164550": {
+"text": "This is a frog.",
+"kind": "sentence"
+},
+"s_ce917693a8": {
+"text": "It is a game.",
+"kind": "sentence"
+},
+"s_65a7ef0614": {
+"text": "Here is a garden.",
+"kind": "sentence"
+},
+"s_5748e82bcd": {
+"text": "It is a glass.",
+"kind": "sentence"
+},
+"s_093609641f": {
+"text": "Here is a grass.",
+"kind": "sentence"
+},
+"s_e7ec9a0fc6": {
+"text": "It is a home.",
+"kind": "sentence"
+},
+"s_b2a5d6e507": {
+"text": "It is a horse.",
+"kind": "sentence"
+},
+"s_69231534f7": {
+"text": "It is a house.",
+"kind": "sentence"
+},
+"s_6870c681d9": {
+"text": "This is a kitty.",
+"kind": "sentence"
+},
+"s_0ae9079a76": {
+"text": "Here is a milk.",
+"kind": "sentence"
+},
+"s_0f98f0ffb0": {
+"text": "This is a nest.",
+"kind": "sentence"
+},
+"s_f97b6504eb": {
+"text": "I see a night.",
+"kind": "sentence"
+},
+"s_acfbd435c7": {
+"text": "This is a plug.",
+"kind": "sentence"
+},
+"s_d3aeb5f9dc": {
+"text": "Look at the rabbit.",
+"kind": "sentence"
+},
+"s_bf041ffb59": {
+"text": "Here is a rain.",
+"kind": "sentence"
+},
+"s_4fb1ef9f00": {
+"text": "This is a robin.",
+"kind": "sentence"
+},
+"s_d66a82e286": {
+"text": "Here is a school.",
+"kind": "sentence"
+},
+"s_779039ff2f": {
+"text": "This is a seed.",
+"kind": "sentence"
+},
+"s_86c9544b32": {
+"text": "Here is a sheep.",
+"kind": "sentence"
+},
+"s_2825437564": {
+"text": "Here is a shrimp.",
+"kind": "sentence"
+},
+"s_ae4ed5896b": {
+"text": "Look at the skunk.",
+"kind": "sentence"
+},
+"s_b00610c3be": {
+"text": "Look at the sled.",
+"kind": "sentence"
+},
+"s_6fda9d0846": {
+"text": "It is a snow.",
+"kind": "sentence"
+},
+"s_99aaff387b": {
+"text": "Here is a spring.",
+"kind": "sentence"
+},
+"s_13562b4711": {
+"text": "This is a string.",
+"kind": "sentence"
+},
+"s_b81cb6255c": {
+"text": "This is a swing.",
+"kind": "sentence"
+},
+"s_9f6f912c3d": {
+"text": "This is a tree.",
+"kind": "sentence"
+},
+"s_37913b3482": {
+"text": "Look at the truck.",
+"kind": "sentence"
+},
+"s_ad2f2d72a5": {
+"text": "It is a wood.",
+"kind": "sentence"
+},
+"s_48a01b374e": {
+"text": "Look at the ant.",
+"kind": "sentence"
+},
+"s_05454f3495": {
+"text": "Here is a bulb.",
+"kind": "sentence"
+},
+"s_b5648ac130": {
+"text": "Here is a camp.",
+"kind": "sentence"
+},
+"s_d8ec63eb1e": {
+"text": "This is a fly.",
+"kind": "sentence"
+},
+"s_9fa0bded87": {
+"text": "This is a gift.",
+"kind": "sentence"
+},
+"s_a9212edca2": {
+"text": "This is a lamp.",
+"kind": "sentence"
+},
+"s_251fac1411": {
+"text": "This is a mask.",
+"kind": "sentence"
+},
+"s_f7dd4e8614": {
+"text": "Here is a plant.",
+"kind": "sentence"
+},
+"s_2cf358d20b": {
+"text": "It is a pond.",
+"kind": "sentence"
+},
+"s_9f7bb1277c": {
+"text": "This is a sand.",
+"kind": "sentence"
+},
+"s_b78ea4d4fe": {
+"text": "It is a shelf.",
+"kind": "sentence"
+},
+"s_16f571f83a": {
+"text": "Look at the sink.",
+"kind": "sentence"
+},
+"s_323819d10b": {
+"text": "Here is a tent.",
+"kind": "sentence"
+},
+"s_a9a9571604": {
+"text": "It is a vest.",
+"kind": "sentence"
+},
+"s_8c9912464d": {
+"text": "I see a bike.",
+"kind": "sentence"
+},
+"s_04bab1c332": {
+"text": "Look at the bone.",
+"kind": "sentence"
+},
+"s_ad8771714d": {
+"text": "It is a cave.",
+"kind": "sentence"
+},
+"s_ee44700fab": {
+"text": "It is a cube.",
+"kind": "sentence"
+},
+"s_09be22ea65": {
+"text": "Here is a flute.",
+"kind": "sentence"
+},
+"s_ff67586243": {
+"text": "I see a globe.",
+"kind": "sentence"
+},
+"s_068669745b": {
+"text": "Here is a grape.",
+"kind": "sentence"
+},
+"s_72061e3ebb": {
+"text": "This is a hive.",
+"kind": "sentence"
+},
+"s_3176b7a944": {
+"text": "This is a kite.",
+"kind": "sentence"
+},
+"s_e306979bf7": {
+"text": "This is a lake.",
+"kind": "sentence"
+},
+"s_7e1961d422": {
+"text": "Look at the lime.",
+"kind": "sentence"
+},
+"s_82b42b663a": {
+"text": "Here is a phone.",
+"kind": "sentence"
+},
+"s_8396fd570f": {
+"text": "This is a pine.",
+"kind": "sentence"
+},
+"s_42e243270a": {
+"text": "This is a plate.",
+"kind": "sentence"
+},
+"s_49c0237155": {
+"text": "Here is a prize.",
+"kind": "sentence"
+},
+"s_312020a839": {
+"text": "Look at the rice.",
+"kind": "sentence"
+},
+"s_04db203c31": {
+"text": "Here is a rope.",
+"kind": "sentence"
+},
+"s_779e3f5229": {
+"text": "This is a rose.",
+"kind": "sentence"
+},
+"s_8c06f0d2c4": {
+"text": "This is a skate.",
+"kind": "sentence"
+},
+"s_34aaf11626": {
+"text": "I see a snake.",
+"kind": "sentence"
+},
+"s_b772a8fbb2": {
+"text": "Here is a stone.",
+"kind": "sentence"
+},
+"s_21ce966940": {
+"text": "Here is a vase.",
+"kind": "sentence"
+},
+"s_01b95df245": {
+"text": "Look at the wave.",
+"kind": "sentence"
+},
+"s_825398f12d": {
+"text": "Here is a beach.",
+"kind": "sentence"
+},
+"s_19923f683a": {
+"text": "This is a bean.",
+"kind": "sentence"
+},
+"s_7cba4db684": {
+"text": "Here is a beans.",
+"kind": "sentence"
+},
+"s_1d5fbb75b9": {
+"text": "Here is a bee.",
+"kind": "sentence"
+},
+"s_ccc4898a67": {
+"text": "It is a beef.",
+"kind": "sentence"
+},
+"s_e85cc03c14": {
+"text": "Here is a bowl.",
+"kind": "sentence"
+},
+"s_5fd834be8a": {
+"text": "Look at the chain.",
+"kind": "sentence"
+},
+"s_ed814b1877": {
+"text": "Here is a crow.",
+"kind": "sentence"
+},
+"s_68f6f3f1c4": {
+"text": "This is a foal.",
+"kind": "sentence"
+},
+"s_ba1931e616": {
+"text": "It is a goat.",
+"kind": "sentence"
+},
+"s_85c79c8abc": {
+"text": "I see a jeep.",
+"kind": "sentence"
+},
+"s_fa5ffab165": {
+"text": "It is a leaf.",
+"kind": "sentence"
+},
+"s_0c0e71025e": {
+"text": "This is a mail.",
+"kind": "sentence"
+},
+"s_b0fa583cc7": {
+"text": "Here is a meat.",
+"kind": "sentence"
+},
+"s_4df7a2639b": {
+"text": "It is a nail.",
+"kind": "sentence"
+},
+"s_6b0c4f3022": {
+"text": "I see a pea.",
+"kind": "sentence"
+},
+"s_390f35e9d9": {
+"text": "I see a peach.",
+"kind": "sentence"
+},
+"s_8ccad50180": {
+"text": "Here is a road.",
+"kind": "sentence"
+},
+"s_29f1b72702": {
+"text": "It is a sea.",
+"kind": "sentence"
+},
+"s_f70b9b4cbf": {
+"text": "Here is a sky.",
+"kind": "sentence"
+},
+"s_eef7c3c4ab": {
+"text": "This is a snail.",
+"kind": "sentence"
+},
+"s_c17ccbbcbd": {
+"text": "Here is a soap.",
+"kind": "sentence"
+},
+"s_a33bcde0ae": {
+"text": "I see a tea.",
+"kind": "sentence"
+},
+"s_f957a76021": {
+"text": "It is a toad.",
+"kind": "sentence"
+},
+"s_9e9ee59dd3": {
+"text": "It is a train.",
+"kind": "sentence"
+},
+"s_f73ac1577a": {
+"text": "It is a tray.",
+"kind": "sentence"
+},
+"s_be1b300db2": {
+"text": "Look at the wheel.",
+"kind": "sentence"
+},
+"s_08e0d52bf3": {
+"text": "This is a barn.",
+"kind": "sentence"
+},
+"s_7f8416076d": {
+"text": "Here is a card.",
+"kind": "sentence"
+},
+"s_e45ad404d8": {
+"text": "Here is a cart.",
+"kind": "sentence"
+},
+"s_31e94eba5e": {
+"text": "Look at the church.",
+"kind": "sentence"
+},
+"s_2ecdfcb23c": {
+"text": "This is a dart.",
+"kind": "sentence"
+},
+"s_6bddbcc203": {
+"text": "Look at the fern.",
+"kind": "sentence"
+},
+"s_5d2f5a3897": {
+"text": "Look at the fork.",
+"kind": "sentence"
+},
+"s_817aad2ec6": {
+"text": "I see a horn.",
+"kind": "sentence"
+},
+"s_1b49a33749": {
+"text": "This is a jar.",
+"kind": "sentence"
+},
+"s_c55d341d9a": {
+"text": "Here is a porch.",
+"kind": "sentence"
+},
+"s_5b522044d9": {
+"text": "Look at the scarf.",
+"kind": "sentence"
+},
+"s_174cce1331": {
+"text": "Here is a shark.",
+"kind": "sentence"
+},
+"s_1192a07c0f": {
+"text": "Here is a shirt.",
+"kind": "sentence"
+},
+"s_229dd9074a": {
+"text": "Look at the shore.",
+"kind": "sentence"
+},
+"s_7f1bf2c6bb": {
+"text": "Here is a skirt.",
+"kind": "sentence"
+},
+"s_51c0821cbd": {
+"text": "I see a storm.",
+"kind": "sentence"
+},
+"s_0803c57d1c": {
+"text": "I see a turtle.",
+"kind": "sentence"
+},
+"s_af2fb7668f": {
+"text": "Here is a yarn.",
+"kind": "sentence"
+},
+"s_ab7e08c31c": {
+"text": "Look at the book.",
+"kind": "sentence"
+},
+"s_6522366975": {
+"text": "Look at the boot.",
+"kind": "sentence"
+},
+"s_743587621c": {
+"text": "This is a broom.",
+"kind": "sentence"
+},
+"s_0a8acf2c2e": {
+"text": "It is a cloud.",
+"kind": "sentence"
+},
+"s_dd52fcc7bf": {
+"text": "Look at the coin.",
+"kind": "sentence"
+},
+"s_8177dae311": {
+"text": "Look at the couch.",
+"kind": "sentence"
+},
+"s_98ed7098e9": {
+"text": "It is a crown.",
+"kind": "sentence"
+},
+"s_9cc2edbc8c": {
+"text": "This is a goose.",
+"kind": "sentence"
+},
+"s_3eca00efd4": {
+"text": "Look at the hook.",
+"kind": "sentence"
+},
+"s_c28a47a275": {
+"text": "It is a moon.",
+"kind": "sentence"
+},
+"s_677cd0f514": {
+"text": "This is a mouse.",
+"kind": "sentence"
+},
+"s_ee4e65a065": {
+"text": "Here is an owl.",
+"kind": "sentence"
+},
+"s_f4175625cb": {
+"text": "It is a spoon.",
+"kind": "sentence"
+},
+"s_1fd7313ede": {
+"text": "Look at the straw.",
+"kind": "sentence"
+},
+"s_6157355bb4": {
+"text": "Here is an airplane.",
+"kind": "sentence"
+},
+"s_a54d918c86": {
+"text": "Here is a balloon.",
+"kind": "sentence"
+},
+"s_9740797687": {
+"text": "This is a banana.",
+"kind": "sentence"
+},
+"s_96a12e9d9b": {
+"text": "This is a basket.",
+"kind": "sentence"
+},
+"s_90182db946": {
+"text": "It is a bathtub.",
+"kind": "sentence"
+},
+"s_96e829d4e3": {
+"text": "This is a bucket.",
+"kind": "sentence"
+},
+"s_0ec9809613": {
+"text": "It is a bunny.",
+"kind": "sentence"
+},
+"s_e3c4883a4f": {
+"text": "Look at the butterfly.",
+"kind": "sentence"
+},
+"s_f472595bcb": {
+"text": "I see a button.",
+"kind": "sentence"
+},
+"s_d7de2145f4": {
+"text": "I see a cabin.",
+"kind": "sentence"
+},
+"s_fe9a206584": {
+"text": "It is a candy.",
+"kind": "sentence"
+},
+"s_aa698fe3e4": {
+"text": "Here is a carrot.",
+"kind": "sentence"
+},
+"s_d772b1d096": {
+"text": "Here is a cherry.",
+"kind": "sentence"
+},
+"s_0620732558": {
+"text": "Here is a cookie.",
+"kind": "sentence"
+},
+"s_e4a335113d": {
+"text": "Here is a cupcake.",
+"kind": "sentence"
+},
+"s_e5c1e7324c": {
+"text": "It is a donkey.",
+"kind": "sentence"
+},
+"s_472b53ee12": {
+"text": "This is a dragon.",
+"kind": "sentence"
+},
+"s_1673063744": {
+"text": "Look at the hamster.",
+"kind": "sentence"
+},
+"s_45ac5824f6": {
+"text": "Look at the honey.",
+"kind": "sentence"
+},
+"s_317dd2808c": {
+"text": "Here is a hotdog.",
+"kind": "sentence"
+},
+"s_2bb4ea21fd": {
+"text": "Here is a jacket.",
+"kind": "sentence"
+},
+"s_279cdf3046": {
+"text": "Look at the jelly.",
+"kind": "sentence"
+},
+"s_726b98649b": {
+"text": "I see a jellyfish.",
+"kind": "sentence"
+},
+"s_bf4a3dfce0": {
+"text": "I see a kitten.",
+"kind": "sentence"
+},
+"s_27305092b8": {
+"text": "This is a koala.",
+"kind": "sentence"
+},
+"s_02f5f75905": {
+"text": "It is a ladybug.",
+"kind": "sentence"
+},
+"s_90d1582980": {
+"text": "This is a laptop.",
+"kind": "sentence"
+},
+"s_2058e058f5": {
+"text": "I see a lemon.",
+"kind": "sentence"
+},
+"s_6a31aac183": {
+"text": "Here is a magnet.",
+"kind": "sentence"
+},
+"s_5148d744f6": {
+"text": "This is a melon.",
+"kind": "sentence"
+},
+"s_fb58dcbf83": {
+"text": "It is a monkey.",
+"kind": "sentence"
+},
+"s_324abd0a54": {
+"text": "Look at the muffin.",
+"kind": "sentence"
+},
+"s_1d7f337056": {
+"text": "I see a panda.",
+"kind": "sentence"
+},
+"s_3c4bef82cd": {
+"text": "It is a pencil.",
+"kind": "sentence"
+},
+"s_7ca7fe298c": {
+"text": "This is a pineapple.",
+"kind": "sentence"
+},
+"s_683f3bfa9c": {
+"text": "I see a pizza.",
+"kind": "sentence"
+},
+"s_9ca64d8a6d": {
+"text": "Look at the pocket.",
+"kind": "sentence"
+},
+"s_a2450ce651": {
+"text": "This is a pony.",
+"kind": "sentence"
+},
+"s_16d9010a3a": {
+"text": "This is a popcorn.",
+"kind": "sentence"
+},
+"s_bfcac694d6": {
+"text": "Look at the potato.",
+"kind": "sentence"
+},
+"s_133b335846": {
+"text": "It is a pumpkin.",
+"kind": "sentence"
+},
+"s_d477d00afb": {
+"text": "Look at the puppy.",
+"kind": "sentence"
+},
+"s_f97a162736": {
+"text": "This is a rainbow.",
+"kind": "sentence"
+},
+"s_826831228a": {
+"text": "It is a rocket.",
+"kind": "sentence"
+},
+"s_f5f8b424bb": {
+"text": "I see a snowflake.",
+"kind": "sentence"
+},
+"s_50d60ae2b2": {
+"text": "Here is a spider.",
+"kind": "sentence"
+},
+"s_693b76cdae": {
+"text": "This is a strawberry.",
+"kind": "sentence"
+},
+"s_71d3883e65": {
+"text": "Look at the sunset.",
+"kind": "sentence"
+},
+"s_f210842148": {
+"text": "It is a teddy.",
+"kind": "sentence"
+},
+"s_fede44e2e2": {
+"text": "Look at the ticket.",
+"kind": "sentence"
+},
+"s_242570ff8f": {
+"text": "Here is a tiger.",
+"kind": "sentence"
+},
+"s_4315598915": {
+"text": "Look at the tomato.",
+"kind": "sentence"
+},
+"s_06a784e70e": {
+"text": "Look at the toothbrush.",
+"kind": "sentence"
+},
+"s_9fd1e3862e": {
+"text": "I see a turkey.",
+"kind": "sentence"
+},
+"s_12e450b664": {
+"text": "I see a watermelon.",
+"kind": "sentence"
+},
+"s_d535916854": {
+"text": "This is a zebra.",
+"kind": "sentence"
+},
+"p_trace": {
+"text": "Trace the letter with your finger.",
+"kind": "prompt"
+},
+"p_trace_lower": {
+"text": "Now trace the little letter.",
+"kind": "prompt"
+},
+"p_letter_sounds": {
+"text": "Tap the letter that makes this sound.",
+"kind": "prompt"
+},
+"p_balloon_pop": {
+"text": "Pop the balloons with this letter!",
+"kind": "prompt"
+},
+"p_big_small": {
+"text": "Match each little letter to its big letter.",
+"kind": "prompt"
+},
+"p_first_sound": {
+"text": "Which picture starts with this sound?",
+"kind": "prompt"
+},
+"p_abc_path": {
+"text": "Tap the letters in A B C order.",
+"kind": "prompt"
+},
+"p_picture_match": {
+"text": "Tap the picture that matches the word.",
+"kind": "prompt"
+},
+"p_memory_flip": {
+"text": "Flip the cards. Find a word and its picture.",
+"kind": "prompt"
+},
+"p_sound_train": {
+"text": "Tap each train car to hear the sounds. Then say the word!",
+"kind": "prompt"
+},
+"p_sound_train_pick": {
+"text": "Which picture is the word?",
+"kind": "prompt"
+},
+"p_build_word": {
+"text": "Drag the letters to build the word.",
+"kind": "prompt"
+},
+"p_missing_letter": {
+"text": "Which letter is missing?",
+"kind": "prompt"
+},
+"p_rhyme_time": {
+"text": "Which picture rhymes with this word?",
+"kind": "prompt"
+},
+"p_word_fishing": {
+"text": "Catch the fish with this word.",
+"kind": "prompt"
+},
+"p_read_pick": {
+"text": "Read the word. Tap its picture.",
+"kind": "prompt"
+},
+"p_odd_one_out": {
+"text": "Which one does not belong?",
+"kind": "prompt"
+},
+"p_odd_rhyme": {
+"text": "Three of these rhyme. Find the one that does not.",
+"kind": "prompt"
+},
+"p_odd_sound": {
+"text": "Three of these start the same. Find the one that does not.",
+"kind": "prompt"
+},
+"p_syllable_drum": {
+"text": "Tap the drum for each part of the word.",
+"kind": "prompt"
+},
+"p_spell_it": {
+"text": "Spell the word you hear.",
+"kind": "prompt"
+},
+"p_sentence_builder": {
+"text": "Put the words in order to make the sentence.",
+"kind": "prompt"
+},
+"p_great_job": {
+"text": "Great job!",
+"kind": "prompt"
+},
+"p_well_done": {
+"text": "Well done!",
+"kind": "prompt"
+},
+"p_you_did_it": {
+"text": "You did it!",
+"kind": "prompt"
+},
+"p_awesome": {
+"text": "Awesome!",
+"kind": "prompt"
+},
+"p_super": {
+"text": "Super!",
+"kind": "prompt"
+},
+"p_fantastic": {
+"text": "Fantastic!",
+"kind": "prompt"
+},
+"p_nice_work": {
+"text": "Nice work!",
+"kind": "prompt"
+},
+"p_wow": {
+"text": "Wow!",
+"kind": "prompt"
+},
+"p_brilliant": {
+"text": "Brilliant!",
+"kind": "prompt"
+},
+"p_hooray": {
+"text": "Hooray!",
+"kind": "prompt"
+},
+"p_yes": {
+"text": "Yes! That's right!",
+"kind": "prompt"
+},
+"p_amazing": {
+"text": "Amazing!",
+"kind": "prompt"
+},
+"p_keep_going": {
+"text": "Keep going!",
+"kind": "prompt"
+},
+"p_so_close": {
+"text": "So close! Try again.",
+"kind": "prompt"
+},
+"p_try_again": {
+"text": "Let's try again.",
+"kind": "prompt"
+},
+"p_look_here": {
+"text": "Look here!",
+"kind": "prompt"
+},
+"p_you_got_it": {
+"text": "You got it!",
+"kind": "prompt"
+},
+"p_lesson_done": {
+"text": "You finished the lesson! Here is a sticker for you.",
+"kind": "prompt"
+},
+"p_three_stars": {
+"text": "Three stars! You are a star reader!",
+"kind": "prompt"
+},
+"p_new_world": {
+"text": "A new world is open! Let's go!",
+"kind": "prompt"
+},
+"p_welcome": {
+"text": "Hi! I'm Lark. Let's learn to read together!",
+"kind": "prompt"
+},
+"p_pick_profile": {
+"text": "Who is playing today?",
+"kind": "prompt"
+},
+"p_tap_to_start": {
+"text": "Tap the glowing stone to start.",
+"kind": "prompt"
+},
+"p_sticker_book": {
+"text": "This is your sticker book. Drag a sticker anywhere you like!",
+"kind": "prompt"
+},
+"p_lark_nest": {
+"text": "This is my nest! Use your stars to pick a hat for me.",
+"kind": "prompt"
+},
+"p_time_up": {
+"text": "Great playing today! Time for a break.",
+"kind": "prompt"
+},
+"p_the_word_is": {
+"text": "The word is",
+"kind": "prompt"
+},
+"p_starts_with": {
+"text": "starts with",
+"kind": "prompt"
+},
+"p_rhymes_with": {
+"text": "rhymes with",
+"kind": "prompt"
+},
+"p_this_letter_says": {
+"text": "This letter says",
+"kind": "prompt"
+},
+"p_count_parts": {
+"text": "How many parts?",
+"kind": "prompt"
+},
+"p_listen": {
+"text": "Listen.",
+"kind": "prompt"
+}
+}

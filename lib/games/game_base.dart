@@ -1,0 +1,211 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../app_services.dart';
+import '../audio/audio_service.dart';
+import '../learning/mastery.dart';
+import 'round_spec.dart';
+
+/// Result for one item practised in a round.
+class ItemResult {
+  const ItemResult(this.itemId, this.outcome);
+  final String itemId;
+  final Outcome outcome;
+}
+
+/// What happened, so the lesson screen can make Lark react and show effects.
+enum GameFeedback { correct, wrong, hint, stepDone }
+
+typedef RoundDone = void Function(List<ItemResult> results);
+
+/// Base for every game widget.
+abstract class GameWidget extends StatefulWidget {
+  const GameWidget({super.key, required this.spec, required this.onDone, this.onFeedback});
+  final RoundSpec spec;
+  final RoundDone onDone;
+  final void Function(GameFeedback f)? onFeedback;
+}
+
+/// Shared round logic: steps, misses, hints, praise and results.
+abstract class GameState<T extends GameWidget> extends State<T> {
+  late final Random rng = Random(widget.spec.seed);
+  late AppServices services;
+  AudioService get audio => services.audio;
+
+  final List<ItemResult> results = [];
+  int step = 0;
+  int misses = 0;
+  bool busy = false;
+  bool finished = false;
+
+  /// Two misses on a step show the answer.
+  bool get showHint => misses >= 2;
+
+  /// Number of steps in the round (targets to answer).
+  int get stepCount;
+
+  static const praise = [
+    'great_job', 'well_done', 'you_did_it', 'awesome', 'super', 'fantastic', 'nice_work', 'wow', 'brilliant',
+    'hooray', 'yes', 'amazing', 'you_got_it',
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    services = AppScope.read(context);
+    setupStep();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) onStepStart();
+    });
+  }
+
+  /// Prepares the state for the current step, before it is built. No audio here.
+  void setupStep() {}
+
+  @override
+  void dispose() {
+    audio.stopVoice();
+    super.dispose();
+  }
+
+  /// Called at the start of each step (play the prompt here).
+  void onStepStart();
+
+  /// Test hook: performs one right or wrong action, as a child would.
+  @visibleForTesting
+  void debugAct(bool correct);
+
+  /// Plays the game instruction then [then] clips.
+  Future<void> say(List<String> clips) => audio.voices(clips);
+
+  /// Records a wrong attempt. Returns true when the hint is now showing.
+  bool miss() {
+    if (finished) return false;
+    audio.sfx(Sfx.wrong);
+    setState(() => misses++);
+    widget.onFeedback?.call(GameFeedback.wrong);
+    if (misses == 1) {
+      audio.voice('p_so_close');
+    }
+    if (misses == 2) {
+      widget.onFeedback?.call(GameFeedback.hint);
+      audio.voice('p_look_here');
+    }
+    return showHint;
+  }
+
+  /// Records a correct answer for [itemIds] and moves on after [celebrate].
+  Future<void> hit(List<String> itemIds, {bool finalForStep = true, List<String> sayAfter = const []}) async {
+    if (finished || busy) return;
+    final outcome = misses == 0 ? Outcome.firstTry : (misses >= 2 ? Outcome.hinted : Outcome.retry);
+    for (final id in itemIds) {
+      results.add(ItemResult(id, outcome));
+    }
+    audio.sfx(Sfx.correct);
+    widget.onFeedback?.call(GameFeedback.correct);
+    if (!finalForStep) return;
+    busy = true;
+    setState(() {});
+    await audio.voices([...sayAfter, 'p_${praise[rng.nextInt(praise.length)]}']);
+    if (!mounted) return;
+    await nextStep();
+  }
+
+  Future<void> nextStep() async {
+    busy = false;
+    misses = 0;
+    if (step + 1 >= stepCount) {
+      finished = true;
+      widget.onFeedback?.call(GameFeedback.stepDone);
+      widget.onDone(List.unmodifiable(results));
+      return;
+    }
+    setState(() {
+      step++;
+      setupStep();
+    });
+    onStepStart();
+  }
+
+  /// Plays a short correct tick without ending the step (multi-part steps).
+  void partHit() {
+    audio.sfx(Sfx.pop);
+  }
+}
+
+/// Shakes its child when [trigger] changes.
+class Wobble extends StatefulWidget {
+  const Wobble({super.key, required this.trigger, required this.child});
+  final int trigger;
+  final Widget child;
+  @override
+  State<Wobble> createState() => _WobbleState();
+}
+
+class _WobbleState extends State<Wobble> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 420));
+  @override
+  void didUpdateWidget(covariant Wobble old) {
+    super.didUpdateWidget(old);
+    if (old.trigger != widget.trigger) _c.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+        animation: _c,
+        builder: (context, child) => Transform.translate(
+          offset: Offset(sin(_c.value * pi * 6) * 10 * (1 - _c.value), 0),
+          child: child,
+        ),
+        child: widget.child,
+      );
+}
+
+/// Gently pulses its child (used for hints and the next lesson stone).
+class Pulse extends StatefulWidget {
+  const Pulse({super.key, required this.child, this.active = true, this.scale = 0.08});
+  final Widget child;
+  final bool active;
+  final double scale;
+  @override
+  State<Pulse> createState() => _PulseState();
+}
+
+class _PulseState extends State<Pulse> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
+  @override
+  void initState() {
+    super.initState();
+    if (widget.active) _c.repeat(reverse: true);
+  }
+
+  @override
+  void didUpdateWidget(covariant Pulse old) {
+    super.didUpdateWidget(old);
+    if (widget.active && !_c.isAnimating) _c.repeat(reverse: true);
+    if (!widget.active && _c.isAnimating) {
+      _c.stop();
+      _c.value = 0;
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ScaleTransition(
+        scale: Tween(begin: 1.0, end: 1 + widget.scale).animate(CurvedAnimation(parent: _c, curve: Curves.easeInOut)),
+        child: widget.child,
+      );
+}

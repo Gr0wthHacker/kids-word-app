@@ -1,0 +1,210 @@
+[
+ {
+  "letter": "s",
+  "order": 0,
+  "stage": 1,
+  "sound": "S",
+  "keyword": "sun",
+  "keyword_emoji": "☀"
+ },
+ {
+  "letter": "a",
+  "order": 1,
+  "stage": 1,
+  "sound": "AE",
+  "keyword": "apple",
+  "keyword_emoji": "🍎"
+ },
+ {
+  "letter": "t",
+  "order": 2,
+  "stage": 1,
+  "sound": "T",
+  "keyword": "tiger",
+  "keyword_emoji": "🐅"
+ },
+ {
+  "letter": "p",
+  "order": 3,
+  "stage": 1,
+  "sound": "P",
+  "keyword": "pig",
+  "keyword_emoji": "🐖"
+ },
+ {
+  "letter": "i",
+  "order": 4,
+  "stage": 1,
+  "sound": "IH",
+  "keyword": "insect",
+  "keyword_emoji": "🦗"
+ },
+ {
+  "letter": "n",
+  "order": 5,
+  "stage": 1,
+  "sound": "N",
+  "keyword": "nest",
+  "keyword_emoji": "🪺"
+ },
+ {
+  "letter": "m",
+  "order": 6,
+  "stage": 2,
+  "sound": "M",
+  "keyword": "moon",
+  "keyword_emoji": "🌙"
+ },
+ {
+  "letter": "d",
+  "order": 7,
+  "stage": 2,
+  "sound": "D",
+  "keyword": "dog",
+  "keyword_emoji": "🐕"
+ },
+ {
+  "letter": "g",
+  "order": 8,
+  "stage": 2,
+  "sound": "G",
+  "keyword": "goat",
+  "keyword_emoji": "🐐"
+ },
+ {
+  "letter": "o",
+  "order": 9,
+  "stage": 2,
+  "sound": "AA",
+  "keyword": "octopus",
+  "keyword_emoji": "🐙"
+ },
+ {
+  "letter": "c",
+  "order": 10,
+  "stage": 2,
+  "sound": "K",
+  "keyword": "cat",
+  "keyword_emoji": "🐈"
+ },
+ {
+  "letter": "k",
+  "order": 11,
+  "stage": 2,
+  "sound": "K",
+  "keyword": "kite",
+  "keyword_emoji": "🪁"
+ },
+ {
+  "letter": "e",
+  "order": 12,
+  "stage": 2,
+  "sound": "EH",
+  "keyword": "egg",
+  "keyword_emoji": "🥚"
+ },
+ {
+  "letter": "u",
+  "order": 13,
+  "stage": 2,
+  "sound": "AH",
+  "keyword": "umbrella",
+  "keyword_emoji": "☂"
+ },
+ {
+  "letter": "r",
+  "order": 14,
+  "stage": 2,
+  "sound": "R",
+  "keyword": "rabbit",
+  "keyword_emoji": "🐇"
+ },
+ {
+  "letter": "h",
+  "order": 15,
+  "stage": 2,
+  "sound": "HH",
+  "keyword": "hat",
+  "keyword_emoji": "🎩"
+ },
+ {
+  "letter": "b",
+  "order": 16,
+  "stage": 2,
+  "sound": "B",
+  "keyword": "ball",
+  "keyword_emoji": "⚽"
+ },
+ {
+  "letter": "f",
+  "order": 17,
+  "stage": 2,
+  "sound": "F",
+  "keyword": "fish",
+  "keyword_emoji": "🐟"
+ },
+ {
+  "letter": "l",
+  "order": 18,
+  "stage": 2,
+  "sound": "L",
+  "keyword": "lion",
+  "keyword_emoji": "🦁"
+ },
+ {
+  "letter": "j",
+  "order": 19,
+  "stage": 2,
+  "sound": "JH",
+  "keyword": "jam",
+  "keyword_emoji": "🍓"
+ },
+ {
+  "letter": "v",
+  "order": 20,
+  "stage": 2,
+  "sound": "V",
+  "keyword": "van",
+  "keyword_emoji": "🚐"
+ },
+ {
+  "letter": "w",
+  "order": 21,
+  "stage": 2,
+  "sound": "W",
+  "keyword": "whale",
+  "keyword_emoji": "🐋"
+ },
+ {
+  "letter": "x",
+  "order": 22,
+  "stage": 2,
+  "sound": "K-S",
+  "keyword": "fox",
+  "keyword_emoji": "🦊"
+ },
+ {
+  "letter": "y",
+  "order": 23,
+  "stage": 2,
+  "sound": "Y",
+  "keyword": "yoyo",
+  "keyword_emoji": "🪀"
+ },
+ {
+  "letter": "z",
+  "order": 24,
+  "stage": 2,
+  "sound": "Z",
+  "keyword": "zebra",
+  "keyword_emoji": "🦓"
+ },
+ {
+  "letter": "q",
+  "order": 25,
+  "stage": 2,
+  "sound": "K-W",
+  "keyword": "queen",
+  "keyword_emoji": "👸"
+ }
+]
