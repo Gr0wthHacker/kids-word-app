@@ -9,6 +9,7 @@ import '../content/models.dart';
 import '../learning/mastery.dart';
 import '../ui/theme.dart';
 import '../ui/widgets/common.dart';
+import '../ui/widgets/skins.dart';
 import 'game_base.dart';
 import 'phonics_audio.dart';
 
@@ -588,6 +589,9 @@ class _BuildWordState extends GameState<BuildWordGame> {
     }
   }
 
+  Widget _skin(_Tile t, double size, {bool dim = false}) =>
+      widget.keyboard ? KeyCap(t.letter, size: size, dim: dim) : CookieTile(t.letter, size: size, dim: dim);
+
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
@@ -612,40 +616,29 @@ class _BuildWordState extends GameState<BuildWordGame> {
               ],
             ),
             const Spacer(),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                for (var i = 0; i < n; i++)
-                  DragTarget<_Tile>(
-                    onWillAcceptWithDetails: (_) => slots[i] == null,
-                    onAcceptWithDetails: (d) => _place(d.data, i),
-                    builder: (context, cand, rej) => Container(
-                      margin: const EdgeInsets.all(5),
-                      width: slot,
-                      height: slot,
-                      decoration: BoxDecoration(
-                        color: cand.isNotEmpty ? LarkColors.sun.withValues(alpha: 0.35) : Colors.white,
-                        borderRadius: BorderRadius.circular(slot * 0.22),
-                        border: Border.all(
-                          color: i == _nextSlot ? LarkColors.berry : LarkColors.inkSoft.withValues(alpha: 0.3),
-                          width: 3,
-                        ),
-                      ),
-                      alignment: Alignment.center,
-                      child: slots[i] == null
-                          ? null
-                          : Text(
-                              slots[i]!,
-                              style: TextStyle(
-                                fontFamily: LarkText.body,
-                                fontWeight: FontWeight.w700,
-                                fontSize: slot * 0.6,
-                                color: LarkColors.ink,
+            // Spell It types onto a sheet of paper; Build the Word sets cookies on a baking tray.
+            (widget.keyboard ? (Widget w) => PaperSheet(child: w) : (Widget w) => Tray(child: w))(
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (var i = 0; i < n; i++)
+                    DragTarget<_Tile>(
+                      onWillAcceptWithDetails: (_) => slots[i] == null,
+                      onAcceptWithDetails: (d) => _place(d.data, i),
+                      builder: (context, cand, rej) => Padding(
+                        padding: const EdgeInsets.all(5),
+                        child: widget.keyboard
+                            ? PaperSlot(size: slot, next: i == _nextSlot, glow: cand.isNotEmpty, letter: slots[i])
+                            : TraySlot(
+                                size: slot,
+                                next: i == _nextSlot,
+                                glow: cand.isNotEmpty,
+                                child: slots[i] == null ? null : CookieTile(slots[i]!, size: slot),
                               ),
-                            ),
+                      ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
             const Spacer(),
             Wrap(
@@ -660,20 +653,8 @@ class _BuildWordState extends GameState<BuildWordGame> {
                           trigger: wobbleTile == t.id ? wobbleKey : 0,
                           child: Draggable<_Tile>(
                             data: t,
-                            feedback: Material(
-                              color: Colors.transparent,
-                              child: LetterTile(
-                                t.letter,
-                                size: tile,
-                                color: LarkColors.tiles[t.id % LarkColors.tiles.length],
-                              ),
-                            ),
-                            childWhenDragging: LetterTile(
-                              t.letter,
-                              size: tile,
-                              dim: true,
-                              color: LarkColors.tiles[t.id % LarkColors.tiles.length],
-                            ),
+                            feedback: Material(color: Colors.transparent, child: _skin(t, tile)),
+                            childWhenDragging: _skin(t, tile, dim: true),
                             child: GestureDetector(
                               onTap: () => _place(t),
                               child: Semantics(
@@ -684,13 +665,7 @@ class _BuildWordState extends GameState<BuildWordGame> {
                                   size: tile,
                                   child: Pulse(
                                     active: showHint && t.letter == nextLetter,
-                                    child: LetterTile(
-                                      t.letter,
-                                      size: tile,
-                                      color: widget.keyboard
-                                          ? LarkColors.skyDeep
-                                          : LarkColors.tiles[t.id % LarkColors.tiles.length],
-                                    ),
+                                    child: _skin(t, tile),
                                   ),
                                 ),
                               ),
@@ -1188,17 +1163,6 @@ class _SentenceBuilderState extends GameState<SentenceBuilderGame> {
     return LayoutBuilder(
       builder: (context, c) {
         final fs = (c.maxHeight * 0.06).clamp(24.0, 44.0);
-        Widget block(String text, Color color, {bool dim = false}) => Container(
-          padding: EdgeInsets.symmetric(horizontal: fs * 0.5, vertical: fs * 0.25),
-          decoration: BoxDecoration(
-            color: dim ? color.withValues(alpha: 0.3) : color,
-            borderRadius: BorderRadius.circular(fs * 0.5),
-          ),
-          child: Text(
-            text,
-            style: TextStyle(fontFamily: LarkText.body, fontSize: fs, fontWeight: FontWeight.w700, color: Colors.white),
-          ),
-        );
         final nextIdx = placed.length < target.words.length ? placed.length : -1;
         final hintIdx = nextIdx < 0
             ? -1
@@ -1218,24 +1182,25 @@ class _SentenceBuilderState extends GameState<SentenceBuilderGame> {
               ],
             ),
             const Spacer(),
+            // Each word is a stepping stone laid across the river, in order.
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 16),
-              padding: const EdgeInsets.all(14),
               width: double.infinity,
-              constraints: BoxConstraints(minHeight: fs * 2.4),
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(24)),
-              child: Wrap(
+              child: River(
+                minHeight: fs * 2.6,
+                child: Wrap(
                 spacing: 10,
                 runSpacing: 10,
                 alignment: WrapAlignment.center,
                 children: [
-                  for (final i in placed) block(target.words[i], LarkColors.leafDeep),
+                  for (final i in placed) StoneBlock(target.words[i], fontSize: fs, wet: true),
                   if (placed.length == target.words.length)
                     Text(
                       target.text.substring(target.text.length - 1),
-                      style: TextStyle(fontSize: fs, fontWeight: FontWeight.w700),
+                      style: TextStyle(fontSize: fs, fontWeight: FontWeight.w700, color: Colors.white),
                     ),
                 ],
+              ),
               ),
             ),
             const Spacer(),
@@ -1246,7 +1211,7 @@ class _SentenceBuilderState extends GameState<SentenceBuilderGame> {
               children: [
                 for (final i in order)
                   placed.contains(i)
-                      ? Opacity(opacity: 0.25, child: block(target.words[i], LarkColors.inkSoft))
+                      ? StoneBlock(target.words[i], fontSize: fs, dim: true)
                       : Wobble(
                           trigger: wobbleIdx == i ? wobbleKey : 0,
                           child: GestureDetector(
@@ -1262,7 +1227,7 @@ class _SentenceBuilderState extends GameState<SentenceBuilderGame> {
                                       showHint &&
                                       (i == nextIdx ||
                                           target.words[i] == (nextIdx >= 0 ? target.words[nextIdx] : null)),
-                                  child: block(target.words[i], LarkColors.tiles[i % LarkColors.tiles.length]),
+                                  child: StoneBlock(target.words[i], fontSize: fs),
                                 ),
                               ),
                             ),

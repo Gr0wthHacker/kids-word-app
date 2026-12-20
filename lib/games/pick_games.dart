@@ -15,6 +15,8 @@ class LetterSoundsGame extends GameWidget {
 }
 
 class _LetterSoundsState extends PickGameState<LetterSoundsGame> {
+  @override
+  PickStage get stage => PickStage.mailbox;
   Letter get target => widget.spec.letters[step];
   @override
   int get stepCount => widget.spec.letters.length;
@@ -56,6 +58,8 @@ class FirstSoundGame extends GameWidget {
 }
 
 class _FirstSoundState extends PickGameState<FirstSoundGame> {
+  @override
+  PickStage get stage => PickStage.monster;
   Word get target => widget.spec.words[step];
   @override
   int get stepCount => widget.spec.words.length;
@@ -124,6 +128,8 @@ class PictureMatchGame extends GameWidget {
 }
 
 class _PictureMatchState extends PickGameState<PictureMatchGame> {
+  @override
+  PickStage get stage => PickStage.photos;
   Word get target => widget.spec.words[step];
   @override
   int get stepCount => widget.spec.words.length;
@@ -159,6 +165,8 @@ class RhymeTimeGame extends GameWidget {
 }
 
 class _RhymeTimeState extends PickGameState<RhymeTimeGame> {
+  @override
+  PickStage get stage => PickStage.pond;
   Word get target => widget.spec.words[step];
   late Word rhyme;
   @override
@@ -207,6 +215,8 @@ class ReadAndPickGame extends GameWidget {
 }
 
 class _ReadAndPickState extends PickGameState<ReadAndPickGame> {
+  @override
+  PickStage get stage => PickStage.gifts;
   bool get sentences => widget.spec.sentences.isNotEmpty;
   @override
   int get stepCount => sentences ? widget.spec.sentences.length : widget.spec.words.length;
@@ -303,6 +313,8 @@ class MissingLetterGame extends GameWidget {
 }
 
 class _MissingLetterState extends PickGameState<MissingLetterGame> {
+  @override
+  PickStage get stage => PickStage.keys;
   Word get target => widget.spec.words[step];
   late int gap;
   @override
@@ -394,6 +406,8 @@ class OddOneOutGame extends GameWidget {
 }
 
 class _OddOneOutState extends PickGameState<OddOneOutGame> {
+  @override
+  PickStage get stage => PickStage.pen;
   Word get target => widget.spec.words[step];
   late Word odd;
   late List<Word> group;
