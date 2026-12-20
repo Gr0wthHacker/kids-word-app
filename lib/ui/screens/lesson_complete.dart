@@ -10,7 +10,9 @@ import '../widgets/common.dart';
 import '../widgets/effects.dart';
 import '../widgets/lark.dart';
 import '../widgets/scene.dart';
+import '../../learning/mastery.dart';
 import 'lesson_screen.dart';
+import 'time_up.dart';
 
 class LessonCompleteScreen extends StatefulWidget {
   const LessonCompleteScreen({super.key, required this.profile, required this.lesson, required this.reward});
@@ -41,6 +43,20 @@ class _LessonCompleteScreenState extends State<LessonCompleteScreen> with Single
       }
       await s.audio.voices(clips);
     });
+  }
+
+  /// Plays another lesson, unless today's play limit is used up.
+  void _go(Lesson l) {
+    final limit = widget.profile.settings.dailyLimitMinutes;
+    if (limit > 0 && widget.profile.minutesOn(epochDay(s.clock())) >= limit) {
+      Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => const TimeUpScreen()));
+      return;
+    }
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => LessonScreen(profile: widget.profile, lesson: l),
+      ),
+    );
   }
 
   @override
@@ -123,13 +139,7 @@ class _LessonCompleteScreenState extends State<LessonCompleteScreen> with Single
                             icon: Icons.replay_rounded,
                             label: 'Play again',
                             color: LarkColors.sky,
-                            onTap: () {
-                              Navigator.of(context).pushReplacement(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => LessonScreen(profile: widget.profile, lesson: widget.lesson),
-                                ),
-                              );
-                            },
+                            onTap: () => _go(widget.lesson),
                             k: 'again',
                           ),
                           const SizedBox(width: 18),
@@ -146,14 +156,7 @@ class _LessonCompleteScreenState extends State<LessonCompleteScreen> with Single
                               icon: Icons.arrow_forward_rounded,
                               label: 'Next lesson',
                               color: LarkColors.berry,
-                              onTap: () {
-                                Navigator.of(context).pushReplacement(
-                                  MaterialPageRoute<void>(
-                                    builder: (_) =>
-                                        LessonScreen(profile: widget.profile, lesson: s.curriculum.lessons[nextIndex]),
-                                  ),
-                                );
-                              },
+                              onTap: () => _go(s.curriculum.lessons[nextIndex]),
                               k: 'next',
                             ),
                           ],

@@ -48,6 +48,11 @@ for s in sentences:
     if s["audio"] not in manifest: p(f"sentence audio missing from manifest: {s['text']}")
     if not s["text"][0].isupper() or s["text"][-1] not in ".!?": p(f"sentence punctuation: {s['text']}")
 
+avatars = re.search(r"const kAvatars = \[([^\]]+)\]", open(os.path.join(ROOT, "lib/ui/screens/onboarding.dart")).read())
+for a in re.findall(r"'([^']+)'", avatars.group(1)):
+    f = asset_of(a); used_pics.add(f)
+    if not os.path.exists(os.path.join(ROOT, f)): p(f"avatar picture missing: {a}")
+
 pic_dir = os.path.join(ROOT, "assets/pictures")
 for f in os.listdir(pic_dir):
     if f"assets/pictures/{f}" not in used_pics: p(f"orphan picture: {f}")

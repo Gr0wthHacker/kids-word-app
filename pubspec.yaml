@@ -61,6 +61,7 @@ flutter:
     - assets/audio/voice/
     - assets/audio/sfx/
     - assets/audio/music/
+    - assets/licenses/
   fonts:
     - family: Andika
       fonts:

@@ -60,6 +60,7 @@ class _MapScreenState extends State<MapScreen> {
       }
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      s.audio.startMusic();
       _jumpToNext();
       if (!p.introSeen) {
         s.audio.voice('p_tap_to_start');

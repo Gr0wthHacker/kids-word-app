@@ -64,6 +64,9 @@ abstract class PickGameState<T extends GameWidget> extends GameState<T> {
   void replay() => say(promptClips());
 
   @override
+  List<String> retryClips() => promptClips().where((c) => !c.startsWith('p_')).toList();
+
+  @override
   void debugAct(bool correct) {
     if (correct) {
       onTap(choices.firstWhere((c) => c.correct));
@@ -75,16 +78,16 @@ abstract class PickGameState<T extends GameWidget> extends GameState<T> {
 
   void onTap(Choice c) {
     if (busy || correctKey != null) return;
-    if (c.tapClip != null) audio.voice(c.tapClip!);
     if (c.correct) {
       setState(() => correctKey = c.key);
-      hit(stepItems(), sayAfter: [if (c.tapClip == null) ...afterCorrect() else ...afterCorrect().where((x) => x != c.tapClip)]);
+      final after = afterCorrect();
+      hit(stepItems(), sayAfter: [if (c.tapClip != null && !after.contains(c.tapClip)) c.tapClip!, ...after]);
     } else {
       setState(() {
         wrongKeys.add(c.key);
         wobble++;
       });
-      miss();
+      miss(said: c.tapClip);
     }
   }
 

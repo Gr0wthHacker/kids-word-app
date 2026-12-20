@@ -115,9 +115,8 @@ class _BalloonPopState extends GameState<BalloonPopGame> with SingleTickerProvid
         audio.voice(target.soundAudio);
       }
     } else {
-      audio.voice(b.letter.nameAudio);
       setState(() => wobbleKey++);
-      miss();
+      miss(said: b.letter.nameAudio);
     }
   }
 

@@ -257,13 +257,12 @@ class _SoundTrainState extends GameState<SoundTrainGame> with SingleTickerProvid
 
   void _pick(Word w) {
     if (right != null) return;
-    audio.voice(w.audioId);
     if (w == target) {
       setState(() => right = w.word);
-      hit([target.id]);
+      hit([target.id], sayAfter: [target.audioId]);
     } else {
       setState(() => wrong.add(w.word));
-      miss();
+      miss(said: w.audioId);
     }
   }
 
@@ -510,6 +509,25 @@ class _BuildWordState extends GameState<BuildWordGame> {
 
   int get _nextSlot => slots.indexWhere((s) => s == null);
 
+  /// The sound to play once slot [at] is filled: a phonics word says each sound unit
+  /// (sh, ee, a-e) as it is completed; a sight word spells out letter names.
+  String? _clipWhenFilled(int at) {
+    final w = target;
+    final g = w.graphemes;
+    if (!w.decodable || g.join() != w.word) return 'ln_${w.letters[at]}';
+    final clips = graphemeClips(w);
+    var start = 0;
+    for (var i = 0; i < g.length; i++) {
+      final end = start + g[i].length;
+      if (at >= start && at < end) {
+        final complete = [for (var k = start; k < end; k++) slots[k]].every((x) => x != null);
+        return complete ? clips[i] : null;
+      }
+      start = end;
+    }
+    return null;
+  }
+
   @override
   void debugAct(bool correct) {
     final want = target.letters[_nextSlot];
@@ -526,12 +544,12 @@ class _BuildWordState extends GameState<BuildWordGame> {
     final want = target.letters[at];
     if (t.letter == want) {
       audio.sfx(Sfx.snap);
-      final clip = 'ls_${t.letter}';
-      audio.voice(clip);
       setState(() {
         slots[at] = t.letter;
         t.used = true;
       });
+      final clip = _clipWhenFilled(at);
+      if (clip != null) audio.voice(clip);
       if (!slots.contains(null)) {
         hit([target.id], sayAfter: [target.audioId]);
       }
@@ -760,9 +778,8 @@ class _WordFishingState extends GameState<WordFishingGame> with SingleTickerProv
         audio.voice(target.audioId);
       }
     } else {
-      audio.voice(f.word.audioId);
       setState(() => wobbleKey++);
-      miss();
+      miss(said: f.word.audioId);
     }
   }
 

@@ -77,7 +77,8 @@ abstract class GameState<T extends GameWidget> extends State<T> {
 
   @override
   void dispose() {
-    audio.stopVoice();
+    // Voice is not stopped here: the next round's prompt is already playing during the
+    // page transition. The lesson screen stops voice when the child leaves.
     super.dispose();
   }
 
@@ -92,20 +93,25 @@ abstract class GameState<T extends GameWidget> extends State<T> {
   Future<void> say(List<String> clips) => audio.voices(clips);
 
   /// Records a wrong attempt. Returns true when the hint is now showing.
-  bool miss() {
+  /// [said] is the clip for what the child picked (e.g. the word on a wrong picture), played first
+  /// so they hear what they chose before the gentle nudge.
+  bool miss({String? said}) {
     if (finished) return false;
     audio.sfx(Sfx.wrong);
     setState(() => misses++);
     widget.onFeedback?.call(GameFeedback.wrong);
-    if (misses == 1) {
-      audio.voice('p_so_close');
-    }
-    if (misses == 2) {
-      widget.onFeedback?.call(GameFeedback.hint);
-      audio.voice('p_look_here');
-    }
+    if (misses == 2) widget.onFeedback?.call(GameFeedback.hint);
+    final nudge = switch (misses) {
+      1 => ['p_so_close'],
+      2 => ['p_look_here'],
+      _ => retryClips(),
+    };
+    audio.voices([?said, ...nudge]);
     return showHint;
   }
+
+  /// Clips replayed after the third miss onward (usually the prompt again).
+  List<String> retryClips() => const ['p_try_again'];
 
   /// Records a correct answer for [itemIds] and moves on after [celebrate].
   Future<void> hit(List<String> itemIds, {bool finalForStep = true, List<String> sayAfter = const []}) async {
