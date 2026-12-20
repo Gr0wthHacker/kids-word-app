@@ -182,6 +182,31 @@ void main() {
       expect(s.progress.isWorldUnlocked(p, 1), isTrue);
     });
 
+    test('every lesson gives a sticker from its own words, and says the word', () async {
+      final s = await makeServices();
+      final p = ChildProfile(id: 'x', name: 'A', avatar: '🦊', ageBand: AgeBand.older);
+      var given = 0;
+      for (final l in s.curriculum.lessons) {
+        final own = {
+          for (final e in s.curriculum.lessons.take(l.index + 1))
+            for (final w in s.progress.lessonStickers(e)) w.emoji,
+        };
+        final r = s.progress.finish(p, l, const [], today: 1, rng: Random(l.index));
+        if (r.sticker == null) continue;
+        given++;
+        expect(own, contains(r.sticker), reason: '${l.id} gave an unrelated sticker');
+        expect(r.stickerWord, isNotNull);
+      }
+      // Nearly every lesson has a learned picture to give.
+      expect(given, greaterThan(s.curriculum.lessons.length * 0.9));
+      // The S lesson's sticker starts with the s sound.
+      final first = s.curriculum.lessons.first;
+      final q = ChildProfile(id: 'y', name: 'B', avatar: '🦊', ageBand: AgeBand.younger);
+      final r = s.progress.finish(q, first, const [], today: 1, rng: Random(3));
+      final w = s.content.pictureWords.firstWhere((w) => w.emoji == r.sticker);
+      expect(first.letters.map((l) => l.letter), contains(w.word[0]));
+    });
+
     test('stickers run out gracefully', () async {
       final s = await makeServices();
       final p = ChildProfile(id: 'x', name: 'A', avatar: '🦊', ageBand: AgeBand.older);

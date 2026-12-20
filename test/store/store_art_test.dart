@@ -228,7 +228,7 @@ void main() {
           LessonCompleteScreen(
             profile: p,
             lesson: cvc,
-            reward: LessonReward(stars: 3, previousBest: 0, sticker: p.stickers[3]),
+            reward: LessonReward(stars: 3, previousBest: 0, sticker: s.content.word('cat')!.emoji, stickerWord: 'w_cat'),
           ),
         ),
       );

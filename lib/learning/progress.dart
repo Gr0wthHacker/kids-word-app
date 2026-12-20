@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import '../content/content_repository.dart';
+import '../content/models.dart';
 import '../data/profile.dart';
 import '../games/game_base.dart';
 import 'curriculum.dart';
@@ -8,10 +9,13 @@ import 'mastery.dart';
 
 /// Outcome of finishing a lesson.
 class LessonReward {
-  const LessonReward({required this.stars, required this.previousBest, this.sticker, this.newWorld});
+  const LessonReward({required this.stars, required this.previousBest, this.sticker, this.stickerWord, this.newWorld});
   final int stars;
   final int previousBest;
   final String? sticker;
+
+  /// The lesson word the sticker shows (e.g. "sun" for the S lesson), said aloud with it.
+  final String? stickerWord;
 
   /// Index of a world this lesson opened, if any.
   final int? newWorld;
@@ -55,6 +59,23 @@ class Progress {
     return out;
   }();
 
+  /// Pictures that belong to [l]: its own words, and for a letter lesson the words that start
+  /// with its letters' sounds (the S lesson gives sun, sock, snake).
+  List<Word> lessonStickers(Lesson l) {
+    final out = <Word>[
+      for (final w in l.words)
+        if (w.hasPicture) w,
+      for (final s in l.sentences) ?content.word(s.picture),
+    ];
+    for (final letter in l.letters) {
+      out.addAll(
+        content.pictureWords.where((w) => w.word.startsWith(letter.letter) && w.firstSound == letter.sound && w.stage <= 6),
+      );
+    }
+    final seen = <String>{};
+    return [for (final w in out) if (w.hasPicture && seen.add(w.emoji!)) w];
+  }
+
   LessonReward finish(ChildProfile p, Lesson l, List<ItemResult> results, {required int today, Random? rng}) {
     for (final r in results) {
       p.mastery.record(r.itemId, r.outcome, today);
@@ -65,12 +86,25 @@ class Progress {
     final worldOpened = before == 0 && wasLastInWorld && !p.unlockAll ? curriculum.lessons[l.index + 1].world : null;
     p.lessonStars[l.id] = max(before, stars);
     p.playCounts[l.id] = (p.playCounts[l.id] ?? 0) + 1;
-    final remaining = stickerPool.where((s) => !p.stickers.contains(s)).toList();
-    String? sticker;
-    if (remaining.isNotEmpty) {
-      sticker = remaining[(rng ?? Random()).nextInt(remaining.length)];
-      p.stickers.add(sticker);
+    // The sticker is always a picture from this lesson, so the reward matches what was just learned.
+    // When this lesson's pictures are all collected (or it has none, like a sight-word lesson),
+    // the sticker comes from the nearest earlier lesson: still a word the child has learned.
+    final pool = {for (final s in stickerPool) s};
+    var fresh = <Word>[];
+    for (var i = l.index; i >= 0 && fresh.isEmpty; i--) {
+      fresh = lessonStickers(curriculum.lessons[i]).where((w) => pool.contains(w.emoji) && !p.stickers.contains(w.emoji)).toList();
     }
-    return LessonReward(stars: stars, previousBest: before, sticker: sticker, newWorld: worldOpened);
+    Word? sticker;
+    if (fresh.isNotEmpty) {
+      sticker = fresh[(rng ?? Random()).nextInt(fresh.length)];
+      p.stickers.add(sticker.emoji!);
+    }
+    return LessonReward(
+      stars: stars,
+      previousBest: before,
+      sticker: sticker?.emoji,
+      stickerWord: sticker?.audioId,
+      newWorld: worldOpened,
+    );
   }
 }
