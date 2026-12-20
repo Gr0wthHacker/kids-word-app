@@ -43,6 +43,7 @@ class ChoiceCard extends StatelessWidget {
     this.color = Colors.white,
     this.size = const Size(140, 140),
     this.semanticLabel,
+    this.speaking = false,
   });
 
   final Widget child;
@@ -52,13 +53,16 @@ class ChoiceCard extends StatelessWidget {
   final Size size;
   final String? semanticLabel;
 
+  /// True while the voice names this card, so the child links the word to the picture.
+  final bool speaking;
+
   @override
   Widget build(BuildContext context) {
     final border = switch (state) {
       ChoiceState.correct => LarkColors.good,
       ChoiceState.wrong => LarkColors.coral,
       ChoiceState.hint => LarkColors.sunDeep,
-      _ => Colors.transparent,
+      _ => speaking ? LarkColors.skyDeep : Colors.transparent,
     };
     final card = AnimatedContainer(
       duration: const Duration(milliseconds: 200),
@@ -67,7 +71,7 @@ class ChoiceCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: state == ChoiceState.disabled ? color.withValues(alpha: 0.5) : color,
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: border, width: state == ChoiceState.idle ? 0 : 6),
+        border: Border.all(color: border, width: state == ChoiceState.idle && !speaking ? 0 : 6),
         boxShadow: [
           BoxShadow(color: Colors.black.withValues(alpha: 0.10), blurRadius: 10, offset: const Offset(0, 6)),
           if (state == ChoiceState.hint)
@@ -84,9 +88,9 @@ class ChoiceCard extends StatelessWidget {
         onTap: state == ChoiceState.disabled ? null : onTap,
         behavior: HitTestBehavior.opaque,
         child: AnimatedScale(
-          scale: state == ChoiceState.correct ? 1.08 : 1,
+          scale: state == ChoiceState.correct || speaking ? 1.08 : 1,
           duration: const Duration(milliseconds: 200),
-          child: card,
+          child: Pointed(active: state == ChoiceState.hint, size: size.shortestSide, child: card),
         ),
       ),
     );
@@ -95,7 +99,14 @@ class ChoiceCard extends StatelessWidget {
 
 /// A letter on a rounded tile.
 class LetterTile extends StatelessWidget {
-  const LetterTile(this.text, {super.key, this.color = LarkColors.sky, this.size = 72, this.dim = false, this.fontScale = 0.62});
+  const LetterTile(
+    this.text, {
+    super.key,
+    this.color = LarkColors.sky,
+    this.size = 72,
+    this.dim = false,
+    this.fontScale = 0.62,
+  });
   final String text;
   final Color color;
   final double size;
@@ -216,3 +227,73 @@ class StarRow extends StatelessWidget {
 
 /// Shows letters in the case the profile prefers.
 String caseOf(String letter, bool upperFirst) => upperFirst ? letter.toUpperCase() : letter;
+
+/// A cartoon hand that taps up and down, showing a child where to touch.
+class PointingHand extends StatefulWidget {
+  const PointingHand({super.key, this.size = 64});
+  final double size;
+  @override
+  State<PointingHand> createState() => _PointingHandState();
+}
+
+class _PointingHandState extends State<PointingHand> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 900))
+    ..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    final img = Image.asset(
+      'assets/ui/hand_point.webp',
+      width: widget.size,
+      height: widget.size,
+      excludeFromSemantics: true,
+    );
+    if (reduce) return img;
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (context, child) => Transform.translate(
+        offset: Offset(0, Curves.easeInOut.transform(_c.value) * widget.size * 0.22),
+        child: Transform.scale(scale: 1 - _c.value * 0.06, child: child),
+      ),
+      child: img,
+    );
+  }
+}
+
+/// Shows [PointingHand] just below the middle of [child] while [active].
+/// The hand ignores touches, so the child under it still takes the tap.
+class Pointed extends StatelessWidget {
+  const Pointed({super.key, required this.active, required this.child, this.size = 100});
+  final bool active;
+  final Widget child;
+
+  /// The size of the thing pointed at; the hand scales with it.
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!active) return child;
+    final hand = (size * 0.55).clamp(40.0, 96.0);
+    return Stack(
+      clipBehavior: Clip.none,
+      alignment: Alignment.center,
+      children: [
+        child,
+        Positioned(
+          bottom: -hand * 0.55,
+          child: IgnorePointer(
+            key: const ValueKey('pointing-hand'),
+            child: PointingHand(size: hand),
+          ),
+        ),
+      ],
+    );
+  }
+}

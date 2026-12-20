@@ -23,7 +23,13 @@ Future<AppServices> makeServices({MemoryStore? kv, DateTime Function()? clock, i
   final store = ProfileStore(kv ?? MemoryStore());
   await store.load();
   var n = seed;
-  return AppServices(content: content, store: store, audio: FakeAudioService(), clock: clock, randomFactory: () => Random(n++));
+  return AppServices(
+    content: content,
+    store: store,
+    audio: FakeAudioService(),
+    clock: clock,
+    randomFactory: () => Random(n++),
+  );
 }
 
 Widget harness(AppServices s, Widget child) => AppScope(
@@ -59,7 +65,14 @@ Map<GameType, RoundSpec> specsForEveryGame(AppServices s) {
 
 /// Plays a round to the end: [wrongFirst] wrong answers, then right answers.
 /// Returns the results, or null if the round never finished.
-Future<List<ItemResult>?> playRound(WidgetTester tester, AppServices s, RoundSpec spec, {int wrongFirst = 0, Size? size}) async {
+Future<List<ItemResult>?> playRound(
+  WidgetTester tester,
+  AppServices s,
+  RoundSpec spec, {
+  int wrongFirst = 0,
+  Size? size,
+  void Function()? eachFrame,
+}) async {
   if (size != null) {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -76,14 +89,15 @@ Future<List<ItemResult>?> playRound(WidgetTester tester, AppServices s, RoundSpe
     final st = key.currentState;
     if (st == null) break;
     if (!st.busy) st.debugAct(true);
-    await _settle(tester);
+    await _settle(tester, eachFrame);
   }
   await tester.pumpWidget(const SizedBox());
   return done;
 }
 
-Future<void> _settle(WidgetTester tester) async {
+Future<void> _settle(WidgetTester tester, [void Function()? eachFrame]) async {
   for (var i = 0; i < 25; i++) {
     await tester.pump(const Duration(milliseconds: 100));
+    eachFrame?.call();
   }
 }

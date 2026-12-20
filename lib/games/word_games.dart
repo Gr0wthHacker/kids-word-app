@@ -60,13 +60,14 @@ class _MemoryFlipState extends GameState<MemoryFlipGame> {
     setState(() => c.up = true);
     audio.voice(c.word.audioId);
     if (first == null) {
-      first = c;
+      setState(() => first = c);
       return;
     }
     final a = first!;
     first = null;
     if (a.word == c.word) {
       audio.sfx(Sfx.snap);
+      progressed();
       setState(() {
         a.done = true;
         c.done = true;
@@ -102,6 +103,13 @@ class _MemoryFlipState extends GameState<MemoryFlipGame> {
         // Landscape: two even rows. Portrait: two or three columns.
         final colsFinal = c.maxWidth > c.maxHeight ? (n / 2).ceil() : (n <= 6 ? 2 : (c.maxWidth > 600 ? 4 : 2));
         final rows = (n / colsFinal).ceil();
+        // Demo: the hand shows one card, then the card that matches it.
+        final f = first;
+        final hintCard = !demoing
+            ? null
+            : f == null
+            ? cards.where((x) => !x.done && !x.up).firstOrNull
+            : cards.where((x) => x != f && !x.done && x.word == f.word).firstOrNull;
         final size = min(
           (c.maxWidth - 16.0 * (colsFinal + 1)) / colsFinal,
           (c.maxHeight - 90 - 16.0 * (rows + 1)) / rows,
@@ -125,36 +133,44 @@ class _MemoryFlipState extends GameState<MemoryFlipGame> {
                           child: Semantics(
                             button: true,
                             label: card.up ? card.word.word : 'Hidden card',
-                            child: AnimatedSwitcher(
-                              duration: const Duration(milliseconds: 250),
-                              transitionBuilder: (child, anim) => ScaleTransition(scale: anim, child: child),
-                              child: Container(
-                                key: ValueKey(card.up),
-                                width: size,
-                                height: size,
-                                decoration: BoxDecoration(
-                                  color: card.up ? Colors.white : LarkColors.plum,
-                                  borderRadius: BorderRadius.circular(22),
-                                  border: card.done ? Border.all(color: LarkColors.good, width: 5) : null,
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.black.withValues(alpha: 0.12),
-                                      blurRadius: 8,
-                                      offset: const Offset(0, 5),
-                                    ),
-                                  ],
-                                ),
-                                alignment: Alignment.center,
-                                child: !card.up
-                                    ? Icon(Icons.star_rounded, color: Colors.white.withValues(alpha: 0.8), size: size * 0.4)
-                                    : card.isPicture
-                                    ? Picture(card.word.emoji!, size: size * 0.7)
-                                    : FittedBox(
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(8),
-                                          child: WordText(card.word.display, size: size * 0.3),
-                                        ),
+                            child: Pointed(
+                              active: card == hintCard && !locked,
+                              size: size,
+                              child: AnimatedSwitcher(
+                                duration: const Duration(milliseconds: 250),
+                                transitionBuilder: (child, anim) => ScaleTransition(scale: anim, child: child),
+                                child: Container(
+                                  key: ValueKey(card.up),
+                                  width: size,
+                                  height: size,
+                                  decoration: BoxDecoration(
+                                    color: card.up ? Colors.white : LarkColors.plum,
+                                    borderRadius: BorderRadius.circular(22),
+                                    border: card.done ? Border.all(color: LarkColors.good, width: 5) : null,
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withValues(alpha: 0.12),
+                                        blurRadius: 8,
+                                        offset: const Offset(0, 5),
                                       ),
+                                    ],
+                                  ),
+                                  alignment: Alignment.center,
+                                  child: !card.up
+                                      ? Icon(
+                                          Icons.star_rounded,
+                                          color: Colors.white.withValues(alpha: 0.8),
+                                          size: size * 0.4,
+                                        )
+                                      : card.isPicture
+                                      ? Picture(card.word.emoji!, size: size * 0.7)
+                                      : FittedBox(
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(8),
+                                            child: WordText(card.word.display, size: size * 0.3),
+                                          ),
+                                        ),
+                                ),
                               ),
                             ),
                           ),
@@ -210,7 +226,7 @@ class _SoundTrainState extends GameState<SoundTrainGame> with SingleTickerProvid
   void onStepStart() {
     roll.forward(from: 0);
     audio.sfx(Sfx.choo);
-    if (step == 0) say(['p_sound_train']);
+    if (sayInstruction) say(['p_sound_train']);
   }
 
   @override
@@ -227,6 +243,10 @@ class _SoundTrainState extends GameState<SoundTrainGame> with SingleTickerProvid
     w.isEmpty ? miss() : _pick(w.first);
   }
 
+  /// The first car not yet tapped (cars are read left to right).
+  int get _nextCar =>
+      [for (var i = 0; i < clips.length; i++) i].firstWhere((i) => !tapped.contains(i), orElse: () => -1);
+
   void _tapCar(int i) {
     if (picking || busy) return;
     final clip = clips[i];
@@ -235,6 +255,7 @@ class _SoundTrainState extends GameState<SoundTrainGame> with SingleTickerProvid
     } else {
       audio.voice(clip);
     }
+    progressed();
     setState(() => tapped.add(i));
     if (tapped.length == clips.length) {
       Future<void>.delayed(const Duration(milliseconds: 650), _blend);
@@ -296,15 +317,19 @@ class _SoundTrainState extends GameState<SoundTrainGame> with SingleTickerProvid
                         child: Semantics(
                           button: true,
                           label: 'Sound ${g[i]}',
-                          child: Pulse(
-                            active: !tapped.contains(i) && tapped.length == i && !picking,
-                            scale: 0.05,
-                            child: _Car(
-                              letters: g[i],
-                              size: car,
-                              color: LarkColors.tiles[i % LarkColors.tiles.length],
-                              silent: clips[i] == null,
-                              lit: tapped.contains(i),
+                          child: Pointed(
+                            active: showHint && !picking && !tapped.contains(i) && _nextCar == i,
+                            size: car,
+                            child: Pulse(
+                              active: !tapped.contains(i) && _nextCar == i && !picking,
+                              scale: 0.05,
+                              child: _Car(
+                                letters: g[i],
+                                size: car,
+                                color: LarkColors.tiles[i % LarkColors.tiles.length],
+                                silent: clips[i] == null,
+                                lit: tapped.contains(i),
+                              ),
                             ),
                           ),
                         ),
@@ -505,7 +530,7 @@ class _BuildWordState extends GameState<BuildWordGame> {
   }
 
   @override
-  void onStepStart() => say([if (step == 0) (widget.keyboard ? 'p_spell_it' : 'p_build_word'), target.audioId]);
+  void onStepStart() => say([if (sayInstruction) (widget.keyboard ? 'p_spell_it' : 'p_build_word'), target.audioId]);
 
   int get _nextSlot => slots.indexWhere((s) => s == null);
 
@@ -544,6 +569,7 @@ class _BuildWordState extends GameState<BuildWordGame> {
     final want = target.letters[at];
     if (t.letter == want) {
       audio.sfx(Sfx.snap);
+      progressed();
       setState(() {
         slots[at] = t.letter;
         t.used = true;
@@ -571,6 +597,7 @@ class _BuildWordState extends GameState<BuildWordGame> {
         final perRow = widget.keyboard ? min(tiles.length, c.maxWidth > c.maxHeight ? 10 : 5) : tiles.length;
         final tile = min((c.maxWidth - 24) / perRow - 12, c.maxHeight * 0.15).clamp(48.0, 96.0);
         final nextLetter = _nextSlot >= 0 ? target.letters[_nextSlot] : null;
+        final hintTile = tiles.where((t) => !t.used && t.letter == nextLetter).firstOrNull?.id;
         return Column(
           children: [
             const SizedBox(height: 8),
@@ -635,7 +662,11 @@ class _BuildWordState extends GameState<BuildWordGame> {
                             data: t,
                             feedback: Material(
                               color: Colors.transparent,
-                              child: LetterTile(t.letter, size: tile, color: LarkColors.tiles[t.id % LarkColors.tiles.length]),
+                              child: LetterTile(
+                                t.letter,
+                                size: tile,
+                                color: LarkColors.tiles[t.id % LarkColors.tiles.length],
+                              ),
                             ),
                             childWhenDragging: LetterTile(
                               t.letter,
@@ -648,14 +679,18 @@ class _BuildWordState extends GameState<BuildWordGame> {
                               child: Semantics(
                                 button: true,
                                 label: 'Letter ${t.letter}',
-                                child: Pulse(
-                                  active: showHint && t.letter == nextLetter,
-                                  child: LetterTile(
-                                    t.letter,
-                                    size: tile,
-                                    color: widget.keyboard
-                                        ? LarkColors.skyDeep
-                                        : LarkColors.tiles[t.id % LarkColors.tiles.length],
+                                child: Pointed(
+                                  active: showHint && t.id == hintTile,
+                                  size: tile,
+                                  child: Pulse(
+                                    active: showHint && t.letter == nextLetter,
+                                    child: LetterTile(
+                                      t.letter,
+                                      size: tile,
+                                      color: widget.keyboard
+                                          ? LarkColors.skyDeep
+                                          : LarkColors.tiles[t.id % LarkColors.tiles.length],
+                                    ),
                                   ),
                                 ),
                               ),
@@ -736,7 +771,9 @@ class _WordFishingState extends GameState<WordFishingGame> with SingleTickerProv
   void setupStep() {
     final pool = <Word>[
       ...widget.spec.wordPool.where((w) => !w.clashesWith(target) && w.word != target.word),
-      ...services.content.words.where((w) => w.isSight && w.word != target.word && w.word.length <= target.word.length + 2),
+      ...services.content.words.where(
+        (w) => w.isSight && w.word != target.word && w.word.length <= target.word.length + 2,
+      ),
     ];
     final others = services.content.pickDistinct(pool, widget.spec.younger ? 2 : 4, rng, avoid: [target]);
     final list = <Word>[for (var i = 0; i < needed; i++) target, ...others]..shuffle(rng);
@@ -755,7 +792,7 @@ class _WordFishingState extends GameState<WordFishingGame> with SingleTickerProv
   }
 
   @override
-  void onStepStart() => say([if (step == 0) 'p_word_fishing', target.audioId]);
+  void onStepStart() => say([if (sayInstruction) 'p_word_fishing', target.audioId]);
 
   @override
   void debugAct(bool correct) {
@@ -768,6 +805,7 @@ class _WordFishingState extends GameState<WordFishingGame> with SingleTickerProv
     if (f.caught || busy || finished) return;
     if (f.word.word == target.word) {
       audio.sfx(Sfx.splash);
+      progressed();
       setState(() {
         f.caught = true;
         caught++;
@@ -788,6 +826,7 @@ class _WordFishingState extends GameState<WordFishingGame> with SingleTickerProv
     return LayoutBuilder(
       builder: (context, c) {
         final fw = (c.maxWidth * 0.26).clamp(120.0, 220.0);
+        final hintFish = fish.where((f) => !f.caught && f.word.word == target.word).firstOrNull;
         return Stack(
           children: [
             Positioned.fill(
@@ -814,7 +853,11 @@ class _WordFishingState extends GameState<WordFishingGame> with SingleTickerProv
                     SpeakerButton(onTap: () => audio.voice(target.audioId)),
                     const SizedBox(width: 14),
                     for (var i = 0; i < needed; i++)
-                      Icon(i < caught ? Icons.set_meal_rounded : Icons.set_meal_outlined, color: LarkColors.skyDeep, size: 30),
+                      Icon(
+                        i < caught ? Icons.set_meal_rounded : Icons.set_meal_outlined,
+                        color: LarkColors.skyDeep,
+                        size: 30,
+                      ),
                   ],
                 ),
               ),
@@ -831,12 +874,16 @@ class _WordFishingState extends GameState<WordFishingGame> with SingleTickerProv
                       label: 'Fish with the word ${f.word.word}',
                       child: Opacity(
                         opacity: f.caught ? (1 - f.caughtT / 0.6).clamp(0, 1) : 1,
-                        child: _FishView(
-                          word: f.word.display,
-                          color: f.color,
-                          width: fw,
-                          flip: f.dir < 0,
-                          glow: showHint && f.word.word == target.word,
+                        child: Pointed(
+                          active: showHint && f == hintFish,
+                          size: fw * 0.6,
+                          child: _FishView(
+                            word: f.word.display,
+                            color: f.color,
+                            width: fw,
+                            flip: f.dir < 0,
+                            glow: showHint && f.word.word == target.word,
+                          ),
                         ),
                       ),
                     ),
@@ -850,7 +897,13 @@ class _WordFishingState extends GameState<WordFishingGame> with SingleTickerProv
 }
 
 class _FishView extends StatelessWidget {
-  const _FishView({required this.word, required this.color, required this.width, required this.flip, required this.glow});
+  const _FishView({
+    required this.word,
+    required this.color,
+    required this.width,
+    required this.flip,
+    required this.glow,
+  });
   final String word;
   final Color color;
   final double width;
@@ -938,7 +991,10 @@ class _SyllableDrumState extends GameState<SyllableDrumGame> with SingleTickerPr
   Word get target => widget.spec.words[step];
   int taps = 0;
   Timer? judge;
-  late final AnimationController hitAnim = AnimationController(vsync: this, duration: const Duration(milliseconds: 160));
+  late final AnimationController hitAnim = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 160),
+  );
 
   @override
   int get stepCount => widget.spec.words.length;
@@ -954,7 +1010,7 @@ class _SyllableDrumState extends GameState<SyllableDrumGame> with SingleTickerPr
   void setupStep() => taps = 0;
 
   @override
-  void onStepStart() => say([if (step == 0) 'p_syllable_drum', target.audioId]);
+  void onStepStart() => say([if (sayInstruction) 'p_syllable_drum', target.audioId]);
 
   @override
   void debugAct(bool correct) {
@@ -1018,7 +1074,11 @@ class _SyllableDrumState extends GameState<SyllableDrumGame> with SingleTickerPr
                   animation: hitAnim,
                   builder: (context, _) => Transform.scale(
                     scale: 1 - 0.08 * sin(hitAnim.value * pi),
-                    child: CustomPaint(size: Size(drum, drum * 0.8), painter: _DrumPainter()),
+                    child: Pointed(
+                      active: showHint && taps == 0,
+                      size: drum * 0.6,
+                      child: CustomPaint(size: Size(drum, drum * 0.8), painter: _DrumPainter()),
+                    ),
                   ),
                 ),
               ),
@@ -1037,7 +1097,10 @@ class _DrumPainter extends CustomPainter {
     final side = Paint()..color = LarkColors.berry;
     final rim = Paint()..color = LarkColors.sun;
     canvas.drawRRect(
-      RRect.fromRectAndRadius(Rect.fromLTWH(0, s.height * 0.2, s.width, s.height * 0.7), Radius.circular(s.width * 0.1)),
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(0, s.height * 0.2, s.width, s.height * 0.7),
+        Radius.circular(s.width * 0.1),
+      ),
       side,
     );
     final zig = Paint()
@@ -1087,7 +1150,7 @@ class _SentenceBuilderState extends GameState<SentenceBuilderGame> {
   }
 
   @override
-  void onStepStart() => say([if (step == 0) 'p_sentence_builder', target.audio]);
+  void onStepStart() => say([if (sayInstruction) 'p_sentence_builder', target.audio]);
 
   @override
   void debugAct(bool correct) {
@@ -1106,6 +1169,7 @@ class _SentenceBuilderState extends GameState<SentenceBuilderGame> {
     if (wordIndex == placed.length || target.words[wordIndex] == target.words[placed.length]) {
       if (w != null) audio.voice(w.audioId);
       audio.sfx(Sfx.snap);
+      progressed();
       setState(() => placed.add(wordIndex));
       if (placed.length == target.words.length) {
         hit([target.id], sayAfter: [target.audio]);
@@ -1136,6 +1200,12 @@ class _SentenceBuilderState extends GameState<SentenceBuilderGame> {
           ),
         );
         final nextIdx = placed.length < target.words.length ? placed.length : -1;
+        final hintIdx = nextIdx < 0
+            ? -1
+            : order.firstWhere(
+                (i) => !placed.contains(i) && target.words[i] == target.words[nextIdx],
+                orElse: () => -1,
+              );
         return Column(
           children: [
             const SizedBox(height: 8),
@@ -1161,7 +1231,7 @@ class _SentenceBuilderState extends GameState<SentenceBuilderGame> {
                   for (final i in placed) block(target.words[i], LarkColors.leafDeep),
                   if (placed.length == target.words.length)
                     Text(
-                      '.',
+                      target.text.substring(target.text.length - 1),
                       style: TextStyle(fontSize: fs, fontWeight: FontWeight.w700),
                     ),
                 ],
@@ -1183,11 +1253,16 @@ class _SentenceBuilderState extends GameState<SentenceBuilderGame> {
                             child: Semantics(
                               button: true,
                               label: target.words[i],
-                              child: Pulse(
-                                active:
-                                    showHint &&
-                                    (i == nextIdx || target.words[i] == (nextIdx >= 0 ? target.words[nextIdx] : null)),
-                                child: block(target.words[i], LarkColors.tiles[i % LarkColors.tiles.length]),
+                              child: Pointed(
+                                active: showHint && i == hintIdx,
+                                size: fs * 2.4,
+                                child: Pulse(
+                                  active:
+                                      showHint &&
+                                      (i == nextIdx ||
+                                          target.words[i] == (nextIdx >= 0 ? target.words[nextIdx] : null)),
+                                  child: block(target.words[i], LarkColors.tiles[i % LarkColors.tiles.length]),
+                                ),
                               ),
                             ),
                           ),

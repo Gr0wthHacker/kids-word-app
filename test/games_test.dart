@@ -1,6 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:letterlark/games/game_base.dart';
+import 'package:letterlark/games/game_registry.dart';
 import 'package:letterlark/games/game_types.dart';
+import 'package:letterlark/games/round_spec.dart';
+import 'package:letterlark/ui/widgets/common.dart';
 import 'package:letterlark/learning/mastery.dart';
 
 import 'helpers.dart';
@@ -43,4 +47,93 @@ void main() {
       tester.view.resetDevicePixelRatio();
     });
   }
+
+  const hand = ValueKey('pointing-hand');
+  for (final type in GameType.values.where((t) => t != GameType.traceIt)) {
+    testWidgets('${type.title}: a first-time demo points at the answer, then steps back', (tester) async {
+      final s = (await tester.runAsync(makeServices))!;
+      final spec = specsForEveryGame(s)[type]!.withDemo(true);
+      final key = GlobalKey<GameState>();
+      await tester.pumpWidget(harness(s, buildGame(spec, key: key, onDone: (_) {})));
+      for (var i = 0; i < 30; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      // Sound Train shows the hand on the first car; the rest on the right answer.
+      expect(find.byKey(hand), findsOneWidget, reason: '$type should show one pointing hand');
+      expect((s.audio as dynamic).played as List<String>, contains('p_show_me'));
+      key.currentState!.debugAct(true);
+      for (var i = 0; i < 30; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.byKey(hand), findsNothing, reason: '$type: the demo guides only the first move');
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
+
+  testWidgets('no hand and no demo voice without the demo', (tester) async {
+    final s = (await tester.runAsync(makeServices))!;
+    final spec = specsForEveryGame(s)[GameType.letterSounds]!;
+    await tester.pumpWidget(harness(s, buildGame(spec, onDone: (_) {})));
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byKey(hand), findsNothing);
+    expect((s.audio as dynamic).played as List<String>, isNot(contains('p_show_me')));
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  for (final type in const [
+    GameType.traceIt,
+    GameType.letterSounds,
+    GameType.balloonPop,
+    GameType.bigAndSmall,
+    GameType.abcPath,
+  ]) {
+    testWidgets('${type.title}: a letter game never shows an unrelated picture', (tester) async {
+      final s = (await tester.runAsync(makeServices))!;
+      final spec = specsForEveryGame(s)[type]!;
+      var pictures = 0;
+      final r = await playRound(tester, s, spec, eachFrame: () => pictures += find.byType(Picture).evaluate().length);
+      expect(r, isNotNull);
+      expect(pictures, 0);
+    });
+  }
+
+  testWidgets('ABC order: the strip fills in order and the run is read out', (tester) async {
+    final s = (await tester.runAsync(makeServices))!;
+    final spec = specsForEveryGame(s)[GameType.abcPath]!;
+    final r = await playRound(tester, s, spec);
+    expect(r, isNotNull);
+    final played = (s.audio as dynamic).played as List<String>;
+    expect(played, containsAllInOrder(['p_abc_path', 'p_abc_start', spec.letters.first.nameAudio]));
+    // After the last tap the whole run is said again in order.
+    final names = [for (final l in spec.letters) l.nameAudio];
+    final last = played.lastIndexOf(names.first);
+    expect(played.sublist(last).take(names.length).toList(), names);
+  });
+
+  testWidgets('Balloon Pop shows the letter to find', (tester) async {
+    final s = (await tester.runAsync(makeServices))!;
+    final spec = specsForEveryGame(s)[GameType.balloonPop]!;
+    await tester.pumpWidget(harness(s, buildGame(spec, onDone: (_) {})));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.byKey(const ValueKey('balloon-target')), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('younger readers hear the instruction on every step', (tester) async {
+    final s = (await tester.runAsync(makeServices))!;
+    final base = specsForEveryGame(s)[GameType.letterSounds]!;
+    final spec = RoundSpec(
+      type: base.type,
+      seed: base.seed,
+      younger: true,
+      letters: base.letters,
+      letterPool: base.letterPool,
+    );
+    await playRound(tester, s, spec);
+    final played = (s.audio as dynamic).played as List<String>;
+    expect(played.where((c) => c == 'p_letter_sounds').length, spec.letters.length);
+  });
 }

@@ -13,6 +13,7 @@ class RoundSpec {
     this.letterPool = const [],
     this.wordPool = const [],
     this.upperFirst = false,
+    this.demo = false,
   });
 
   final GameType type;
@@ -39,11 +40,31 @@ class RoundSpec {
   /// Show uppercase letters first.
   final bool upperFirst;
 
+  /// First time this child plays this game: the first step shows where to tap.
+  final bool demo;
+
+  RoundSpec withDemo(bool demo) => RoundSpec(
+    type: type,
+    seed: seed,
+    younger: younger,
+    letters: letters,
+    words: words,
+    sentences: sentences,
+    letterPool: letterPool,
+    wordPool: wordPool,
+    upperFirst: upperFirst,
+    demo: demo,
+  );
+
   /// Number of choices for tap-the-answer games.
   int get choices => younger ? 3 : 4;
 
   /// Item ids this round covers.
-  List<String> get itemIds => [for (final l in letters) l.id, for (final w in words) w.id, for (final s in sentences) s.id];
+  List<String> get itemIds => [
+    for (final l in letters) l.id,
+    for (final w in words) w.id,
+    for (final s in sentences) s.id,
+  ];
 
   @override
   String toString() =>

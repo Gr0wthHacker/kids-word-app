@@ -33,6 +33,27 @@ abstract class PickGameState<T extends GameWidget> extends GameState<T> {
   String? correctKey;
   int wobble = 0;
 
+  /// The choice being named right now (see [nameChoices]).
+  String? speakingKey;
+  int _naming = 0;
+
+  /// Plays [lead], then names each choice in screen order, lighting it up as it is said.
+  Future<void> nameChoices(List<String> lead) async {
+    final token = ++_naming;
+    await audio.voices(lead);
+    for (final ch in choices) {
+      if (!mounted || token != _naming || correctKey != null) break;
+      if (ch.tapClip == null) continue;
+      setState(() => speakingKey = ch.key);
+      await audio.voice(ch.tapClip!);
+      await Future<void>.delayed(const Duration(milliseconds: 150));
+    }
+    if (mounted && token == _naming) {
+      setState(() => speakingKey = null);
+      if (demoing) audio.voice('p_show_me');
+    }
+  }
+
   /// Builds the choices for the current step (shuffled by the caller).
   List<Choice> makeChoices();
 
@@ -78,6 +99,10 @@ abstract class PickGameState<T extends GameWidget> extends GameState<T> {
 
   void onTap(Choice c) {
     if (busy || correctKey != null) return;
+    if (speakingKey != null) {
+      _naming++;
+      speakingKey = null;
+    }
     if (c.correct) {
       setState(() => correctKey = c.key);
       final after = afterCorrect();
@@ -134,6 +159,7 @@ abstract class PickGameState<T extends GameWidget> extends GameState<T> {
                           color: ch.color,
                           state: stateOf(ch),
                           semanticLabel: ch.label,
+                          speaking: speakingKey == ch.key,
                           onTap: () => onTap(ch),
                           child: ch.build(size),
                         ),
@@ -151,5 +177,11 @@ abstract class PickGameState<T extends GameWidget> extends GameState<T> {
 
 Widget letterFace(String text, double size, {Color color = LarkColors.ink}) => Text(
   text,
-  style: TextStyle(fontFamily: LarkText.body, fontWeight: FontWeight.w700, fontSize: size * 0.55, color: color, height: 1),
+  style: TextStyle(
+    fontFamily: LarkText.body,
+    fontWeight: FontWeight.w700,
+    fontSize: size * 0.55,
+    color: color,
+    height: 1,
+  ),
 );

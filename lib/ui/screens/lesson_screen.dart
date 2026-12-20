@@ -55,6 +55,11 @@ class _LessonScreenState extends State<LessonScreen> with WidgetsBindingObserver
           today: epochDay(s.clock()),
           rng: rng,
         );
+    // The first round of a game this child has never played opens with a demo.
+    final shown = <String>{};
+    rounds = [
+      for (final r in rounds) r.withDemo(!widget.profile.seenGames.contains(r.type.name) && shown.add(r.type.name)),
+    ];
   }
 
   @override
@@ -92,6 +97,7 @@ class _LessonScreenState extends State<LessonScreen> with WidgetsBindingObserver
 
   Future<void> _roundDone(List<ItemResult> r) async {
     results.addAll(r);
+    widget.profile.seenGames.add(rounds[round].type.name);
     if (round + 1 < rounds.length) {
       s.audio.sfx(Sfx.whoosh);
       await Future<void>.delayed(const Duration(milliseconds: 500));
