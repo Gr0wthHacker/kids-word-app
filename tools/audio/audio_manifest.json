@@ -8299,6 +8299,30 @@
 "phonemes": "sss",
 "kind": "letter_sound"
 },
+"fl_s": {
+"text": "Find the letter S!",
+"kind": "prompt"
+},
+"bp_s": {
+"text": "Pop the balloons with the letter S!",
+"kind": "prompt"
+},
+"fs_s": {
+"text": "Which picture starts with the letter S?",
+"kind": "prompt"
+},
+"sw_s": {
+"text": "starts with the letter S.",
+"kind": "prompt"
+},
+"tb_s": {
+"text": "Trace a big S.",
+"kind": "prompt"
+},
+"tl_s": {
+"text": "Now trace a little S.",
+"kind": "prompt"
+},
 "ln_a": {
 "text": "A.",
 "kind": "letter_name"
@@ -8306,6 +8330,30 @@
 "ls_a": {
 "phonemes": "æ",
 "kind": "letter_sound"
+},
+"fl_a": {
+"text": "Find the letter A!",
+"kind": "prompt"
+},
+"bp_a": {
+"text": "Pop the balloons with the letter A!",
+"kind": "prompt"
+},
+"fs_a": {
+"text": "Which picture starts with the letter A?",
+"kind": "prompt"
+},
+"sw_a": {
+"text": "starts with the letter A.",
+"kind": "prompt"
+},
+"tb_a": {
+"text": "Trace a big A.",
+"kind": "prompt"
+},
+"tl_a": {
+"text": "Now trace a little A.",
+"kind": "prompt"
 },
 "ln_t": {
 "text": "T",
@@ -8315,6 +8363,30 @@
 "phonemes": "tə",
 "kind": "letter_sound"
 },
+"fl_t": {
+"text": "Find the letter T!",
+"kind": "prompt"
+},
+"bp_t": {
+"text": "Pop the balloons with the letter T!",
+"kind": "prompt"
+},
+"fs_t": {
+"text": "Which picture starts with the letter T?",
+"kind": "prompt"
+},
+"sw_t": {
+"text": "starts with the letter T.",
+"kind": "prompt"
+},
+"tb_t": {
+"text": "Trace a big T.",
+"kind": "prompt"
+},
+"tl_t": {
+"text": "Now trace a little T.",
+"kind": "prompt"
+},
 "ln_p": {
 "text": "P",
 "kind": "letter_name"
@@ -8322,6 +8394,30 @@
 "ls_p": {
 "phonemes": "pə",
 "kind": "letter_sound"
+},
+"fl_p": {
+"text": "Find the letter P!",
+"kind": "prompt"
+},
+"bp_p": {
+"text": "Pop the balloons with the letter P!",
+"kind": "prompt"
+},
+"fs_p": {
+"text": "Which picture starts with the letter P?",
+"kind": "prompt"
+},
+"sw_p": {
+"text": "starts with the letter P.",
+"kind": "prompt"
+},
+"tb_p": {
+"text": "Trace a big P.",
+"kind": "prompt"
+},
+"tl_p": {
+"text": "Now trace a little P.",
+"kind": "prompt"
 },
 "ln_i": {
 "text": "I",
@@ -8331,6 +8427,30 @@
 "phonemes": "ɪ",
 "kind": "letter_sound"
 },
+"fl_i": {
+"text": "Find the letter I!",
+"kind": "prompt"
+},
+"bp_i": {
+"text": "Pop the balloons with the letter I!",
+"kind": "prompt"
+},
+"fs_i": {
+"text": "Which picture starts with the letter I?",
+"kind": "prompt"
+},
+"sw_i": {
+"text": "starts with the letter I.",
+"kind": "prompt"
+},
+"tb_i": {
+"text": "Trace a big I.",
+"kind": "prompt"
+},
+"tl_i": {
+"text": "Now trace a little I.",
+"kind": "prompt"
+},
 "ln_n": {
 "text": "N",
 "kind": "letter_name"
@@ -8338,6 +8458,30 @@
 "ls_n": {
 "phonemes": "nnn",
 "kind": "letter_sound"
+},
+"fl_n": {
+"text": "Find the letter N!",
+"kind": "prompt"
+},
+"bp_n": {
+"text": "Pop the balloons with the letter N!",
+"kind": "prompt"
+},
+"fs_n": {
+"text": "Which picture starts with the letter N?",
+"kind": "prompt"
+},
+"sw_n": {
+"text": "starts with the letter N.",
+"kind": "prompt"
+},
+"tb_n": {
+"text": "Trace a big N.",
+"kind": "prompt"
+},
+"tl_n": {
+"text": "Now trace a little N.",
+"kind": "prompt"
 },
 "ln_m": {
 "text": "M",
@@ -8347,6 +8491,30 @@
 "phonemes": "mmm",
 "kind": "letter_sound"
 },
+"fl_m": {
+"text": "Find the letter M!",
+"kind": "prompt"
+},
+"bp_m": {
+"text": "Pop the balloons with the letter M!",
+"kind": "prompt"
+},
+"fs_m": {
+"text": "Which picture starts with the letter M?",
+"kind": "prompt"
+},
+"sw_m": {
+"text": "starts with the letter M.",
+"kind": "prompt"
+},
+"tb_m": {
+"text": "Trace a big M.",
+"kind": "prompt"
+},
+"tl_m": {
+"text": "Now trace a little M.",
+"kind": "prompt"
+},
 "ln_d": {
 "text": "D",
 "kind": "letter_name"
@@ -8354,6 +8522,30 @@
 "ls_d": {
 "phonemes": "də",
 "kind": "letter_sound"
+},
+"fl_d": {
+"text": "Find the letter D!",
+"kind": "prompt"
+},
+"bp_d": {
+"text": "Pop the balloons with the letter D!",
+"kind": "prompt"
+},
+"fs_d": {
+"text": "Which picture starts with the letter D?",
+"kind": "prompt"
+},
+"sw_d": {
+"text": "starts with the letter D.",
+"kind": "prompt"
+},
+"tb_d": {
+"text": "Trace a big D.",
+"kind": "prompt"
+},
+"tl_d": {
+"text": "Now trace a little D.",
+"kind": "prompt"
 },
 "ln_g": {
 "text": "G",
@@ -8363,6 +8555,30 @@
 "phonemes": "ɡə",
 "kind": "letter_sound"
 },
+"fl_g": {
+"text": "Find the letter G!",
+"kind": "prompt"
+},
+"bp_g": {
+"text": "Pop the balloons with the letter G!",
+"kind": "prompt"
+},
+"fs_g": {
+"text": "Which picture starts with the letter G?",
+"kind": "prompt"
+},
+"sw_g": {
+"text": "starts with the letter G.",
+"kind": "prompt"
+},
+"tb_g": {
+"text": "Trace a big G.",
+"kind": "prompt"
+},
+"tl_g": {
+"text": "Now trace a little G.",
+"kind": "prompt"
+},
 "ln_o": {
 "text": "O",
 "kind": "letter_name"
@@ -8370,6 +8586,30 @@
 "ls_o": {
 "phonemes": "ɑ",
 "kind": "letter_sound"
+},
+"fl_o": {
+"text": "Find the letter O!",
+"kind": "prompt"
+},
+"bp_o": {
+"text": "Pop the balloons with the letter O!",
+"kind": "prompt"
+},
+"fs_o": {
+"text": "Which picture starts with the letter O?",
+"kind": "prompt"
+},
+"sw_o": {
+"text": "starts with the letter O.",
+"kind": "prompt"
+},
+"tb_o": {
+"text": "Trace a big O.",
+"kind": "prompt"
+},
+"tl_o": {
+"text": "Now trace a little O.",
+"kind": "prompt"
 },
 "ln_c": {
 "text": "C",
@@ -8379,6 +8619,30 @@
 "phonemes": "kə",
 "kind": "letter_sound"
 },
+"fl_c": {
+"text": "Find the letter C!",
+"kind": "prompt"
+},
+"bp_c": {
+"text": "Pop the balloons with the letter C!",
+"kind": "prompt"
+},
+"fs_c": {
+"text": "Which picture starts with the letter C?",
+"kind": "prompt"
+},
+"sw_c": {
+"text": "starts with the letter C.",
+"kind": "prompt"
+},
+"tb_c": {
+"text": "Trace a big C.",
+"kind": "prompt"
+},
+"tl_c": {
+"text": "Now trace a little C.",
+"kind": "prompt"
+},
 "ln_k": {
 "text": "K",
 "kind": "letter_name"
@@ -8386,6 +8650,30 @@
 "ls_k": {
 "phonemes": "kə",
 "kind": "letter_sound"
+},
+"fl_k": {
+"text": "Find the letter K!",
+"kind": "prompt"
+},
+"bp_k": {
+"text": "Pop the balloons with the letter K!",
+"kind": "prompt"
+},
+"fs_k": {
+"text": "Which picture starts with the letter K?",
+"kind": "prompt"
+},
+"sw_k": {
+"text": "starts with the letter K.",
+"kind": "prompt"
+},
+"tb_k": {
+"text": "Trace a big K.",
+"kind": "prompt"
+},
+"tl_k": {
+"text": "Now trace a little K.",
+"kind": "prompt"
 },
 "ln_e": {
 "text": "E",
@@ -8395,6 +8683,30 @@
 "phonemes": "ɛ",
 "kind": "letter_sound"
 },
+"fl_e": {
+"text": "Find the letter E!",
+"kind": "prompt"
+},
+"bp_e": {
+"text": "Pop the balloons with the letter E!",
+"kind": "prompt"
+},
+"fs_e": {
+"text": "Which picture starts with the letter E?",
+"kind": "prompt"
+},
+"sw_e": {
+"text": "starts with the letter E.",
+"kind": "prompt"
+},
+"tb_e": {
+"text": "Trace a big E.",
+"kind": "prompt"
+},
+"tl_e": {
+"text": "Now trace a little E.",
+"kind": "prompt"
+},
 "ln_u": {
 "text": "U",
 "kind": "letter_name"
@@ -8402,6 +8714,30 @@
 "ls_u": {
 "phonemes": "ʌ",
 "kind": "letter_sound"
+},
+"fl_u": {
+"text": "Find the letter U!",
+"kind": "prompt"
+},
+"bp_u": {
+"text": "Pop the balloons with the letter U!",
+"kind": "prompt"
+},
+"fs_u": {
+"text": "Which picture starts with the letter U?",
+"kind": "prompt"
+},
+"sw_u": {
+"text": "starts with the letter U.",
+"kind": "prompt"
+},
+"tb_u": {
+"text": "Trace a big U.",
+"kind": "prompt"
+},
+"tl_u": {
+"text": "Now trace a little U.",
+"kind": "prompt"
 },
 "ln_r": {
 "text": "R",
@@ -8411,6 +8747,30 @@
 "phonemes": "ɹɹɹ",
 "kind": "letter_sound"
 },
+"fl_r": {
+"text": "Find the letter R!",
+"kind": "prompt"
+},
+"bp_r": {
+"text": "Pop the balloons with the letter R!",
+"kind": "prompt"
+},
+"fs_r": {
+"text": "Which picture starts with the letter R?",
+"kind": "prompt"
+},
+"sw_r": {
+"text": "starts with the letter R.",
+"kind": "prompt"
+},
+"tb_r": {
+"text": "Trace a big R.",
+"kind": "prompt"
+},
+"tl_r": {
+"text": "Now trace a little R.",
+"kind": "prompt"
+},
 "ln_h": {
 "text": "H",
 "kind": "letter_name"
@@ -8418,6 +8778,30 @@
 "ls_h": {
 "phonemes": "hə",
 "kind": "letter_sound"
+},
+"fl_h": {
+"text": "Find the letter H!",
+"kind": "prompt"
+},
+"bp_h": {
+"text": "Pop the balloons with the letter H!",
+"kind": "prompt"
+},
+"fs_h": {
+"text": "Which picture starts with the letter H?",
+"kind": "prompt"
+},
+"sw_h": {
+"text": "starts with the letter H.",
+"kind": "prompt"
+},
+"tb_h": {
+"text": "Trace a big H.",
+"kind": "prompt"
+},
+"tl_h": {
+"text": "Now trace a little H.",
+"kind": "prompt"
 },
 "ln_b": {
 "text": "B",
@@ -8427,6 +8811,30 @@
 "phonemes": "bə",
 "kind": "letter_sound"
 },
+"fl_b": {
+"text": "Find the letter B!",
+"kind": "prompt"
+},
+"bp_b": {
+"text": "Pop the balloons with the letter B!",
+"kind": "prompt"
+},
+"fs_b": {
+"text": "Which picture starts with the letter B?",
+"kind": "prompt"
+},
+"sw_b": {
+"text": "starts with the letter B.",
+"kind": "prompt"
+},
+"tb_b": {
+"text": "Trace a big B.",
+"kind": "prompt"
+},
+"tl_b": {
+"text": "Now trace a little B.",
+"kind": "prompt"
+},
 "ln_f": {
 "text": "F",
 "kind": "letter_name"
@@ -8434,6 +8842,30 @@
 "ls_f": {
 "phonemes": "fff",
 "kind": "letter_sound"
+},
+"fl_f": {
+"text": "Find the letter F!",
+"kind": "prompt"
+},
+"bp_f": {
+"text": "Pop the balloons with the letter F!",
+"kind": "prompt"
+},
+"fs_f": {
+"text": "Which picture starts with the letter F?",
+"kind": "prompt"
+},
+"sw_f": {
+"text": "starts with the letter F.",
+"kind": "prompt"
+},
+"tb_f": {
+"text": "Trace a big F.",
+"kind": "prompt"
+},
+"tl_f": {
+"text": "Now trace a little F.",
+"kind": "prompt"
 },
 "ln_l": {
 "text": "L",
@@ -8443,6 +8875,30 @@
 "phonemes": "lll",
 "kind": "letter_sound"
 },
+"fl_l": {
+"text": "Find the letter L!",
+"kind": "prompt"
+},
+"bp_l": {
+"text": "Pop the balloons with the letter L!",
+"kind": "prompt"
+},
+"fs_l": {
+"text": "Which picture starts with the letter L?",
+"kind": "prompt"
+},
+"sw_l": {
+"text": "starts with the letter L.",
+"kind": "prompt"
+},
+"tb_l": {
+"text": "Trace a big L.",
+"kind": "prompt"
+},
+"tl_l": {
+"text": "Now trace a little L.",
+"kind": "prompt"
+},
 "ln_j": {
 "text": "J",
 "kind": "letter_name"
@@ -8450,6 +8906,30 @@
 "ls_j": {
 "phonemes": "ʤə",
 "kind": "letter_sound"
+},
+"fl_j": {
+"text": "Find the letter J!",
+"kind": "prompt"
+},
+"bp_j": {
+"text": "Pop the balloons with the letter J!",
+"kind": "prompt"
+},
+"fs_j": {
+"text": "Which picture starts with the letter J?",
+"kind": "prompt"
+},
+"sw_j": {
+"text": "starts with the letter J.",
+"kind": "prompt"
+},
+"tb_j": {
+"text": "Trace a big J.",
+"kind": "prompt"
+},
+"tl_j": {
+"text": "Now trace a little J.",
+"kind": "prompt"
 },
 "ln_v": {
 "text": "V",
@@ -8459,6 +8939,30 @@
 "phonemes": "vvv",
 "kind": "letter_sound"
 },
+"fl_v": {
+"text": "Find the letter V!",
+"kind": "prompt"
+},
+"bp_v": {
+"text": "Pop the balloons with the letter V!",
+"kind": "prompt"
+},
+"fs_v": {
+"text": "Which picture starts with the letter V?",
+"kind": "prompt"
+},
+"sw_v": {
+"text": "starts with the letter V.",
+"kind": "prompt"
+},
+"tb_v": {
+"text": "Trace a big V.",
+"kind": "prompt"
+},
+"tl_v": {
+"text": "Now trace a little V.",
+"kind": "prompt"
+},
 "ln_w": {
 "text": "W",
 "kind": "letter_name"
@@ -8466,6 +8970,30 @@
 "ls_w": {
 "phonemes": "wə",
 "kind": "letter_sound"
+},
+"fl_w": {
+"text": "Find the letter W!",
+"kind": "prompt"
+},
+"bp_w": {
+"text": "Pop the balloons with the letter W!",
+"kind": "prompt"
+},
+"fs_w": {
+"text": "Which picture starts with the letter W?",
+"kind": "prompt"
+},
+"sw_w": {
+"text": "starts with the letter W.",
+"kind": "prompt"
+},
+"tb_w": {
+"text": "Trace a big W.",
+"kind": "prompt"
+},
+"tl_w": {
+"text": "Now trace a little W.",
+"kind": "prompt"
 },
 "ln_x": {
 "text": "X",
@@ -8475,6 +9003,30 @@
 "phonemes": "ks",
 "kind": "letter_sound"
 },
+"fl_x": {
+"text": "Find the letter X!",
+"kind": "prompt"
+},
+"bp_x": {
+"text": "Pop the balloons with the letter X!",
+"kind": "prompt"
+},
+"fs_x": {
+"text": "Which picture starts with the letter X?",
+"kind": "prompt"
+},
+"sw_x": {
+"text": "starts with the letter X.",
+"kind": "prompt"
+},
+"tb_x": {
+"text": "Trace a big X.",
+"kind": "prompt"
+},
+"tl_x": {
+"text": "Now trace a little X.",
+"kind": "prompt"
+},
 "ln_y": {
 "text": "Y",
 "kind": "letter_name"
@@ -8482,6 +9034,30 @@
 "ls_y": {
 "phonemes": "jə",
 "kind": "letter_sound"
+},
+"fl_y": {
+"text": "Find the letter Y!",
+"kind": "prompt"
+},
+"bp_y": {
+"text": "Pop the balloons with the letter Y!",
+"kind": "prompt"
+},
+"fs_y": {
+"text": "Which picture starts with the letter Y?",
+"kind": "prompt"
+},
+"sw_y": {
+"text": "starts with the letter Y.",
+"kind": "prompt"
+},
+"tb_y": {
+"text": "Trace a big Y.",
+"kind": "prompt"
+},
+"tl_y": {
+"text": "Now trace a little Y.",
+"kind": "prompt"
 },
 "ln_z": {
 "text": "Z",
@@ -8491,6 +9067,30 @@
 "phonemes": "zzz",
 "kind": "letter_sound"
 },
+"fl_z": {
+"text": "Find the letter Z!",
+"kind": "prompt"
+},
+"bp_z": {
+"text": "Pop the balloons with the letter Z!",
+"kind": "prompt"
+},
+"fs_z": {
+"text": "Which picture starts with the letter Z?",
+"kind": "prompt"
+},
+"sw_z": {
+"text": "starts with the letter Z.",
+"kind": "prompt"
+},
+"tb_z": {
+"text": "Trace a big Z.",
+"kind": "prompt"
+},
+"tl_z": {
+"text": "Now trace a little Z.",
+"kind": "prompt"
+},
 "ln_q": {
 "text": "Q",
 "kind": "letter_name"
@@ -8498,6 +9098,30 @@
 "ls_q": {
 "phonemes": "kwə",
 "kind": "letter_sound"
+},
+"fl_q": {
+"text": "Find the letter Q!",
+"kind": "prompt"
+},
+"bp_q": {
+"text": "Pop the balloons with the letter Q!",
+"kind": "prompt"
+},
+"fs_q": {
+"text": "Which picture starts with the letter Q?",
+"kind": "prompt"
+},
+"sw_q": {
+"text": "starts with the letter Q.",
+"kind": "prompt"
+},
+"tb_q": {
+"text": "Trace a big Q.",
+"kind": "prompt"
+},
+"tl_q": {
+"text": "Now trace a little Q.",
+"kind": "prompt"
 },
 "gs_sh": {
 "phonemes": "ʃʃʃ",

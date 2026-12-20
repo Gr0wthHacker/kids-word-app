@@ -128,6 +128,14 @@ class Letter {
   String get nameAudio => 'ln_$letter';
   String get soundAudio => 'ls_$letter';
 
+  /// Whole sentences that name this letter ("Find the letter G!").
+  String get findAudio => 'fl_$letter';
+  String get balloonAudio => 'bp_$letter';
+  String get firstLetterAudio => 'fs_$letter';
+  String get startsWithAudio => 'sw_$letter';
+  String get traceBigAudio => 'tb_$letter';
+  String get traceLittleAudio => 'tl_$letter';
+
   /// The keyword's clip, for "as in apple".
   String get keywordAudio => 'w_$keyword';
 

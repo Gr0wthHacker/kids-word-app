@@ -99,7 +99,7 @@ class _BalloonPopState extends GameState<BalloonPopGame> with SingleTickerProvid
   }
 
   @override
-  void onStepStart() => say(['p_balloon_pop', target.soundAudio, target.nameAudio]);
+  void onStepStart() => say([target.balloonAudio]);
 
   @override
   void debugAct(bool correct) {
@@ -118,9 +118,9 @@ class _BalloonPopState extends GameState<BalloonPopGame> with SingleTickerProvid
         popped++;
       });
       if (popped >= needed) {
-        hit([target.id], sayAfter: [target.nameAudio, target.soundAudio]);
+        hit([target.id], sayAfter: [target.nameAudio, 'p_this_letter_says', target.soundAudio]);
       } else {
-        audio.voice(target.soundAudio);
+        audio.voice(target.nameAudio);
       }
     } else {
       setState(() => wobbleKey++);

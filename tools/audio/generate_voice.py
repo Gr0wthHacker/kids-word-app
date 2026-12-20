@@ -11,10 +11,10 @@ import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "assets", "audio", "voice")
-VOICE = "af_heart"
+VOICE = os.environ.get("LARK_VOICE", "af_heart")
 # Jack picked af_heart at about 0.92 from a side-by-side test (Dec 2026). Slowing Kokoro much
 # further makes it sound smeared, so single words and sounds are only a touch slower.
-SPEED = {"word": 0.9, "letter_name": 0.9, "letter_sound": 0.9, "grapheme_sound": 0.9,
+SPEED = {"word": 0.9, "letter_name": 0.85, "letter_sound": 0.9, "grapheme_sound": 0.9,
          "sentence": 0.92, "prompt": 0.92}
 VOWELS = set("æɛɪɑʌəiuoeaɔʊAIOWYɚɜ")
 

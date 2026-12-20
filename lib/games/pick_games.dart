@@ -21,7 +21,9 @@ class _LetterSoundsState extends PickGameState<LetterSoundsGame> {
   @override
   List<String> stepItems() => [target.id];
   @override
-  List<String> promptClips() => [if (sayInstruction) 'p_letter_sounds', target.soundAudio];
+  // Younger children look for the letter by its name; older ones match the sound.
+  List<String> promptClips() =>
+      widget.spec.younger ? [target.findAudio] : [if (sayInstruction) 'p_letter_sounds', target.soundAudio];
   @override
   List<String> afterCorrect() => [target.nameAudio, 'p_this_letter_says', target.soundAudio, 'p_as_in', target.keywordAudio];
   @override
@@ -59,10 +61,29 @@ class _FirstSoundState extends PickGameState<FirstSoundGame> {
   int get stepCount => widget.spec.words.length;
   @override
   List<String> stepItems() => [target.id, if (widget.spec.letters.length > step) widget.spec.letters[step].id];
+  /// The letter the word starts with, when its first sound is one letter (not "sh" or "ch").
+  Letter? get firstLetter {
+    final g = target.graphemes.isEmpty ? target.word[0] : target.graphemes.first;
+    if (g.length != 1) return null;
+    for (final l in services.content.alphabet) {
+      if (l.letter == g.toLowerCase()) return l;
+    }
+    return null;
+  }
+
   @override
-  List<String> promptClips() => [if (sayInstruction) 'p_first_sound', firstSoundClip(target)];
+  List<String> promptClips() {
+    final l = firstLetter;
+    if (l != null) return [l.firstLetterAudio];
+    return [if (sayInstruction) 'p_first_sound', firstSoundClip(target)];
+  }
+
   @override
-  List<String> afterCorrect() => [target.audioId, 'p_starts_with', firstSoundClip(target)];
+  List<String> afterCorrect() {
+    final l = firstLetter;
+    if (l != null) return [target.audioId, l.startsWithAudio];
+    return [target.audioId, 'p_starts_with', firstSoundClip(target)];
+  }
   @override
   Widget? header(BoxConstraints c) {
     final g = target.graphemes.isEmpty ? target.word[0] : target.graphemes.first;
