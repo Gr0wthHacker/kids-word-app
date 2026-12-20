@@ -2,17 +2,17 @@
 
 Words: 2073
 
-With pictures: 454
+With pictures: 434
 
 Decodable: 1708
 
 Sight words: 313
 
-Sentences: 398
+Sentences: 383
 
-Audio clips: 2619
+Audio clips: 2607
 
-Pictures: 406
+Pictures: 391
 
 Per stage: 1: 128, 2: 91, 3: 135, 4: 86, 5: 169, 6: 211, 7: 271, 8: 191, 9: 253, 10: 118, 11: 235, 12: 185
 

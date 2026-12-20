@@ -48,6 +48,10 @@ class Word {
   final String word;
   final int stage;
   final List<String> graphemes;
+
+  /// A picture of a thing a child can name on sight. Number keys, color swatches and shapes
+  /// are abstract, so first-sound games never ask "what does this start with?" about them.
+  bool get isConcrete => category != 'colors' && category != 'numbers' && category != 'shapes';
   final List<String> phonemes;
   final int syllables;
   final String category;

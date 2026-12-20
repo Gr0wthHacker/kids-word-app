@@ -29,7 +29,8 @@ WEAK_PICTURES = set("""mole fig plum jam skull fight blade tail turn curl loop h
  spray sweep speak throw count shout loud sound dream fry gown growl boil point hay clay play gem dime quiz
  north drip wish dish cash money float foam dawn lawn crawl jaw draw sauce brain ox dot cook farm park town
  stick morning goodbye picture letter children farmer birthday hug wink smile think laugh kiss sneeze
- hose pump cone cream desk table napkin towel tool ham gum toast yam top""".split())
+ hose pump cone cream desk table napkin towel tool ham gum toast yam top
+ barn button cave dive fern fog garden grass jug pocket nail noon oil path porch jelly puppet shy zip spring""".split())
 
 # Words that are the same picture idea; never shown together as choices.
 SYNONYMS = [
@@ -294,10 +295,14 @@ for s, pic in SENTENCES:
 # Templated "I see a X." / "This is a X." sentences for picture nouns that decode
 def article(w):
     return "an" if w[0] in "aeiou" else "a"
+NO_ARTICLE = set("""corn milk night rain snow sand beans beef meat sea sky soap tea wood popcorn honey rice spring
+ home water fire grass juice bread butter cheese candy jelly fog oil salad soup noodles fries pancakes peas grapes cereal
+ pasta gum""".split())
 templ = ["I see {a} {w}.", "This is {a} {w}.", "Look at the {w}.", "Here is {a} {w}.", "It is {a} {w}."]
 for e in words:
-    if e["emoji"] and e["decodable"] and e["category"] in ("animals", "food", "things", "clothes", "nature", "places"):
-        t = templ[int(hashlib.md5(e["word"].encode()).hexdigest(), 16) % len(templ)]
+    if e["emoji"] and e["decodable"] and e["word"] not in ("home",) and e["category"] in ("animals", "food", "things", "clothes", "nature", "places"):
+        # Mass nouns and plurals take no "a": "Look at the milk", never "Here is a milk".
+        t = "Look at the {w}." if e["word"] in NO_ARTICLE else templ[int(hashlib.md5(e["word"].encode()).hexdigest(), 16) % len(templ)]
         text = t.format(a=article(e["word"]), w=e["word"])
         text = text[0].upper() + text[1:]
         sent_out.append({"text": text, "words": re.findall(r"[A-Za-z']+", text), "picture": e["word"], "emoji": e["emoji"],

@@ -117,6 +117,27 @@ class ContentRepository {
     return candidates.take(n).toList();
   }
 
+  /// A short picture word to trace after [l]. The letter's own keyword comes first (sun for s,
+  /// fox for x); otherwise the easiest decodable picture word that starts with its sound, or for
+  /// a letter with none (u), one that has it inside (cup).
+  Word? traceWordFor(Letter l) {
+    bool plain(Word w, int maxLen) =>
+        w.hasPicture && w.isConcrete && w.word.length >= 3 && w.word.length <= maxLen && RegExp(r'^[a-z]+$').hasMatch(w.word);
+    int rank(Word a, Word b) {
+      if (a.decodable != b.decodable) return a.decodable ? -1 : 1;
+      if (a.word.length != b.word.length) return a.word.length.compareTo(b.word.length);
+      return a.stage.compareTo(b.stage);
+    }
+
+    final key = word(l.keyword);
+    if (key != null && plain(key, 6)) return key;
+    final starts = pictureWords.where((w) => plain(w, 5) && w.word.startsWith(l.letter) && w.firstSound == l.sound).toList()
+      ..sort(rank);
+    if (starts.isNotEmpty) return starts.first;
+    final has = pictureWords.where((w) => plain(w, 5) && w.word.contains(l.letter)).toList()..sort(rank);
+    return has.firstOrNull;
+  }
+
   /// Sentences at or below a stage whose words are all in the bank.
   List<Sentence> sentencesUpTo(int stage) => sentences.where((s) => s.stage <= stage).toList();
 }

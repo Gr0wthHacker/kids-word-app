@@ -48,7 +48,7 @@ SENTENCES = [
     ("I go to school.", "school"), ("I can wash my hands.", "soap"), ("The egg is white.", "egg"),
     ("The cheese is yellow.", "cheese"), ("I like grapes.", "grapes"), ("The lemon is yellow.", "lemon"),
     ("The carrot is orange.", "carrot"), ("The bunny likes the carrot.", "carrot"), ("The fire is hot.", "fire"),
-    ("The snowflake is cold.", "snowflake"), ("I can see the moon and stars.", "moon"), ("The farm has a red barn.", "barn"),
+    ("The snowflake is cold.", "snowflake"), ("I can see the moon and stars.", "moon"), ("The cow is on the farm.", "cow"),
     ("The pig is pink.", "pig"), ("The frog is green.", "frog"), ("Look at the big wave.", "wave"),
     ("I like to read a book.", "book"), ("The gift is for you.", "gift"), ("Thank you for the cake.", "cake"),
 ]

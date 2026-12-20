@@ -69,7 +69,9 @@ class Progress {
     ];
     for (final letter in l.letters) {
       out.addAll(
-        content.pictureWords.where((w) => w.word.startsWith(letter.letter) && w.firstSound == letter.sound && w.stage <= 6),
+        content.pictureWords.where(
+          (w) => w.word.startsWith(letter.letter) && w.firstSound == letter.sound && w.stage <= 6 && w.isConcrete,
+        ),
       );
     }
     final seen = <String>{};
