@@ -1,8 +1,10 @@
 name: Release build
 
 # Builds the unsigned release app bundle and APK and attaches them to a draft GitHub release.
-# Signing happens afterwards with the upload key, which never goes to GitHub.
+# Runs on a pushed tag named build-* or by hand. Signing happens afterwards with the upload key, which never goes to GitHub.
 on:
+  push:
+    tags: ["build-*"]
   workflow_dispatch:
     inputs:
       tag:
@@ -37,7 +39,7 @@ jobs:
           cp build/app/outputs/bundle/release/app-release.aab letterlark-unsigned.aab
           cp build/app/outputs/flutter-apk/app-release.apk letterlark-unsigned.apk
           sha256sum letterlark-unsigned.* | tee SHA256SUMS.txt
-          gh release create "${{ inputs.tag }}" --draft --target "${{ github.sha }}" \
-            --title "Letterlark ${{ inputs.tag }} (unsigned build)" \
+          gh release create "${{ inputs.tag || github.ref_name }}" --draft --target "${{ github.sha }}" \
+            --title "Letterlark ${{ inputs.tag || github.ref_name }} (unsigned build)" \
             --notes "Unsigned build from ${{ github.sha }}. Sign with the upload key before uploading to Google Play." \
             letterlark-unsigned.aab letterlark-unsigned.apk SHA256SUMS.txt
