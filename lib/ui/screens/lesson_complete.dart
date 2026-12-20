@@ -35,6 +35,7 @@ class _LessonCompleteScreenState extends State<LessonCompleteScreen> with Single
       final clips = [
         widget.reward.stars == 3 ? 'p_three_stars' : 'p_great_job',
         if (widget.reward.sticker != null) 'p_lesson_done',
+        ?widget.reward.stickerWord,
         if (widget.reward.newWorld != null) 'p_new_world',
       ];
       for (var i = 0; i < widget.reward.stars; i++) {

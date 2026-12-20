@@ -41,6 +41,9 @@ jobs:
         run: python3 tools/audit/policy_check.py
 
   android:
+    # The Android build and emulator runs use most of the Actions minutes, so they run on main
+    # (and by hand), not on every pull request push.
+    if: github.event_name != 'pull_request'
     name: Android build
     needs: test
     runs-on: ubuntu-latest
@@ -93,6 +96,7 @@ jobs:
           retention-days: 30
 
   device-tests:
+    if: github.event_name != 'pull_request'
     name: Emulator integration tests
     needs: test
     runs-on: ubuntu-latest
