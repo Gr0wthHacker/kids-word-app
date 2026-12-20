@@ -46,11 +46,25 @@ class _BalloonPopState extends GameState<BalloonPopGame> with SingleTickerProvid
     super.initState();
     final count = widget.spec.younger ? 6 : 9;
     needed = widget.spec.younger ? 3 : 4;
-    final others = services.content.letterDistractors(target, 4, rng, pool: widget.spec.letterPool, allowLookAlikes: !widget.spec.younger);
+    final others = services.content.letterDistractors(
+      target,
+      4,
+      rng,
+      pool: widget.spec.letterPool,
+      allowLookAlikes: !widget.spec.younger,
+    );
     for (var i = 0; i < count; i++) {
       final l = i < needed ? target : others[i % others.length];
-      balloons.add(_Balloon(l, 0.08 + (i / count) * 0.84 + (rng.nextDouble() - 0.5) * 0.05, 0.6 + rng.nextDouble() * 0.7,
-          0.05 + rng.nextDouble() * 0.05, LarkColors.tiles[i % LarkColors.tiles.length], rng.nextDouble() * 6));
+      balloons.add(
+        _Balloon(
+          l,
+          0.08 + (i / count) * 0.84 + (rng.nextDouble() - 0.5) * 0.05,
+          0.2 + rng.nextDouble() * 0.9,
+          0.05 + rng.nextDouble() * 0.05,
+          LarkColors.tiles[i % LarkColors.tiles.length],
+          rng.nextDouble() * 6,
+        ),
+      );
     }
     balloons.shuffle(rng);
     ticker = createTicker(_tick)..start();
@@ -101,57 +115,63 @@ class _BalloonPopState extends GameState<BalloonPopGame> with SingleTickerProvid
         audio.voice(target.soundAudio);
       }
     } else {
-      audio.voice(b.letter.nameAudio);
       setState(() => wobbleKey++);
-      miss();
+      miss(said: b.letter.nameAudio);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, c) {
-      final size = (min(c.maxWidth, c.maxHeight) * 0.2).clamp(70.0, 130.0);
-      return Stack(children: [
-        Positioned(
-          top: 8,
-          left: 0,
-          right: 0,
-          child: Center(
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              SpeakerButton(onTap: onStepStart),
-              const SizedBox(width: 16),
-              for (var i = 0; i < needed; i++)
-                Icon(i < popped ? Icons.circle : Icons.circle_outlined, color: LarkColors.berry, size: 22),
-            ]),
-          ),
-        ),
-        for (final b in balloons)
-          if (!b.popped || b.popT < 0.35)
+    return LayoutBuilder(
+      builder: (context, c) {
+        final size = (min(c.maxWidth, c.maxHeight) * 0.2).clamp(70.0, 130.0);
+        return Stack(
+          children: [
             Positioned(
-              left: b.x * c.maxWidth - size / 2 + sin(time * 1.3 + b.phase) * 12,
-              top: b.y * c.maxHeight,
-              child: GestureDetector(
-                onTap: () => _tap(b),
-                child: Semantics(
-                  button: true,
-                  label: 'Balloon ${b.letter.upper}',
-                  child: Opacity(
-                    opacity: b.popped ? (1 - b.popT / 0.35).clamp(0, 1) : 1,
-                    child: Transform.scale(
-                      scale: b.popped ? 1 + b.popT * 2 : 1,
-                      child: _BalloonView(
-                        text: caseOf(b.letter.letter, widget.spec.upperFirst),
-                        color: b.color,
-                        size: size,
-                        glow: showHint && b.letter == target,
+              top: 8,
+              left: 0,
+              right: 0,
+              child: Center(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SpeakerButton(onTap: onStepStart),
+                    const SizedBox(width: 16),
+                    for (var i = 0; i < needed; i++)
+                      Icon(i < popped ? Icons.circle : Icons.circle_outlined, color: LarkColors.berry, size: 22),
+                  ],
+                ),
+              ),
+            ),
+            for (final b in balloons)
+              if (!b.popped || b.popT < 0.35)
+                Positioned(
+                  left: (b.x * c.maxWidth - size / 2 + sin(time * 1.3 + b.phase) * 12).clamp(0.0, max(0.0, c.maxWidth - size)),
+                  top: b.y * c.maxHeight,
+                  child: GestureDetector(
+                    onTap: () => _tap(b),
+                    child: Semantics(
+                      button: true,
+                      label: 'Balloon ${b.letter.upper}',
+                      child: Opacity(
+                        opacity: b.popped ? (1 - b.popT / 0.35).clamp(0, 1) : 1,
+                        child: Transform.scale(
+                          scale: b.popped ? 1 + b.popT * 2 : 1,
+                          child: _BalloonView(
+                            text: caseOf(b.letter.letter, widget.spec.upperFirst),
+                            color: b.color,
+                            size: size,
+                            glow: showHint && b.letter == target,
+                          ),
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ),
-      ]);
-    });
+          ],
+        );
+      },
+    );
   }
 }
 
@@ -166,21 +186,29 @@ class _BalloonView extends StatelessWidget {
     return SizedBox(
       width: size,
       height: size * 1.5,
-      child: Column(children: [
-        Container(
-          width: size,
-          height: size * 1.15,
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.all(Radius.elliptical(size / 2, size * 0.6)),
-            gradient: RadialGradient(center: const Alignment(-0.4, -0.5), colors: [Color.lerp(color, Colors.white, 0.45)!, color]),
-            boxShadow: [if (glow) BoxShadow(color: LarkColors.hint, blurRadius: 24, spreadRadius: 6)],
+      child: Column(
+        children: [
+          Container(
+            width: size,
+            height: size * 1.15,
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: BorderRadius.all(Radius.elliptical(size / 2, size * 0.6)),
+              gradient: RadialGradient(
+                center: const Alignment(-0.4, -0.5),
+                colors: [Color.lerp(color, Colors.white, 0.45)!, color],
+              ),
+              boxShadow: [if (glow) BoxShadow(color: LarkColors.hint, blurRadius: 24, spreadRadius: 6)],
+            ),
+            alignment: Alignment.center,
+            child: Text(
+              text,
+              style: TextStyle(fontFamily: LarkText.body, fontSize: size * 0.5, fontWeight: FontWeight.w700, color: Colors.white),
+            ),
           ),
-          alignment: Alignment.center,
-          child: Text(text, style: TextStyle(fontFamily: LarkText.body, fontSize: size * 0.5, fontWeight: FontWeight.w700, color: Colors.white)),
-        ),
-        Container(width: 2, height: size * 0.3, color: LarkColors.inkSoft.withValues(alpha: 0.5)),
-      ]),
+          Container(width: 2, height: size * 0.3, color: LarkColors.inkSoft.withValues(alpha: 0.5)),
+        ],
+      ),
     );
   }
 }
@@ -236,79 +264,91 @@ class _BigAndSmallState extends GameState<BigAndSmallGame> {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, c) {
-      final n = letters.length;
-      final size = min((c.maxWidth - 24.0 * (n + 1)) / n, c.maxHeight * 0.26).clamp(56.0, 140.0);
-      Widget tile(Letter l, {required bool upper, bool ghost = false}) => LetterTile(
-            upper ? l.upper : l.letter,
-            size: size,
-            dim: ghost,
-            color: LarkColors.tiles[l.alphabetIndex % LarkColors.tiles.length],
-          );
-      return Column(children: [
-        const SizedBox(height: 8),
-        SpeakerButton(onTap: onStepStart),
-        const Spacer(),
-        Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-          for (final l in letters)
-            DragTarget<Letter>(
-              onWillAcceptWithDetails: (_) => !matched.contains(l.letter),
-              onAcceptWithDetails: (d) => _match(d.data, l),
-              builder: (context, cand, rej) => GestureDetector(
-                onTap: () {
-                  if (selected != null) _match(letters.firstWhere((x) => x.letter == selected), l);
-                },
-                child: Container(
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: cand.isNotEmpty ? LarkColors.sun.withValues(alpha: 0.4) : Colors.transparent,
-                    borderRadius: BorderRadius.circular(24),
-                  ),
-                  child: Column(children: [
-                    tile(l, upper: true),
-                    const SizedBox(height: 6),
-                    matched.contains(l.letter)
-                        ? tile(l, upper: false)
-                        : Container(
-                            width: size,
-                            height: size,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(size * 0.24),
-                              border: Border.all(color: LarkColors.inkSoft.withValues(alpha: 0.4), width: 3),
-                            ),
-                          ),
-                  ]),
-                ),
-              ),
-            ),
-        ]),
-        const Spacer(),
-        Wobble(
-          trigger: wobbleKey,
-          child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-            for (final l in bottom)
-              matched.contains(l.letter)
-                  ? SizedBox(width: size, height: size)
-                  : Draggable<Letter>(
-                      data: l,
-                      feedback: Material(color: Colors.transparent, child: tile(l, upper: false)),
-                      childWhenDragging: tile(l, upper: false, ghost: true),
-                      child: GestureDetector(
-                        onTap: () {
-                          audio.sfx(Sfx.tap);
-                          setState(() => selected = l.letter);
-                        },
-                        child: Pulse(
-                          active: showHint && !matched.contains(l.letter) || selected == l.letter,
-                          child: Semantics(button: true, label: 'Little ${l.letter}', child: tile(l, upper: false)),
+    return LayoutBuilder(
+      builder: (context, c) {
+        final n = letters.length;
+        final size = min((c.maxWidth - 24.0 * (n + 1)) / n, c.maxHeight * 0.26).clamp(56.0, 140.0);
+        Widget tile(Letter l, {required bool upper, bool ghost = false}) => LetterTile(
+          upper ? l.upper : l.letter,
+          size: size,
+          dim: ghost,
+          color: LarkColors.tiles[l.alphabetIndex % LarkColors.tiles.length],
+        );
+        return Column(
+          children: [
+            const SizedBox(height: 8),
+            SpeakerButton(onTap: onStepStart),
+            const Spacer(),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                for (final l in letters)
+                  DragTarget<Letter>(
+                    onWillAcceptWithDetails: (_) => !matched.contains(l.letter),
+                    onAcceptWithDetails: (d) => _match(d.data, l),
+                    builder: (context, cand, rej) => GestureDetector(
+                      onTap: () {
+                        if (selected != null) _match(letters.firstWhere((x) => x.letter == selected), l);
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.all(6),
+                        decoration: BoxDecoration(
+                          color: cand.isNotEmpty ? LarkColors.sun.withValues(alpha: 0.4) : Colors.transparent,
+                          borderRadius: BorderRadius.circular(24),
+                        ),
+                        child: Column(
+                          children: [
+                            tile(l, upper: true),
+                            const SizedBox(height: 6),
+                            matched.contains(l.letter)
+                                ? tile(l, upper: false)
+                                : Container(
+                                    width: size,
+                                    height: size,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(size * 0.24),
+                                      border: Border.all(color: LarkColors.inkSoft.withValues(alpha: 0.4), width: 3),
+                                    ),
+                                  ),
+                          ],
                         ),
                       ),
                     ),
-          ]),
-        ),
-        const Spacer(),
-      ]);
-    });
+                  ),
+              ],
+            ),
+            const Spacer(),
+            Wobble(
+              trigger: wobbleKey,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  for (final l in bottom)
+                    matched.contains(l.letter)
+                        ? SizedBox(width: size, height: size)
+                        : Draggable<Letter>(
+                            data: l,
+                            feedback: Material(color: Colors.transparent, child: tile(l, upper: false)),
+                            childWhenDragging: tile(l, upper: false, ghost: true),
+                            child: GestureDetector(
+                              onTap: () {
+                                audio.sfx(Sfx.tap);
+                                setState(() => selected = l.letter);
+                              },
+                              child: Pulse(
+                                active: showHint && !matched.contains(l.letter) || selected == l.letter,
+                                child: Semantics(button: true, label: 'Little ${l.letter}', child: tile(l, upper: false)),
+                              ),
+                            ),
+                          ),
+                ],
+              ),
+            ),
+            const Spacer(),
+          ],
+        );
+      },
+    );
   }
 }
 
@@ -368,42 +408,53 @@ class _AbcPathState extends GameState<AbcPathGame> {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, c) {
-      final size = (min(c.maxWidth, c.maxHeight) * 0.17).clamp(56.0, 110.0);
-      Offset at(int i) => Offset(spots[i].dx * c.maxWidth, spots[i].dy * c.maxHeight);
-      return Stack(children: [
-        Positioned.fill(child: CustomPaint(painter: _PathPainter([for (var i = 0; i < next; i++) at(i)]))),
-        Positioned(top: 8, left: 0, right: 0, child: Center(child: SpeakerButton(onTap: onStepStart))),
-        if (next == seq.length)
-          Center(child: Picture(reward.emoji!, size: min(c.maxWidth, c.maxHeight) * 0.5, label: reward.word)),
-        for (var i = 0; i < seq.length; i++)
-          Positioned(
-            left: at(i).dx - size / 2,
-            top: at(i).dy - size / 2,
-            child: Wobble(
-              trigger: i == next ? wobbleKey : 0,
-              child: GestureDetector(
-                onTap: () => _tap(i),
-                child: Pulse(
-                  active: showHint && i == next,
-                  child: Semantics(
-                    button: true,
-                    label: 'Letter ${seq[i].upper}',
-                    child: Opacity(
-                      opacity: next == seq.length ? 0.35 : 1,
-                      child: LetterTile(
-                        caseOf(seq[i].letter, widget.spec.upperFirst),
-                        size: size,
-                        color: i < next ? LarkColors.good : LarkColors.tiles[i % LarkColors.tiles.length],
+    return LayoutBuilder(
+      builder: (context, c) {
+        final size = (min(c.maxWidth, c.maxHeight) * 0.17).clamp(56.0, 110.0);
+        Offset at(int i) => Offset(spots[i].dx * c.maxWidth, spots[i].dy * c.maxHeight);
+        return Stack(
+          children: [
+            Positioned.fill(child: CustomPaint(painter: _PathPainter([for (var i = 0; i < next; i++) at(i)]))),
+            Positioned(
+              top: 8,
+              left: 0,
+              right: 0,
+              child: Center(child: SpeakerButton(onTap: onStepStart)),
+            ),
+            if (next == seq.length)
+              Center(
+                child: Picture(reward.emoji!, size: min(c.maxWidth, c.maxHeight) * 0.5, label: reward.word),
+              ),
+            for (var i = 0; i < seq.length; i++)
+              Positioned(
+                left: at(i).dx - size / 2,
+                top: at(i).dy - size / 2,
+                child: Wobble(
+                  trigger: i == next ? wobbleKey : 0,
+                  child: GestureDetector(
+                    onTap: () => _tap(i),
+                    child: Pulse(
+                      active: showHint && i == next,
+                      child: Semantics(
+                        button: true,
+                        label: 'Letter ${seq[i].upper}',
+                        child: Opacity(
+                          opacity: next == seq.length ? 0.35 : 1,
+                          child: LetterTile(
+                            caseOf(seq[i].letter, widget.spec.upperFirst),
+                            size: size,
+                            color: i < next ? LarkColors.good : LarkColors.tiles[i % LarkColors.tiles.length],
+                          ),
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ),
-      ]);
-    });
+          ],
+        );
+      },
+    );
   }
 }
 

@@ -1187,10 +1187,6 @@
 "text": "my",
 "kind": "word"
 },
-"w_nag": {
-"text": "nag",
-"kind": "word"
-},
 "w_nap": {
 "text": "nap",
 "kind": "word"
@@ -1395,10 +1391,6 @@
 "text": "win",
 "kind": "word"
 },
-"w_wiz": {
-"text": "wiz",
-"kind": "word"
-},
 "w_yak": {
 "text": "yak",
 "kind": "word"
@@ -1593,10 +1585,6 @@
 },
 "w_jug": {
 "text": "jug",
-"kind": "word"
-},
-"w_keg": {
-"text": "keg",
 "kind": "word"
 },
 "w_led": {
@@ -2103,10 +2091,6 @@
 "text": "much",
 "kind": "word"
 },
-"w_muck": {
-"text": "muck",
-"kind": "word"
-},
 "w_must": {
 "text": "must",
 "kind": "word"
@@ -2503,10 +2487,6 @@
 "text": "brag",
 "kind": "word"
 },
-"w_brat": {
-"text": "brat",
-"kind": "word"
-},
 "w_bread": {
 "text": "bread",
 "kind": "word"
@@ -2595,10 +2575,6 @@
 "text": "club",
 "kind": "word"
 },
-"w_clung": {
-"text": "clung",
-"kind": "word"
-},
 "w_coat": {
 "text": "coat",
 "kind": "word"
@@ -2639,10 +2615,6 @@
 "text": "cross",
 "kind": "word"
 },
-"w_crush": {
-"text": "crush",
-"kind": "word"
-},
 "w_crust": {
 "text": "crust",
 "kind": "word"
@@ -2653,10 +2625,6 @@
 },
 "w_door": {
 "text": "door",
-"kind": "word"
-},
-"w_drab": {
-"text": "drab",
 "kind": "word"
 },
 "w_drag": {
@@ -2677,10 +2645,6 @@
 },
 "w_drop": {
 "text": "drop",
-"kind": "word"
-},
-"w_drug": {
-"text": "drug",
 "kind": "word"
 },
 "w_drum": {
@@ -2943,10 +2907,6 @@
 "text": "press",
 "kind": "word"
 },
-"w_prim": {
-"text": "prim",
-"kind": "word"
-},
 "w_print": {
 "text": "print",
 "kind": "word"
@@ -2977,10 +2937,6 @@
 },
 "w_scan": {
 "text": "scan",
-"kind": "word"
-},
-"w_scat": {
-"text": "scat",
 "kind": "word"
 },
 "w_school": {
@@ -3095,16 +3051,8 @@
 "text": "snip",
 "kind": "word"
 },
-"w_snob": {
-"text": "snob",
-"kind": "word"
-},
 "w_snow": {
 "text": "snow",
-"kind": "word"
-},
-"w_snub": {
-"text": "snub",
 "kind": "word"
 },
 "w_snug": {
@@ -3113,10 +3061,6 @@
 },
 "w_spat": {
 "text": "spat",
-"kind": "word"
-},
-"w_sped": {
-"text": "sped",
 "kind": "word"
 },
 "w_spell": {
@@ -3253,10 +3197,6 @@
 },
 "w_thrill": {
 "text": "thrill",
-"kind": "word"
-},
-"w_throb": {
-"text": "throb",
 "kind": "word"
 },
 "w_time": {
@@ -3751,14 +3691,6 @@
 "text": "grounds",
 "kind": "word"
 },
-"w_gums": {
-"text": "gums",
-"kind": "word"
-},
-"w_hams": {
-"text": "hams",
-"kind": "word"
-},
 "w_hands": {
 "text": "hands",
 "kind": "word"
@@ -3951,10 +3883,6 @@
 "text": "mist",
 "kind": "word"
 },
-"w_moneys": {
-"text": "moneys",
-"kind": "word"
-},
 "w_mothers": {
 "text": "mothers",
 "kind": "word"
@@ -4011,10 +3939,6 @@
 "text": "pans",
 "kind": "word"
 },
-"w_pant": {
-"text": "pant",
-"kind": "word"
-},
 "w_papers": {
 "text": "papers",
 "kind": "word"
@@ -4045,10 +3969,6 @@
 },
 "w_pink": {
 "text": "pink",
-"kind": "word"
-},
-"w_pinks": {
-"text": "pinks",
 "kind": "word"
 },
 "w_pins": {
@@ -4219,10 +4139,6 @@
 "text": "silk",
 "kind": "word"
 },
-"w_silks": {
-"text": "silks",
-"kind": "word"
-},
 "w_sink": {
 "text": "sink",
 "kind": "word"
@@ -4235,10 +4151,6 @@
 "text": "sisters",
 "kind": "word"
 },
-"w_sixes": {
-"text": "sixes",
-"kind": "word"
-},
 "w_skips": {
 "text": "skips",
 "kind": "word"
@@ -4249,10 +4161,6 @@
 },
 "w_snacks": {
 "text": "snacks",
-"kind": "word"
-},
-"w_snows": {
-"text": "snows",
 "kind": "word"
 },
 "w_socks": {
@@ -4345,10 +4253,6 @@
 },
 "w_thinks": {
 "text": "thinks",
-"kind": "word"
-},
-"w_threes": {
-"text": "threes",
 "kind": "word"
 },
 "w_tops": {
@@ -4623,10 +4527,6 @@
 "text": "five",
 "kind": "word"
 },
-"w_fives": {
-"text": "fives",
-"kind": "word"
-},
 "w_flake": {
 "text": "flake",
 "kind": "word"
@@ -4649,10 +4549,6 @@
 },
 "w_froze": {
 "text": "froze",
-"kind": "word"
-},
-"w_fume": {
-"text": "fume",
 "kind": "word"
 },
 "w_gate": {
@@ -4685,10 +4581,6 @@
 },
 "w_graze": {
 "text": "graze",
-"kind": "word"
-},
-"w_gripe": {
-"text": "gripe",
 "kind": "word"
 },
 "w_grove": {
@@ -4815,10 +4707,6 @@
 "text": "mole",
 "kind": "word"
 },
-"w_moles": {
-"text": "moles",
-"kind": "word"
-},
 "w_mule": {
 "text": "mule",
 "kind": "word"
@@ -4837,10 +4725,6 @@
 },
 "w_nine": {
 "text": "nine",
-"kind": "word"
-},
-"w_nines": {
-"text": "nines",
 "kind": "word"
 },
 "w_nose": {
@@ -5395,10 +5279,6 @@
 "text": "clay",
 "kind": "word"
 },
-"w_clays": {
-"text": "clays",
-"kind": "word"
-},
 "w_clean": {
 "text": "clean",
 "kind": "word"
@@ -5425,10 +5305,6 @@
 },
 "w_cream": {
 "text": "cream",
-"kind": "word"
-},
-"w_creams": {
-"text": "creams",
 "kind": "word"
 },
 "w_creek": {
@@ -5547,10 +5423,6 @@
 "text": "found",
 "kind": "word"
 },
-"w_frail": {
-"text": "frail",
-"kind": "word"
-},
 "w_free": {
 "text": "free",
 "kind": "word"
@@ -5599,10 +5471,6 @@
 "text": "gray",
 "kind": "word"
 },
-"w_grays": {
-"text": "grays",
-"kind": "word"
-},
 "w_grease": {
 "text": "grease",
 "kind": "word"
@@ -5633,10 +5501,6 @@
 },
 "w_hay": {
 "text": "hay",
-"kind": "word"
-},
-"w_hays": {
-"text": "hays",
 "kind": "word"
 },
 "w_hear": {
@@ -6051,10 +5915,6 @@
 "text": "soaps",
 "kind": "word"
 },
-"w_sown": {
-"text": "sown",
-"kind": "word"
-},
 "w_speak": {
 "text": "speak",
 "kind": "word"
@@ -6139,10 +5999,6 @@
 "text": "team",
 "kind": "word"
 },
-"w_teas": {
-"text": "teas",
-"kind": "word"
-},
 "w_teeth": {
 "text": "teeth",
 "kind": "word"
@@ -6177,10 +6033,6 @@
 },
 "w_toast": {
 "text": "toast",
-"kind": "word"
-},
-"w_toasts": {
-"text": "toasts",
 "kind": "word"
 },
 "w_tow": {
@@ -6495,16 +6347,8 @@
 "text": "jars",
 "kind": "word"
 },
-"w_jerk": {
-"text": "jerk",
-"kind": "word"
-},
 "w_lark": {
 "text": "lark",
-"kind": "word"
-},
-"w_lurk": {
-"text": "lurk",
 "kind": "word"
 },
 "w_march": {
@@ -6573,10 +6417,6 @@
 },
 "w_scarf": {
 "text": "scarf",
-"kind": "word"
-},
-"w_scorn": {
-"text": "scorn",
 "kind": "word"
 },
 "w_serve": {
@@ -6815,10 +6655,6 @@
 "text": "books",
 "kind": "word"
 },
-"w_boos": {
-"text": "boos",
-"kind": "word"
-},
 "w_boost": {
 "text": "boost",
 "kind": "word"
@@ -6951,10 +6787,6 @@
 "text": "cowboy",
 "kind": "word"
 },
-"w_cowl": {
-"text": "cowl",
-"kind": "word"
-},
 "w_crawl": {
 "text": "crawl",
 "kind": "word"
@@ -6985,10 +6817,6 @@
 },
 "w_dawn": {
 "text": "dawn",
-"kind": "word"
-},
-"w_dawns": {
-"text": "dawns",
 "kind": "word"
 },
 "w_digging": {
@@ -7407,10 +7235,6 @@
 "text": "proud",
 "kind": "word"
 },
-"w_prowl": {
-"text": "prowl",
-"kind": "word"
-},
 "w_raw": {
 "text": "raw",
 "kind": "word"
@@ -7467,10 +7291,6 @@
 "text": "sauce",
 "kind": "word"
 },
-"w_sauces": {
-"text": "sauces",
-"kind": "word"
-},
 "w_scoop": {
 "text": "scoop",
 "kind": "word"
@@ -7481,10 +7301,6 @@
 },
 "w_seven": {
 "text": "seven",
-"kind": "word"
-},
-"w_sevens": {
-"text": "sevens",
 "kind": "word"
 },
 "w_shall": {
@@ -7641,10 +7457,6 @@
 },
 "w_together": {
 "text": "together",
-"kind": "word"
-},
-"w_toil": {
-"text": "toil",
 "kind": "word"
 },
 "w_took": {

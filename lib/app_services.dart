@@ -17,9 +17,9 @@ class AppServices {
     required this.audio,
     DateTime Function()? clock,
     Random Function()? randomFactory,
-  })  : curriculum = Curriculum(content),
-        clock = clock ?? DateTime.now,
-        _randomFactory = randomFactory ?? Random.new {
+  }) : curriculum = Curriculum(content),
+       clock = clock ?? DateTime.now,
+       _randomFactory = randomFactory ?? Random.new {
     builder = LessonBuilder(content: content, curriculum: curriculum);
     progress = Progress(curriculum, content);
   }

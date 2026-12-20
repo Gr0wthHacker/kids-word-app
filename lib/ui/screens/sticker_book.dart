@@ -36,7 +36,10 @@ class _StickerBookScreenState extends State<StickerBookScreen> {
     for (final x in p.placed) {
       placedCounts[x.emoji] = (placedCounts[x.emoji] ?? 0) + 1;
     }
-    return [for (final e in p.stickers) if ((placedCounts[e] ?? 0) == 0) e];
+    return [
+      for (final e in p.stickers)
+        if ((placedCounts[e] ?? 0) == 0) e,
+    ];
   }
 
   void _drop(String emoji, Offset global, {PlacedSticker? moving}) {
@@ -62,107 +65,130 @@ class _StickerBookScreenState extends State<StickerBookScreen> {
     final onPage = p.placed.where((x) => x.page == page).toList();
     return Scaffold(
       body: SafeArea(
-        child: Column(children: [
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: Row(children: [
-              IconButton.filled(
-                key: const Key('stickers-back'),
-                tooltip: 'Back',
-                iconSize: 30,
-                style: IconButton.styleFrom(backgroundColor: LarkColors.inkSoft, minimumSize: const Size(56, 56)),
-                onPressed: () => Navigator.of(context).pop(),
-                icon: const Icon(Icons.arrow_back_rounded),
-              ),
-              const Spacer(),
-              for (var i = 0; i < kStickerPages.length; i++)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 3),
-                  child: GestureDetector(
-                    onTap: () {
-                      s.audio.sfx(Sfx.page);
-                      setState(() => page = i);
-                    },
-                    child: Semantics(
-                      button: true,
-                      selected: i == page,
-                      label: 'Page ${i + 1}',
-                      child: Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: i == page ? LarkColors.sunDeep : Colors.white, width: 4)),
-                        clipBehavior: Clip.antiAlias,
-                        child: SceneBackground(theme: kStickerPages[i]),
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: Row(
+                children: [
+                  IconButton.filled(
+                    key: const Key('stickers-back'),
+                    tooltip: 'Back',
+                    iconSize: 30,
+                    style: IconButton.styleFrom(backgroundColor: LarkColors.inkSoft, minimumSize: const Size(56, 56)),
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: const Icon(Icons.arrow_back_rounded),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          for (var i = 0; i < kStickerPages.length; i++)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 3),
+                              child: GestureDetector(
+                                onTap: () {
+                                  s.audio.sfx(Sfx.page);
+                                  setState(() => page = i);
+                                },
+                                child: Semantics(
+                                  button: true,
+                                  selected: i == page,
+                                  label: 'Page ${i + 1}',
+                                  child: Container(
+                                    width: 40,
+                                    height: 40,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      border: Border.all(color: i == page ? LarkColors.sunDeep : Colors.white, width: 4),
+                                    ),
+                                    clipBehavior: Clip.antiAlias,
+                                    child: SceneBackground(theme: kStickerPages[i]),
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
                       ),
                     ),
                   ),
-                ),
-              const Spacer(),
-            ]),
-          ),
-          Expanded(
-            child: DragTarget<Object>(
-              onAcceptWithDetails: (d) {
-                final data = d.data;
-                if (data is String) _drop(data, d.offset + const Offset(40, 40));
-                if (data is PlacedSticker) _drop(data.emoji, d.offset + const Offset(40, 40), moving: data);
-              },
-              builder: (context, cand, rej) => Container(
-                key: sceneKey,
-                margin: const EdgeInsets.symmetric(horizontal: 12),
-                clipBehavior: Clip.antiAlias,
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(28)),
-                child: LayoutBuilder(builder: (context, c) {
-                  return Stack(children: [
-                    Positioned.fill(child: SceneBackground(theme: kStickerPages[page])),
-                    for (final x in onPage)
-                      Positioned(
-                        left: x.x * c.maxWidth - 40,
-                        top: x.y * c.maxHeight - 40,
-                        child: Draggable<Object>(
-                          data: x,
-                          feedback: Picture(x.emoji, size: 80),
-                          childWhenDragging: const SizedBox(width: 80, height: 80),
-                          child: Picture(x.emoji, size: 80),
-                        ),
-                      ),
-                  ]);
-                }),
+                ],
               ),
             ),
-          ),
-          DragTarget<Object>(
-            onWillAcceptWithDetails: (d) => d.data is PlacedSticker,
-            onAcceptWithDetails: (d) {
-              setState(() => p.placed.remove(d.data));
-              s.audio.sfx(Sfx.pop);
-              s.store.save();
-            },
-            builder: (context, cand, rej) => Container(
-              height: 112,
-              margin: const EdgeInsets.all(10),
-              decoration: BoxDecoration(color: cand.isNotEmpty ? LarkColors.hint : Colors.white, borderRadius: BorderRadius.circular(24)),
-              child: trayStickers.isEmpty
-                  ? const Center(child: Icon(Icons.auto_awesome_rounded, size: 44, color: LarkColors.inkSoft))
-                  : ListView(
-                      scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsets.all(12),
-                      children: [
-                        for (final e in trayStickers)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 6),
-                            child: Draggable<Object>(
-                              data: e,
-                              feedback: Picture(e, size: 80),
-                              childWhenDragging: Opacity(opacity: 0.3, child: Picture(e, size: 76)),
-                              child: Picture(e, size: 76),
+            Expanded(
+              child: DragTarget<Object>(
+                onAcceptWithDetails: (d) {
+                  final data = d.data;
+                  if (data is String) _drop(data, d.offset + const Offset(40, 40));
+                  if (data is PlacedSticker) _drop(data.emoji, d.offset + const Offset(40, 40), moving: data);
+                },
+                builder: (context, cand, rej) => Container(
+                  key: sceneKey,
+                  margin: const EdgeInsets.symmetric(horizontal: 12),
+                  clipBehavior: Clip.antiAlias,
+                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(28)),
+                  child: LayoutBuilder(
+                    builder: (context, c) {
+                      return Stack(
+                        children: [
+                          Positioned.fill(child: SceneBackground(theme: kStickerPages[page])),
+                          for (final x in onPage)
+                            Positioned(
+                              left: x.x * c.maxWidth - 40,
+                              top: x.y * c.maxHeight - 40,
+                              child: Draggable<Object>(
+                                data: x,
+                                feedback: Picture(x.emoji, size: 80),
+                                childWhenDragging: const SizedBox(width: 80, height: 80),
+                                child: Picture(x.emoji, size: 80),
+                              ),
                             ),
-                          ),
-                      ],
-                    ),
+                        ],
+                      );
+                    },
+                  ),
+                ),
+              ),
             ),
-          ),
-        ]),
+            DragTarget<Object>(
+              onWillAcceptWithDetails: (d) => d.data is PlacedSticker,
+              onAcceptWithDetails: (d) {
+                setState(() => p.placed.remove(d.data));
+                s.audio.sfx(Sfx.pop);
+                s.store.save();
+              },
+              builder: (context, cand, rej) => Container(
+                height: 112,
+                margin: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: cand.isNotEmpty ? LarkColors.hint : Colors.white,
+                  borderRadius: BorderRadius.circular(24),
+                ),
+                child: trayStickers.isEmpty
+                    ? const Center(child: Icon(Icons.auto_awesome_rounded, size: 44, color: LarkColors.inkSoft))
+                    : ListView(
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.all(12),
+                        children: [
+                          for (final e in trayStickers)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 6),
+                              child: Draggable<Object>(
+                                data: e,
+                                feedback: Picture(e, size: 80),
+                                childWhenDragging: Opacity(opacity: 0.3, child: Picture(e, size: 76)),
+                                child: Picture(e, size: 76),
+                              ),
+                            ),
+                        ],
+                      ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

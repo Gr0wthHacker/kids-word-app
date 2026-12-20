@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,8 +11,20 @@ import 'data/profile_store.dart';
 import 'ui/screens/home.dart';
 import 'ui/theme.dart';
 
+/// Adds the licenses of bundled art, voice and fonts to the app's license page.
+void registerAssetLicenses() {
+  LicenseRegistry.addLicense(() async* {
+    final apache = await rootBundle.loadString('assets/licenses/Apache-2.0.txt');
+    yield LicenseEntryWithLineBreaks(['Noto Emoji (pictures)'], 'Copyright Google LLC.\n\n$apache');
+    yield LicenseEntryWithLineBreaks(['Kokoro-82M (voice)'], 'Voice clips generated with the Kokoro-82M model by hexgrad.\n\n$apache');
+    yield LicenseEntryWithLineBreaks(['Andika (font)'], await rootBundle.loadString('assets/licenses/OFL-Andika.txt'));
+    yield LicenseEntryWithLineBreaks(['Baloo 2 (font)'], await rootBundle.loadString('assets/licenses/OFL-Baloo2.txt'));
+  });
+}
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerAssetLicenses();
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   final content = await ContentRepository.load(rootBundle);
   final store = ProfileStore(await PrefsStore.open());

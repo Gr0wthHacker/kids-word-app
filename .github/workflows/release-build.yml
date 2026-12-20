@@ -1,0 +1,43 @@
+name: Release build
+
+# Builds the unsigned release app bundle and APK and attaches them to a draft GitHub release.
+# Signing happens afterwards with the upload key, which never goes to GitHub.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Draft release tag (for example v1.0.0-build1)
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.3"
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build appbundle --release
+      - run: flutter build apk --release
+      - name: Attach to a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/app/outputs/bundle/release/app-release.aab letterlark-unsigned.aab
+          cp build/app/outputs/flutter-apk/app-release.apk letterlark-unsigned.apk
+          sha256sum letterlark-unsigned.* | tee SHA256SUMS.txt
+          gh release create "${{ inputs.tag }}" --draft --target "${{ github.sha }}" \
+            --title "Letterlark ${{ inputs.tag }} (unsigned build)" \
+            --notes "Unsigned build from ${{ github.sha }}. Sign with the upload key before uploading to Google Play." \
+            letterlark-unsigned.aab letterlark-unsigned.apk SHA256SUMS.txt

@@ -53,3 +53,4 @@ __pycache__/
 *.jks
 *.keystore
 key.properties
+test/store/out/

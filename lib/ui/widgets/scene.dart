@@ -36,19 +36,37 @@ class ScenePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size s) {
     final sky = skies[theme] ?? skies['meadow']!;
-    canvas.drawRect(Offset.zero & s, Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: sky).createShader(Offset.zero & s));
+    canvas.drawRect(
+      Offset.zero & s,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: sky,
+        ).createShader(Offset.zero & s),
+    );
     final r = math.Random(theme.hashCode);
     switch (theme) {
       case 'space':
         for (var i = 0; i < 80; i++) {
-          canvas.drawCircle(Offset(r.nextDouble() * s.width, r.nextDouble() * s.height), r.nextDouble() * 2 + 0.5, Paint()..color = Colors.white.withValues(alpha: 0.5 + r.nextDouble() * 0.5));
+          canvas.drawCircle(
+            Offset(r.nextDouble() * s.width, r.nextDouble() * s.height),
+            r.nextDouble() * 2 + 0.5,
+            Paint()..color = Colors.white.withValues(alpha: 0.5 + r.nextDouble() * 0.5),
+          );
         }
         canvas.drawCircle(Offset(s.width * 0.8, s.height * 0.2), s.shortestSide * 0.1, Paint()..color = const Color(0xFFFFD36B));
         _hill(canvas, s, 0.9, const Color(0xFF8E8AB8), 0.06);
       case 'ocean':
         for (var i = 0; i < 25; i++) {
-          canvas.drawCircle(Offset(r.nextDouble() * s.width, r.nextDouble() * s.height), r.nextDouble() * 6 + 2,
-              Paint()..color = Colors.white.withValues(alpha: 0.25)..style = PaintingStyle.stroke..strokeWidth = 2);
+          canvas.drawCircle(
+            Offset(r.nextDouble() * s.width, r.nextDouble() * s.height),
+            r.nextDouble() * 6 + 2,
+            Paint()
+              ..color = Colors.white.withValues(alpha: 0.25)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 2,
+          );
         }
         _hill(canvas, s, 0.88, const Color(0xFFF3D9A4), 0.05);
         _seaweed(canvas, s, r);
@@ -62,20 +80,31 @@ class ScenePainter extends CustomPainter {
         _clouds(canvas, s, r);
         _hill(canvas, s, 0.7, const Color(0xFFF4F8FF), 0.06);
         for (var i = 0; i < 60; i++) {
-          canvas.drawCircle(Offset(r.nextDouble() * s.width, r.nextDouble() * s.height * 0.8), r.nextDouble() * 3 + 1, Paint()..color = Colors.white);
+          canvas.drawCircle(
+            Offset(r.nextDouble() * s.width, r.nextDouble() * s.height * 0.8),
+            r.nextDouble() * 3 + 1,
+            Paint()..color = Colors.white,
+          );
         }
       case 'city':
         _sun(canvas, s);
         for (var i = 0; i < 9; i++) {
           final w = s.width / 9;
           final h = s.height * (0.25 + r.nextDouble() * 0.3);
-          canvas.drawRect(Rect.fromLTWH(i * w, s.height * 0.85 - h, w - 6, h), Paint()..color = [const Color(0xFF9FB8D6), const Color(0xFFB9C9E2), const Color(0xFF8AA6C8)][i % 3]);
+          canvas.drawRect(
+            Rect.fromLTWH(i * w, s.height * 0.85 - h, w - 6, h),
+            Paint()..color = [const Color(0xFF9FB8D6), const Color(0xFFB9C9E2), const Color(0xFF8AA6C8)][i % 3],
+          );
         }
         canvas.drawRect(Rect.fromLTWH(0, s.height * 0.85, s.width, s.height * 0.15), Paint()..color = const Color(0xFF8E9AA8));
       case 'party':
         for (var i = 0; i < 40; i++) {
-          canvas.drawCircle(Offset(r.nextDouble() * s.width, r.nextDouble() * s.height), r.nextDouble() * 5 + 2,
-              Paint()..color = [const Color(0xFFFF8FB1), const Color(0xFFFFC93C), const Color(0xFF6CC4FF)][i % 3].withValues(alpha: 0.5));
+          canvas.drawCircle(
+            Offset(r.nextDouble() * s.width, r.nextDouble() * s.height),
+            r.nextDouble() * 5 + 2,
+            Paint()
+              ..color = [const Color(0xFFFF8FB1), const Color(0xFFFFC93C), const Color(0xFF6CC4FF)][i % 3].withValues(alpha: 0.5),
+          );
         }
         _hill(canvas, s, 0.85, const Color(0xFFFFB1C8), 0.03);
       default:
@@ -88,7 +117,8 @@ class ScenePainter extends CustomPainter {
     }
   }
 
-  void _sun(Canvas c, Size s) => c.drawCircle(Offset(s.width * 0.85, s.height * 0.12), s.shortestSide * 0.08, Paint()..color = const Color(0xFFFFD84D));
+  void _sun(Canvas c, Size s) =>
+      c.drawCircle(Offset(s.width * 0.85, s.height * 0.12), s.shortestSide * 0.08, Paint()..color = const Color(0xFFFFD84D));
 
   void _clouds(Canvas c, Size s, math.Random r) {
     final p = Paint()..color = Colors.white.withValues(alpha: 0.9);
@@ -118,7 +148,10 @@ class ScenePainter extends CustomPainter {
       final x = s.width * (0.05 + i * 0.18 + r.nextDouble() * 0.05);
       final y = s.height * (0.72 + r.nextDouble() * 0.06);
       final k = s.shortestSide * (0.06 + r.nextDouble() * 0.03);
-      c.drawRect(Rect.fromCenter(center: Offset(x, y), width: k * 0.3, height: k * 1.4), Paint()..color = const Color(0xFF8B5E3C));
+      c.drawRect(
+        Rect.fromCenter(center: Offset(x, y), width: k * 0.3, height: k * 1.4),
+        Paint()..color = const Color(0xFF8B5E3C),
+      );
       c.drawCircle(Offset(x, y - k), k, Paint()..color = const Color(0xFF3E9B5B));
     }
   }

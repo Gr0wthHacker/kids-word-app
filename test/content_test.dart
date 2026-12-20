@@ -35,7 +35,13 @@ void main() {
       expect(File('assets/audio/voice/${l.nameAudio}.ogg').existsSync(), isTrue);
       expect(File('assets/audio/voice/${l.soundAudio}.ogg').existsSync(), isTrue);
       expect(l.keywordEmoji, isNotNull);
-      if (l.letter != 'x') expect(c.word(l.keyword)?.firstSound, anyOf(l.sound, l.sound.split('-').first), reason: 'keyword ${l.keyword} for ${l.letter}');
+      if (l.letter != 'x') {
+        expect(
+          c.word(l.keyword)?.firstSound,
+          anyOf(l.sound, l.sound.split('-').first),
+          reason: 'keyword ${l.keyword} for ${l.letter}',
+        );
+      }
     }
     for (final s in c.sentences) {
       expect(File('assets/audio/voice/${s.audio}.ogg').existsSync(), isTrue, reason: s.text);

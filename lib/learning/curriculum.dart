@@ -61,8 +61,22 @@ class Lesson {
 }
 
 const List<List<String>> _letterGroups = [
-  ['s', 'a', 't'], ['p', 'i', 'n'], ['*'], ['m', 'd'], ['g', 'o'], ['c', 'k'], ['*'], ['e', 'u'], ['r', 'h'],
-  ['b', 'f'], ['*'], ['l', 'j'], ['v', 'w'], ['x', 'y'], ['z', 'q'], ['*'],
+  ['s', 'a', 't'],
+  ['p', 'i', 'n'],
+  ['*'],
+  ['m', 'd'],
+  ['g', 'o'],
+  ['c', 'k'],
+  ['*'],
+  ['e', 'u'],
+  ['r', 'h'],
+  ['b', 'f'],
+  ['*'],
+  ['l', 'j'],
+  ['v', 'w'],
+  ['x', 'y'],
+  ['z', 'q'],
+  ['*'],
 ];
 
 /// Pattern order within each stage.
@@ -80,7 +94,12 @@ const Map<int, List<String>> kStagePatterns = {
 };
 
 const Map<String, String> kSightForStage = {
-  'pre_primer': '3', 'primer': '5', 'nouns': '6', 'first': '7', 'second': '9', 'third': '11',
+  'pre_primer': '3',
+  'primer': '5',
+  'nouns': '6',
+  'first': '7',
+  'second': '9',
+  'third': '11',
 };
 
 /// Builds the full ordered curriculum from content. Deterministic for a given content set.
@@ -105,20 +124,30 @@ class Curriculum {
     return null;
   }
 
-  void _add(LessonKind kind, int stage, String id, String title,
-      {List<Letter> letters = const [], List<Word> words = const [], List<Sentence> sentences = const [], String? pattern}) {
-    lessons.add(Lesson(
-      id: id,
-      index: lessons.length,
-      world: worldForStage(stage).index,
-      stage: stage,
-      kind: kind,
-      title: title,
-      letters: letters,
-      words: words,
-      sentences: sentences,
-      pattern: pattern,
-    ));
+  void _add(
+    LessonKind kind,
+    int stage,
+    String id,
+    String title, {
+    List<Letter> letters = const [],
+    List<Word> words = const [],
+    List<Sentence> sentences = const [],
+    String? pattern,
+  }) {
+    lessons.add(
+      Lesson(
+        id: id,
+        index: lessons.length,
+        world: worldForStage(stage).index,
+        stage: stage,
+        kind: kind,
+        title: title,
+        letters: letters,
+        words: words,
+        sentences: sentences,
+        pattern: pattern,
+      ),
+    );
   }
 
   void _build() {

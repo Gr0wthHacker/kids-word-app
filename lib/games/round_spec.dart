@@ -43,12 +43,9 @@ class RoundSpec {
   int get choices => younger ? 3 : 4;
 
   /// Item ids this round covers.
-  List<String> get itemIds => [
-        for (final l in letters) l.id,
-        for (final w in words) w.id,
-        for (final s in sentences) s.id,
-      ];
+  List<String> get itemIds => [for (final l in letters) l.id, for (final w in words) w.id, for (final s in sentences) s.id];
 
   @override
-  String toString() => 'RoundSpec(${type.name}, L=${letters.map((l) => l.letter)}, W=${words.map((w) => w.word)}, S=${sentences.length})';
+  String toString() =>
+      'RoundSpec(${type.name}, L=${letters.map((l) => l.letter)}, W=${words.map((w) => w.word)}, S=${sentences.length})';
 }

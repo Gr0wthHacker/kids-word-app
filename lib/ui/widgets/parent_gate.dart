@@ -77,50 +77,79 @@ class ParentGateState extends State<ParentGate> {
     return Dialog(
       backgroundColor: LarkColors.paper,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(22),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 380),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Row(children: [
-              const Icon(Icons.lock_rounded, color: LarkColors.inkSoft),
-              const SizedBox(width: 8),
-              Text('For grown-ups', style: Theme.of(context).textTheme.titleLarge),
-              const Spacer(),
-              IconButton(tooltip: 'Close', onPressed: () => Navigator.of(context).pop(false), icon: const Icon(Icons.close_rounded)),
-            ]),
-            const SizedBox(height: 8),
-            if (locked)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 24),
-                child: Text('Too many tries. Please wait 30 seconds.', textAlign: TextAlign.center, style: TextStyle(fontSize: 18)),
-              )
-            else ...[
-              Text(instruction, key: const Key('gate-instruction'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
-              const SizedBox(height: 8),
-              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                for (var i = 0; i < 3; i++)
-                  Padding(padding: const EdgeInsets.all(4), child: Icon(i < entered.length ? Icons.circle : Icons.circle_outlined, size: 14, color: LarkColors.inkSoft)),
-              ]),
-              const SizedBox(height: 8),
-              GridView.count(
-                shrinkWrap: true,
-                crossAxisCount: 3,
-                mainAxisSpacing: 10,
-                crossAxisSpacing: 10,
-                physics: const NeverScrollableScrollPhysics(),
+          constraints: const BoxConstraints(maxWidth: 340),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
                 children: [
-                  for (final d in pad)
-                    ElevatedButton(
-                      key: Key('gate-$d'),
-                      onPressed: () => _tap(d),
-                      style: ElevatedButton.styleFrom(backgroundColor: Colors.white, foregroundColor: LarkColors.ink),
-                      child: Text('$d', style: const TextStyle(fontSize: 26)),
-                    ),
+                  const Icon(Icons.lock_rounded, color: LarkColors.inkSoft),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text('For grown-ups', overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.titleLarge),
+                  ),
+                  IconButton(
+                    tooltip: 'Close',
+                    onPressed: () => Navigator.of(context).pop(false),
+                    icon: const Icon(Icons.close_rounded),
+                  ),
                 ],
               ),
+              const SizedBox(height: 8),
+              if (locked)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 24),
+                  child: Text(
+                    'Too many tries. Please wait 30 seconds.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 18),
+                  ),
+                )
+              else ...[
+                Text(
+                  instruction,
+                  key: const Key('gate-instruction'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    for (var i = 0; i < 3; i++)
+                      Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: Icon(
+                          i < entered.length ? Icons.circle : Icons.circle_outlined,
+                          size: 14,
+                          color: LarkColors.inkSoft,
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                GridView.count(
+                  shrinkWrap: true,
+                  crossAxisCount: 3,
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                  physics: const NeverScrollableScrollPhysics(),
+                  children: [
+                    for (final d in pad)
+                      ElevatedButton(
+                        key: Key('gate-$d'),
+                        onPressed: () => _tap(d),
+                        style: ElevatedButton.styleFrom(backgroundColor: Colors.white, foregroundColor: LarkColors.ink),
+                        child: Text('$d', style: const TextStyle(fontSize: 26)),
+                      ),
+                  ],
+                ),
+              ],
             ],
-          ]),
+          ),
         ),
       ),
     );

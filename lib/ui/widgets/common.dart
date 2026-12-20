@@ -70,7 +70,8 @@ class ChoiceCard extends StatelessWidget {
         border: Border.all(color: border, width: state == ChoiceState.idle ? 0 : 6),
         boxShadow: [
           BoxShadow(color: Colors.black.withValues(alpha: 0.10), blurRadius: 10, offset: const Offset(0, 6)),
-          if (state == ChoiceState.hint) BoxShadow(color: LarkColors.hint.withValues(alpha: 0.9), blurRadius: 24, spreadRadius: 4),
+          if (state == ChoiceState.hint)
+            BoxShadow(color: LarkColors.hint.withValues(alpha: 0.9), blurRadius: 24, spreadRadius: 4),
         ],
       ),
       alignment: Alignment.center,
@@ -82,7 +83,11 @@ class ChoiceCard extends StatelessWidget {
       child: GestureDetector(
         onTap: state == ChoiceState.disabled ? null : onTap,
         behavior: HitTestBehavior.opaque,
-        child: AnimatedScale(scale: state == ChoiceState.correct ? 1.08 : 1, duration: const Duration(milliseconds: 200), child: card),
+        child: AnimatedScale(
+          scale: state == ChoiceState.correct ? 1.08 : 1,
+          duration: const Duration(milliseconds: 200),
+          child: card,
+        ),
       ),
     );
   }
@@ -110,7 +115,13 @@ class LetterTile extends StatelessWidget {
       alignment: Alignment.center,
       child: Text(
         text,
-        style: TextStyle(fontFamily: LarkText.body, fontWeight: FontWeight.w700, fontSize: size * fontScale, color: Colors.white, height: 1.1),
+        style: TextStyle(
+          fontFamily: LarkText.body,
+          fontWeight: FontWeight.w700,
+          fontSize: size * fontScale,
+          color: Colors.white,
+          height: 1.1,
+        ),
       ),
     );
   }
@@ -135,7 +146,11 @@ class SpeakerButton extends StatelessWidget {
         child: InkWell(
           customBorder: const CircleBorder(),
           onTap: onTap,
-          child: SizedBox(width: size, height: size, child: Icon(Icons.volume_up_rounded, size: size * 0.56, color: LarkColors.ink)),
+          child: SizedBox(
+            width: size,
+            height: size,
+            child: Icon(Icons.volume_up_rounded, size: size * 0.56, color: LarkColors.ink),
+          ),
         ),
       ),
     );
@@ -155,21 +170,26 @@ class WordText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (highlight.isEmpty) {
-      return Text(text, style: TextStyle(fontFamily: LarkText.body, fontSize: size, fontWeight: FontWeight.w700, color: color));
+      return Text(
+        text,
+        style: TextStyle(fontFamily: LarkText.body, fontSize: size, fontWeight: FontWeight.w700, color: color),
+      );
     }
     return RichText(
-      text: TextSpan(children: [
-        for (var i = 0; i < text.length; i++)
-          TextSpan(
-            text: text[i],
-            style: TextStyle(
-              fontFamily: LarkText.body,
-              fontSize: size,
-              fontWeight: FontWeight.w700,
-              color: highlight.contains(i) ? LarkColors.berry : color,
+      text: TextSpan(
+        children: [
+          for (var i = 0; i < text.length; i++)
+            TextSpan(
+              text: text[i],
+              style: TextStyle(
+                fontFamily: LarkText.body,
+                fontSize: size,
+                fontWeight: FontWeight.w700,
+                color: highlight.contains(i) ? LarkColors.berry : color,
+              ),
             ),
-          ),
-      ]),
+        ],
+      ),
     );
   }
 }
@@ -182,12 +202,16 @@ class StarRow extends StatelessWidget {
   final int max;
   @override
   Widget build(BuildContext context) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (var i = 0; i < max; i++)
-            Icon(i < stars ? Icons.star_rounded : Icons.star_outline_rounded, size: size, color: i < stars ? LarkColors.sunDeep : LarkColors.inkSoft.withValues(alpha: 0.4)),
-        ],
-      );
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      for (var i = 0; i < max; i++)
+        Icon(
+          i < stars ? Icons.star_rounded : Icons.star_outline_rounded,
+          size: size,
+          color: i < stars ? LarkColors.sunDeep : LarkColors.inkSoft.withValues(alpha: 0.4),
+        ),
+    ],
+  );
 }
 
 /// Shows letters in the case the profile prefers.

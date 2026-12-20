@@ -30,7 +30,9 @@ class _Card {
 class _MemoryFlipState extends GameState<MemoryFlipGame> {
   late final List<Word> words = widget.spec.words;
   late final bool pictures = words.every((w) => w.hasPicture);
-  late final List<_Card> cards = [for (final w in words) ...[_Card(w, pictures), _Card(w, false)]]..shuffle(rng);
+  late final List<_Card> cards = [
+    for (final w in words) ...[_Card(w, pictures), _Card(w, false)],
+  ]..shuffle(rng);
   _Card? first;
   bool locked = false;
   int mismatches = 0;
@@ -46,7 +48,9 @@ class _MemoryFlipState extends GameState<MemoryFlipGame> {
     final open = cards.where((c) => !c.done && !c.up).toList();
     if (open.isEmpty || locked) return;
     final a = open.first;
-    final b = correct ? open.firstWhere((c) => c != a && c.word == a.word) : open.firstWhere((c) => c.word != a.word, orElse: () => open.last);
+    final b = correct
+        ? open.firstWhere((c) => c != a && c.word == a.word)
+        : open.firstWhere((c) => c.word != a.word, orElse: () => open.last);
     _flip(a).then((_) => _flip(b));
   }
 
@@ -92,52 +96,78 @@ class _MemoryFlipState extends GameState<MemoryFlipGame> {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, c) {
-      final n = cards.length;
-      final cols = c.maxWidth > c.maxHeight ? (n <= 6 ? 3 : 4) * (n > 6 ? 1 : 1) + (n > 6 ? 0 : 0) : (n <= 6 ? 2 : 2);
-      final colsFinal = c.maxWidth > c.maxHeight ? (n / 2).ceil() : cols;
-      final rows = (n / colsFinal).ceil();
-      final size = min((c.maxWidth - 16.0 * (colsFinal + 1)) / colsFinal, (c.maxHeight - 90 - 16.0 * (rows + 1)) / rows).clamp(60.0, 200.0);
-      return Column(children: [
-        const SizedBox(height: 8),
-        SpeakerButton(onTap: onStepStart),
-        Expanded(
-          child: Center(
-            child: Wrap(spacing: 16, runSpacing: 16, alignment: WrapAlignment.center, children: [
-              for (final card in cards)
-                GestureDetector(
-                  onTap: () => _flip(card),
-                  child: Semantics(
-                    button: true,
-                    label: card.up ? card.word.word : 'Hidden card',
-                    child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 250),
-                      transitionBuilder: (child, anim) => ScaleTransition(scale: anim, child: child),
-                      child: Container(
-                        key: ValueKey(card.up),
-                        width: size,
-                        height: size,
-                        decoration: BoxDecoration(
-                          color: card.up ? Colors.white : LarkColors.plum,
-                          borderRadius: BorderRadius.circular(22),
-                          border: card.done ? Border.all(color: LarkColors.good, width: 5) : null,
-                          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 8, offset: const Offset(0, 5))],
+    return LayoutBuilder(
+      builder: (context, c) {
+        final n = cards.length;
+        // Landscape: two even rows. Portrait: two or three columns.
+        final colsFinal = c.maxWidth > c.maxHeight ? (n / 2).ceil() : (n <= 6 ? 2 : (c.maxWidth > 600 ? 4 : 2));
+        final rows = (n / colsFinal).ceil();
+        final size = min(
+          (c.maxWidth - 16.0 * (colsFinal + 1)) / colsFinal,
+          (c.maxHeight - 90 - 16.0 * (rows + 1)) / rows,
+        ).clamp(60.0, 200.0);
+        return Column(
+          children: [
+            const SizedBox(height: 8),
+            SpeakerButton(onTap: onStepStart),
+            Expanded(
+              child: Center(
+                child: SizedBox(
+                  width: colsFinal * (size + 16),
+                  child: Wrap(
+                    spacing: 16,
+                    runSpacing: 16,
+                    alignment: WrapAlignment.center,
+                    children: [
+                      for (final card in cards)
+                        GestureDetector(
+                          onTap: () => _flip(card),
+                          child: Semantics(
+                            button: true,
+                            label: card.up ? card.word.word : 'Hidden card',
+                            child: AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 250),
+                              transitionBuilder: (child, anim) => ScaleTransition(scale: anim, child: child),
+                              child: Container(
+                                key: ValueKey(card.up),
+                                width: size,
+                                height: size,
+                                decoration: BoxDecoration(
+                                  color: card.up ? Colors.white : LarkColors.plum,
+                                  borderRadius: BorderRadius.circular(22),
+                                  border: card.done ? Border.all(color: LarkColors.good, width: 5) : null,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withValues(alpha: 0.12),
+                                      blurRadius: 8,
+                                      offset: const Offset(0, 5),
+                                    ),
+                                  ],
+                                ),
+                                alignment: Alignment.center,
+                                child: !card.up
+                                    ? Icon(Icons.star_rounded, color: Colors.white.withValues(alpha: 0.8), size: size * 0.4)
+                                    : card.isPicture
+                                    ? Picture(card.word.emoji!, size: size * 0.7)
+                                    : FittedBox(
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(8),
+                                          child: WordText(card.word.display, size: size * 0.3),
+                                        ),
+                                      ),
+                              ),
+                            ),
+                          ),
                         ),
-                        alignment: Alignment.center,
-                        child: !card.up
-                            ? Icon(Icons.star_rounded, color: Colors.white.withValues(alpha: 0.8), size: size * 0.4)
-                            : card.isPicture
-                                ? Picture(card.word.emoji!, size: size * 0.7)
-                                : FittedBox(child: Padding(padding: const EdgeInsets.all(8), child: WordText(card.word.display, size: size * 0.3))),
-                      ),
-                    ),
+                    ],
                   ),
                 ),
-            ]),
-          ),
-        ),
-      ]);
-    });
+              ),
+            ),
+          ],
+        );
+      },
+    );
   }
 }
 
@@ -197,7 +227,6 @@ class _SoundTrainState extends GameState<SoundTrainGame> with SingleTickerProvid
     w.isEmpty ? miss() : _pick(w.first);
   }
 
-
   void _tapCar(int i) {
     if (picking || busy) return;
     final clip = clips[i];
@@ -221,86 +250,107 @@ class _SoundTrainState extends GameState<SoundTrainGame> with SingleTickerProvid
     if (!mounted) return;
     setState(() {
       picking = true;
-      options = [target, ...services.content.pictureDistractors(target, widget.spec.choices - 1, rng, maxStage: 12)]..shuffle(rng);
+      options = [target, ...services.content.pictureDistractors(target, widget.spec.choices - 1, rng, maxStage: 12)]
+        ..shuffle(rng);
     });
   }
 
   void _pick(Word w) {
     if (right != null) return;
-    audio.voice(w.audioId);
     if (w == target) {
       setState(() => right = w.word);
-      hit([target.id]);
+      hit([target.id], sayAfter: [target.audioId]);
     } else {
       setState(() => wrong.add(w.word));
-      miss();
+      miss(said: w.audioId);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, c) {
-      final g = target.graphemes;
-      final car = min((c.maxWidth - 140) / (g.length + 0.5) - 10, c.maxHeight * 0.2).clamp(50.0, 120.0);
-      final pick = min((c.maxWidth - 24.0 * 5) / options.length.clamp(1, 4), c.maxHeight * 0.3).clamp(70.0, 180.0);
-      return Column(children: [
-        const SizedBox(height: 8),
-        SpeakerButton(onTap: () => picking ? audio.voice(target.audioId) : say(['p_sound_train'])),
-        const Spacer(),
-        AnimatedBuilder(
-          animation: roll,
-          builder: (context, child) => Transform.translate(
-            offset: Offset((1 - Curves.easeOutBack.transform(roll.value)) * c.maxWidth, 0),
-            child: child,
-          ),
-          child: Row(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
-            for (var i = 0; i < g.length; i++)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4),
-                child: GestureDetector(
-                  onTap: () => _tapCar(i),
-                  child: Semantics(
-                    button: true,
-                    label: 'Sound ${g[i]}',
-                    child: Pulse(
-                      active: !tapped.contains(i) && tapped.length == i && !picking,
-                      scale: 0.05,
-                      child: _Car(letters: g[i], size: car, color: LarkColors.tiles[i % LarkColors.tiles.length], silent: clips[i] == null, lit: tapped.contains(i)),
-                    ),
-                  ),
-                ),
+    return LayoutBuilder(
+      builder: (context, c) {
+        final g = target.graphemes;
+        final car = min((c.maxWidth - 140) / (g.length + 0.5) - 10, c.maxHeight * 0.2).clamp(50.0, 120.0);
+        final pick = min((c.maxWidth - 24.0 * 5) / options.length.clamp(1, 4), c.maxHeight * 0.3).clamp(70.0, 180.0);
+        return Column(
+          children: [
+            const SizedBox(height: 8),
+            SpeakerButton(onTap: () => picking ? audio.voice(target.audioId) : say(['p_sound_train'])),
+            const Spacer(),
+            AnimatedBuilder(
+              animation: roll,
+              builder: (context, child) => Transform.translate(
+                offset: Offset((1 - Curves.easeOutBack.transform(roll.value)) * c.maxWidth, 0),
+                child: child,
               ),
-            _Engine(size: car * 1.2),
-          ]),
-        ),
-        const SizedBox(height: 4),
-        Container(height: 6, margin: const EdgeInsets.symmetric(horizontal: 24), color: LarkColors.inkSoft.withValues(alpha: 0.4)),
-        const Spacer(),
-        SizedBox(
-          height: pick + 20,
-          child: !picking
-              ? const SizedBox()
-              : Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  for (final w in options)
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  for (var i = 0; i < g.length; i++)
                     Padding(
-                      padding: const EdgeInsets.all(10),
-                      child: ChoiceCard(
-                        size: Size.square(pick),
-                        state: right == w.word
-                            ? ChoiceState.correct
-                            : wrong.contains(w.word)
-                                ? ChoiceState.disabled
-                                : (showHint && w == target ? ChoiceState.hint : ChoiceState.idle),
-                        onTap: () => _pick(w),
-                        semanticLabel: w.word,
-                        child: Picture(w.emoji!, size: pick * 0.7),
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: GestureDetector(
+                        onTap: () => _tapCar(i),
+                        child: Semantics(
+                          button: true,
+                          label: 'Sound ${g[i]}',
+                          child: Pulse(
+                            active: !tapped.contains(i) && tapped.length == i && !picking,
+                            scale: 0.05,
+                            child: _Car(
+                              letters: g[i],
+                              size: car,
+                              color: LarkColors.tiles[i % LarkColors.tiles.length],
+                              silent: clips[i] == null,
+                              lit: tapped.contains(i),
+                            ),
+                          ),
+                        ),
                       ),
                     ),
-                ]),
-        ),
-        const Spacer(),
-      ]);
-    });
+                  _Engine(size: car * 1.2),
+                ],
+              ),
+            ),
+            const SizedBox(height: 4),
+            Container(
+              height: 6,
+              margin: const EdgeInsets.symmetric(horizontal: 24),
+              color: LarkColors.inkSoft.withValues(alpha: 0.4),
+            ),
+            const Spacer(),
+            SizedBox(
+              height: pick + 20,
+              child: !picking
+                  ? const SizedBox()
+                  : Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        for (final w in options)
+                          Padding(
+                            padding: const EdgeInsets.all(10),
+                            child: ChoiceCard(
+                              size: Size.square(pick),
+                              state: right == w.word
+                                  ? ChoiceState.correct
+                                  : wrong.contains(w.word)
+                                  ? ChoiceState.disabled
+                                  : (showHint && w == target ? ChoiceState.hint : ChoiceState.idle),
+                              onTap: () => _pick(w),
+                              semanticLabel: w.word,
+                              child: Picture(w.emoji!, size: pick * 0.7),
+                            ),
+                          ),
+                      ],
+                    ),
+            ),
+            const Spacer(),
+          ],
+        );
+      },
+    );
   }
 }
 
@@ -317,30 +367,44 @@ class _Car extends StatelessWidget {
     return SizedBox(
       width: w,
       height: size * 1.25,
-      child: Stack(children: [
-        Positioned(
-          left: 0,
-          right: 0,
-          top: 0,
-          height: size,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            decoration: BoxDecoration(
-              color: silent ? color.withValues(alpha: 0.4) : color,
-              borderRadius: BorderRadius.circular(size * 0.18),
-              border: lit ? Border.all(color: LarkColors.sun, width: 5) : null,
-            ),
-            alignment: Alignment.center,
-            child: Text(letters, style: TextStyle(fontFamily: LarkText.body, fontWeight: FontWeight.w700, fontSize: size * 0.55, color: Colors.white)),
-          ),
-        ),
-        for (final x in [0.22, 0.78])
+      child: Stack(
+        children: [
           Positioned(
-            left: w * x - size * 0.13,
-            bottom: 0,
-            child: Container(width: size * 0.26, height: size * 0.26, decoration: const BoxDecoration(color: LarkColors.ink, shape: BoxShape.circle)),
+            left: 0,
+            right: 0,
+            top: 0,
+            height: size,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              decoration: BoxDecoration(
+                color: silent ? color.withValues(alpha: 0.4) : color,
+                borderRadius: BorderRadius.circular(size * 0.18),
+                border: lit ? Border.all(color: LarkColors.sun, width: 5) : null,
+              ),
+              alignment: Alignment.center,
+              child: Text(
+                letters,
+                style: TextStyle(
+                  fontFamily: LarkText.body,
+                  fontWeight: FontWeight.w700,
+                  fontSize: size * 0.55,
+                  color: Colors.white,
+                ),
+              ),
+            ),
           ),
-      ]),
+          for (final x in [0.22, 0.78])
+            Positioned(
+              left: w * x - size * 0.13,
+              bottom: 0,
+              child: Container(
+                width: size * 0.26,
+                height: size * 0.26,
+                decoration: const BoxDecoration(color: LarkColors.ink, shape: BoxShape.circle),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -350,16 +414,48 @@ class _Engine extends StatelessWidget {
   final double size;
   @override
   Widget build(BuildContext context) => SizedBox(
-        width: size,
-        height: size * 1.05,
-        child: Stack(children: [
-          Positioned(left: size * 0.1, right: 0, bottom: size * 0.2, height: size * 0.55, child: Container(decoration: BoxDecoration(color: LarkColors.berry, borderRadius: BorderRadius.circular(size * 0.12)))),
-          Positioned(left: size * 0.5, right: size * 0.05, bottom: size * 0.6, height: size * 0.4, child: Container(decoration: BoxDecoration(color: LarkColors.skyDeep, borderRadius: BorderRadius.circular(size * 0.08)))),
-          Positioned(left: size * 0.2, bottom: size * 0.65, width: size * 0.16, height: size * 0.3, child: Container(color: LarkColors.ink)),
-          for (final x in [0.25, 0.72])
-            Positioned(left: size * x - size * 0.12, bottom: 0, child: Container(width: size * 0.24, height: size * 0.24, decoration: const BoxDecoration(color: LarkColors.ink, shape: BoxShape.circle))),
-        ]),
-      );
+    width: size,
+    height: size * 1.05,
+    child: Stack(
+      children: [
+        Positioned(
+          left: size * 0.1,
+          right: 0,
+          bottom: size * 0.2,
+          height: size * 0.55,
+          child: Container(
+            decoration: BoxDecoration(color: LarkColors.berry, borderRadius: BorderRadius.circular(size * 0.12)),
+          ),
+        ),
+        Positioned(
+          left: size * 0.5,
+          right: size * 0.05,
+          bottom: size * 0.6,
+          height: size * 0.4,
+          child: Container(
+            decoration: BoxDecoration(color: LarkColors.skyDeep, borderRadius: BorderRadius.circular(size * 0.08)),
+          ),
+        ),
+        Positioned(
+          left: size * 0.2,
+          bottom: size * 0.65,
+          width: size * 0.16,
+          height: size * 0.3,
+          child: Container(color: LarkColors.ink),
+        ),
+        for (final x in [0.25, 0.72])
+          Positioned(
+            left: size * x - size * 0.12,
+            bottom: 0,
+            child: Container(
+              width: size * 0.24,
+              height: size * 0.24,
+              decoration: const BoxDecoration(color: LarkColors.ink, shape: BoxShape.circle),
+            ),
+          ),
+      ],
+    ),
+  );
 }
 
 // ---------------------------------------------------------------- Build the Word and Spell It
@@ -413,6 +509,25 @@ class _BuildWordState extends GameState<BuildWordGame> {
 
   int get _nextSlot => slots.indexWhere((s) => s == null);
 
+  /// The sound to play once slot [at] is filled: a phonics word says each sound unit
+  /// (sh, ee, a-e) as it is completed; a sight word spells out letter names.
+  String? _clipWhenFilled(int at) {
+    final w = target;
+    final g = w.graphemes;
+    if (!w.decodable || g.join() != w.word) return 'ln_${w.letters[at]}';
+    final clips = graphemeClips(w);
+    var start = 0;
+    for (var i = 0; i < g.length; i++) {
+      final end = start + g[i].length;
+      if (at >= start && at < end) {
+        final complete = [for (var k = start; k < end; k++) slots[k]].every((x) => x != null);
+        return complete ? clips[i] : null;
+      }
+      start = end;
+    }
+    return null;
+  }
+
   @override
   void debugAct(bool correct) {
     final want = target.letters[_nextSlot];
@@ -429,12 +544,12 @@ class _BuildWordState extends GameState<BuildWordGame> {
     final want = target.letters[at];
     if (t.letter == want) {
       audio.sfx(Sfx.snap);
-      final clip = 'ls_${t.letter}';
-      audio.voice(clip);
       setState(() {
         slots[at] = t.letter;
         t.used = true;
       });
+      final clip = _clipWhenFilled(at);
+      if (clip != null) audio.voice(clip);
       if (!slots.contains(null)) {
         hit([target.id], sayAfter: [target.audioId]);
       }
@@ -449,71 +564,111 @@ class _BuildWordState extends GameState<BuildWordGame> {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, c) {
-      final n = target.letters.length;
-      final slot = min((c.maxWidth - 40) / n - 10, c.maxHeight * 0.16).clamp(48.0, 100.0);
-      final perRow = widget.keyboard ? min(tiles.length, c.maxWidth > c.maxHeight ? 10 : 5) : tiles.length;
-      final tile = min((c.maxWidth - 24) / perRow - 12, c.maxHeight * 0.15).clamp(48.0, 96.0);
-      final nextLetter = _nextSlot >= 0 ? target.letters[_nextSlot] : null;
-      return Column(children: [
-        const SizedBox(height: 8),
-        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          SpeakerButton(onTap: () => audio.voice(target.audioId)),
-          if (!widget.keyboard && target.hasPicture) ...[
-            const SizedBox(width: 20),
-            Picture(target.emoji!, size: (c.maxHeight * 0.2).clamp(64, 150), label: target.word),
-          ],
-        ]),
-        const Spacer(),
-        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          for (var i = 0; i < n; i++)
-            DragTarget<_Tile>(
-              onWillAcceptWithDetails: (_) => slots[i] == null,
-              onAcceptWithDetails: (d) => _place(d.data, i),
-              builder: (context, cand, rej) => Container(
-                margin: const EdgeInsets.all(5),
-                width: slot,
-                height: slot,
-                decoration: BoxDecoration(
-                  color: cand.isNotEmpty ? LarkColors.sun.withValues(alpha: 0.35) : Colors.white,
-                  borderRadius: BorderRadius.circular(slot * 0.22),
-                  border: Border.all(color: i == _nextSlot ? LarkColors.berry : LarkColors.inkSoft.withValues(alpha: 0.3), width: 3),
-                ),
-                alignment: Alignment.center,
-                child: slots[i] == null
-                    ? null
-                    : Text(slots[i]!, style: TextStyle(fontFamily: LarkText.body, fontWeight: FontWeight.w700, fontSize: slot * 0.6, color: LarkColors.ink)),
-              ),
+    return LayoutBuilder(
+      builder: (context, c) {
+        final n = target.letters.length;
+        final slot = min((c.maxWidth - 40) / n - 10, c.maxHeight * 0.16).clamp(48.0, 100.0);
+        final perRow = widget.keyboard ? min(tiles.length, c.maxWidth > c.maxHeight ? 10 : 5) : tiles.length;
+        final tile = min((c.maxWidth - 24) / perRow - 12, c.maxHeight * 0.15).clamp(48.0, 96.0);
+        final nextLetter = _nextSlot >= 0 ? target.letters[_nextSlot] : null;
+        return Column(
+          children: [
+            const SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SpeakerButton(onTap: () => audio.voice(target.audioId)),
+                if (!widget.keyboard && target.hasPicture) ...[
+                  const SizedBox(width: 20),
+                  Picture(target.emoji!, size: (c.maxHeight * 0.2).clamp(64, 150), label: target.word),
+                ],
+              ],
             ),
-        ]),
-        const Spacer(),
-        Wrap(alignment: WrapAlignment.center, spacing: 12, runSpacing: 12, children: [
-          for (final t in tiles)
-            t.used
-                ? SizedBox(width: tile, height: tile)
-                : Wobble(
-                    trigger: wobbleTile == t.id ? wobbleKey : 0,
-                    child: Draggable<_Tile>(
-                      data: t,
-                      feedback: Material(color: Colors.transparent, child: LetterTile(t.letter, size: tile, color: LarkColors.tiles[t.id % LarkColors.tiles.length])),
-                      childWhenDragging: LetterTile(t.letter, size: tile, dim: true, color: LarkColors.tiles[t.id % LarkColors.tiles.length]),
-                      child: GestureDetector(
-                        onTap: () => _place(t),
-                        child: Semantics(
-                          button: true,
-                          label: 'Letter ${t.letter}',
-                          child: Pulse(
-                            active: showHint && t.letter == nextLetter,
-                            child: LetterTile(t.letter, size: tile, color: widget.keyboard ? LarkColors.skyDeep : LarkColors.tiles[t.id % LarkColors.tiles.length]),
-                          ),
+            const Spacer(),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (var i = 0; i < n; i++)
+                  DragTarget<_Tile>(
+                    onWillAcceptWithDetails: (_) => slots[i] == null,
+                    onAcceptWithDetails: (d) => _place(d.data, i),
+                    builder: (context, cand, rej) => Container(
+                      margin: const EdgeInsets.all(5),
+                      width: slot,
+                      height: slot,
+                      decoration: BoxDecoration(
+                        color: cand.isNotEmpty ? LarkColors.sun.withValues(alpha: 0.35) : Colors.white,
+                        borderRadius: BorderRadius.circular(slot * 0.22),
+                        border: Border.all(
+                          color: i == _nextSlot ? LarkColors.berry : LarkColors.inkSoft.withValues(alpha: 0.3),
+                          width: 3,
                         ),
                       ),
+                      alignment: Alignment.center,
+                      child: slots[i] == null
+                          ? null
+                          : Text(
+                              slots[i]!,
+                              style: TextStyle(
+                                fontFamily: LarkText.body,
+                                fontWeight: FontWeight.w700,
+                                fontSize: slot * 0.6,
+                                color: LarkColors.ink,
+                              ),
+                            ),
                     ),
                   ),
-        ]),
-        const Spacer(),
-      ]);
-    });
+              ],
+            ),
+            const Spacer(),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 12,
+              runSpacing: 12,
+              children: [
+                for (final t in tiles)
+                  t.used
+                      ? SizedBox(width: tile, height: tile)
+                      : Wobble(
+                          trigger: wobbleTile == t.id ? wobbleKey : 0,
+                          child: Draggable<_Tile>(
+                            data: t,
+                            feedback: Material(
+                              color: Colors.transparent,
+                              child: LetterTile(t.letter, size: tile, color: LarkColors.tiles[t.id % LarkColors.tiles.length]),
+                            ),
+                            childWhenDragging: LetterTile(
+                              t.letter,
+                              size: tile,
+                              dim: true,
+                              color: LarkColors.tiles[t.id % LarkColors.tiles.length],
+                            ),
+                            child: GestureDetector(
+                              onTap: () => _place(t),
+                              child: Semantics(
+                                button: true,
+                                label: 'Letter ${t.letter}',
+                                child: Pulse(
+                                  active: showHint && t.letter == nextLetter,
+                                  child: LetterTile(
+                                    t.letter,
+                                    size: tile,
+                                    color: widget.keyboard
+                                        ? LarkColors.skyDeep
+                                        : LarkColors.tiles[t.id % LarkColors.tiles.length],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+              ],
+            ),
+            const Spacer(),
+          ],
+        );
+      },
+    );
   }
 }
 
@@ -588,7 +743,14 @@ class _WordFishingState extends GameState<WordFishingGame> with SingleTickerProv
     caught = 0;
     fish = [
       for (var i = 0; i < list.length; i++)
-        _Fish(list[i], 0.25 + i * (0.65 / list.length), 0.05 + rng.nextDouble() * 0.06, LarkColors.tiles[i % LarkColors.tiles.length], rng.nextDouble(), i.isEven ? 1 : -1),
+        _Fish(
+          list[i],
+          0.25 + i * (0.65 / list.length),
+          0.05 + rng.nextDouble() * 0.06,
+          LarkColors.tiles[i % LarkColors.tiles.length],
+          rng.nextDouble(),
+          i.isEven ? 1 : -1,
+        ),
     ];
   }
 
@@ -603,7 +765,6 @@ class _WordFishingState extends GameState<WordFishingGame> with SingleTickerProv
   }
 
   void _tap(_Fish f) {
-
     if (f.caught || busy || finished) return;
     if (f.word.word == target.word) {
       audio.sfx(Sfx.splash);
@@ -617,50 +778,74 @@ class _WordFishingState extends GameState<WordFishingGame> with SingleTickerProv
         audio.voice(target.audioId);
       }
     } else {
-      audio.voice(f.word.audioId);
       setState(() => wobbleKey++);
-      miss();
+      miss(said: f.word.audioId);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, c) {
-      final fw = (c.maxWidth * 0.26).clamp(120.0, 220.0);
-      return Stack(children: [
-        Positioned.fill(
-          top: c.maxHeight * 0.18,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF7FD3F7), Color(0xFF2C8FD1)]),
-              borderRadius: BorderRadius.circular(32),
-            ),
-          ),
-        ),
-        Positioned(top: 8, left: 0, right: 0, child: Center(child: Row(mainAxisSize: MainAxisSize.min, children: [
-          SpeakerButton(onTap: () => audio.voice(target.audioId)),
-          const SizedBox(width: 14),
-          for (var i = 0; i < needed; i++) Icon(i < caught ? Icons.set_meal_rounded : Icons.set_meal_outlined, color: LarkColors.skyDeep, size: 30),
-        ]))),
-        for (final f in fish)
-          if (!f.caught || f.caughtT < 0.6)
-            Positioned(
-              left: f.x * c.maxWidth - fw / 2,
-              top: f.y * c.maxHeight + sin(time * 2 + f.y * 10) * 8 - (f.caught ? f.caughtT * 300 : 0),
-              child: GestureDetector(
-                onTap: () => _tap(f),
-                child: Semantics(
-                  button: true,
-                  label: 'Fish with the word ${f.word.word}',
-                  child: Opacity(
-                    opacity: f.caught ? (1 - f.caughtT / 0.6).clamp(0, 1) : 1,
-                    child: _FishView(word: f.word.display, color: f.color, width: fw, flip: f.dir < 0, glow: showHint && f.word.word == target.word),
+    return LayoutBuilder(
+      builder: (context, c) {
+        final fw = (c.maxWidth * 0.26).clamp(120.0, 220.0);
+        return Stack(
+          children: [
+            Positioned.fill(
+              top: c.maxHeight * 0.18,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0xFF7FD3F7), Color(0xFF2C8FD1)],
                   ),
+                  borderRadius: BorderRadius.circular(32),
                 ),
               ),
             ),
-      ]);
-    });
+            Positioned(
+              top: 8,
+              left: 0,
+              right: 0,
+              child: Center(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SpeakerButton(onTap: () => audio.voice(target.audioId)),
+                    const SizedBox(width: 14),
+                    for (var i = 0; i < needed; i++)
+                      Icon(i < caught ? Icons.set_meal_rounded : Icons.set_meal_outlined, color: LarkColors.skyDeep, size: 30),
+                  ],
+                ),
+              ),
+            ),
+            for (final f in fish)
+              if (!f.caught || f.caughtT < 0.6)
+                Positioned(
+                  left: f.x * c.maxWidth - fw / 2,
+                  top: f.y * c.maxHeight + sin(time * 2 + f.y * 10) * 8 - (f.caught ? f.caughtT * 300 : 0),
+                  child: GestureDetector(
+                    onTap: () => _tap(f),
+                    child: Semantics(
+                      button: true,
+                      label: 'Fish with the word ${f.word.word}',
+                      child: Opacity(
+                        opacity: f.caught ? (1 - f.caughtT / 0.6).clamp(0, 1) : 1,
+                        child: _FishView(
+                          word: f.word.display,
+                          color: f.color,
+                          width: fw,
+                          flip: f.dir < 0,
+                          glow: showHint && f.word.word == target.word,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+          ],
+        );
+      },
+    );
   }
 }
 
@@ -677,17 +862,34 @@ class _FishView extends StatelessWidget {
     return SizedBox(
       width: width,
       height: h,
-      child: Stack(alignment: Alignment.center, children: [
-        Transform(
-          alignment: Alignment.center,
-          transform: Matrix4.diagonal3Values(flip ? -1 : 1, 1, 1),
-          child: CustomPaint(size: Size(width, h), painter: _FishPainter(color, glow)),
-        ),
-        Padding(
-          padding: EdgeInsets.only(left: flip ? width * 0.18 : 0, right: flip ? 0 : width * 0.18),
-          child: FittedBox(child: Text(word, style: TextStyle(fontFamily: LarkText.body, fontSize: h * 0.42, fontWeight: FontWeight.w700, color: LarkColors.ink))),
-        ),
-      ]),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Transform(
+            alignment: Alignment.center,
+            transform: Matrix4.diagonal3Values(flip ? -1 : 1, 1, 1),
+            child: CustomPaint(size: Size(width, h), painter: _FishPainter(color, glow)),
+          ),
+          Padding(
+            padding: EdgeInsets.only(left: flip ? width * 0.18 : 0, right: flip ? 0 : width * 0.18),
+            child: SizedBox(
+              width: width * 0.56,
+              height: h * 0.56,
+              child: FittedBox(
+                child: Text(
+                  word,
+                  style: TextStyle(
+                    fontFamily: LarkText.body,
+                    fontSize: h * 0.42,
+                    fontWeight: FontWeight.w700,
+                    color: LarkColors.ink,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -699,7 +901,12 @@ class _FishPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size s) {
     if (glow) {
-      canvas.drawOval(Rect.fromLTWH(-8, -8, s.width * 0.82 + 16, s.height + 16), Paint()..color = LarkColors.hint..maskFilter = const MaskFilter.blur(BlurStyle.normal, 12));
+      canvas.drawOval(
+        Rect.fromLTWH(-8, -8, s.width * 0.82 + 16, s.height + 16),
+        Paint()
+          ..color = LarkColors.hint
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 12),
+      );
     }
     final body = Paint()..color = color;
     final tail = Path()
@@ -709,7 +916,10 @@ class _FishPainter extends CustomPainter {
       ..close();
     canvas.drawPath(tail, body);
     canvas.drawOval(Rect.fromLTWH(0, 0, s.width * 0.82, s.height), body);
-    canvas.drawOval(Rect.fromLTWH(s.width * 0.08, s.height * 0.18, s.width * 0.62, s.height * 0.64), Paint()..color = Colors.white.withValues(alpha: 0.85));
+    canvas.drawOval(
+      Rect.fromLTWH(s.width * 0.08, s.height * 0.18, s.width * 0.62, s.height * 0.64),
+      Paint()..color = Colors.white.withValues(alpha: 0.85),
+    );
     canvas.drawCircle(Offset(s.width * 0.08, s.height * 0.4), s.height * 0.07, Paint()..color = LarkColors.ink);
   }
 
@@ -777,40 +987,47 @@ class _SyllableDrumState extends GameState<SyllableDrumGame> with SingleTickerPr
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, c) {
-      final drum = (min(c.maxWidth, c.maxHeight) * 0.38).clamp(120.0, 280.0);
-      return Column(children: [
-        const SizedBox(height: 8),
-        SpeakerButton(onTap: () => audio.voice(target.audioId)),
-        const Spacer(),
-        if (target.hasPicture) Picture(target.emoji!, size: (c.maxHeight * 0.2).clamp(64, 150), label: target.word),
-        WordText(target.display, size: (c.maxHeight * 0.07).clamp(28, 56)),
-        const SizedBox(height: 12),
-        Row(mainAxisSize: MainAxisSize.min, children: [
-          for (var i = 0; i < max(taps, showHint ? target.syllables : 0); i++)
-            Padding(
-              padding: const EdgeInsets.all(6),
-              child: Icon(Icons.circle, size: 26, color: i < taps ? LarkColors.berry : LarkColors.hint),
+    return LayoutBuilder(
+      builder: (context, c) {
+        final drum = (min(c.maxWidth, c.maxHeight) * 0.38).clamp(120.0, 280.0);
+        return Column(
+          children: [
+            const SizedBox(height: 8),
+            SpeakerButton(onTap: () => audio.voice(target.audioId)),
+            const Spacer(),
+            if (target.hasPicture) Picture(target.emoji!, size: (c.maxHeight * 0.2).clamp(64, 150), label: target.word),
+            WordText(target.display, size: (c.maxHeight * 0.07).clamp(28, 56)),
+            const SizedBox(height: 12),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (var i = 0; i < max(taps, showHint ? target.syllables : 0); i++)
+                  Padding(
+                    padding: const EdgeInsets.all(6),
+                    child: Icon(Icons.circle, size: 26, color: i < taps ? LarkColors.berry : LarkColors.hint),
+                  ),
+              ],
             ),
-        ]),
-        const Spacer(),
-        GestureDetector(
-          onTapDown: (_) => _drum(),
-          child: Semantics(
-            button: true,
-            label: 'Drum',
-            child: AnimatedBuilder(
-              animation: hitAnim,
-              builder: (context, _) => Transform.scale(
-                scale: 1 - 0.08 * sin(hitAnim.value * pi),
-                child: CustomPaint(size: Size(drum, drum * 0.8), painter: _DrumPainter()),
+            const Spacer(),
+            GestureDetector(
+              onTapDown: (_) => _drum(),
+              child: Semantics(
+                button: true,
+                label: 'Drum',
+                child: AnimatedBuilder(
+                  animation: hitAnim,
+                  builder: (context, _) => Transform.scale(
+                    scale: 1 - 0.08 * sin(hitAnim.value * pi),
+                    child: CustomPaint(size: Size(drum, drum * 0.8), painter: _DrumPainter()),
+                  ),
+                ),
               ),
             ),
-          ),
-        ),
-        const Spacer(),
-      ]);
-    });
+            const Spacer(),
+          ],
+        );
+      },
+    );
   }
 }
 
@@ -819,7 +1036,10 @@ class _DrumPainter extends CustomPainter {
   void paint(Canvas canvas, Size s) {
     final side = Paint()..color = LarkColors.berry;
     final rim = Paint()..color = LarkColors.sun;
-    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(0, s.height * 0.2, s.width, s.height * 0.7), Radius.circular(s.width * 0.1)), side);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(Rect.fromLTWH(0, s.height * 0.2, s.width, s.height * 0.7), Radius.circular(s.width * 0.1)),
+      side,
+    );
     final zig = Paint()
       ..color = Colors.white
       ..strokeWidth = 4
@@ -830,7 +1050,10 @@ class _DrumPainter extends CustomPainter {
     }
     canvas.drawPath(p, zig);
     canvas.drawOval(Rect.fromLTWH(0, 0, s.width, s.height * 0.4), rim);
-    canvas.drawOval(Rect.fromLTWH(s.width * 0.05, s.height * 0.03, s.width * 0.9, s.height * 0.32), Paint()..color = const Color(0xFFFFF3D6));
+    canvas.drawOval(
+      Rect.fromLTWH(s.width * 0.05, s.height * 0.03, s.width * 0.9, s.height * 0.32),
+      Paint()..color = const Color(0xFFFFF3D6),
+    );
   }
 
   @override
@@ -870,7 +1093,10 @@ class _SentenceBuilderState extends GameState<SentenceBuilderGame> {
   void debugAct(bool correct) {
     final next = placed.length;
     if (correct) return _tap(next);
-    final wrong = [for (var i = 0; i < target.words.length; i++) if (!placed.contains(i) && target.words[i] != target.words[next]) i];
+    final wrong = [
+      for (var i = 0; i < target.words.length; i++)
+        if (!placed.contains(i) && target.words[i] != target.words[next]) i,
+    ];
     wrong.isEmpty ? miss() : _tap(wrong.first);
   }
 
@@ -895,54 +1121,83 @@ class _SentenceBuilderState extends GameState<SentenceBuilderGame> {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, c) {
-      final fs = (c.maxHeight * 0.06).clamp(24.0, 44.0);
-      Widget block(String text, Color color, {bool dim = false}) => Container(
-            padding: EdgeInsets.symmetric(horizontal: fs * 0.5, vertical: fs * 0.25),
-            decoration: BoxDecoration(color: dim ? color.withValues(alpha: 0.3) : color, borderRadius: BorderRadius.circular(fs * 0.5)),
-            child: Text(text, style: TextStyle(fontFamily: LarkText.body, fontSize: fs, fontWeight: FontWeight.w700, color: Colors.white)),
-          );
-      final nextIdx = placed.length < target.words.length ? placed.length : -1;
-      return Column(children: [
-        const SizedBox(height: 8),
-        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          SpeakerButton(onTap: () => audio.voice(target.audio)),
-          const SizedBox(width: 20),
-          Picture(target.emoji, size: (c.maxHeight * 0.22).clamp(64, 160)),
-        ]),
-        const Spacer(),
-        Container(
-          margin: const EdgeInsets.symmetric(horizontal: 16),
-          padding: const EdgeInsets.all(14),
-          constraints: BoxConstraints(minHeight: fs * 2.4),
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(24)),
-          child: Wrap(spacing: 10, runSpacing: 10, alignment: WrapAlignment.center, children: [
-            for (final i in placed) block(target.words[i], LarkColors.leafDeep),
-            if (placed.length == target.words.length) Text('.', style: TextStyle(fontSize: fs, fontWeight: FontWeight.w700)),
-          ]),
-        ),
-        const Spacer(),
-        Wrap(spacing: 14, runSpacing: 14, alignment: WrapAlignment.center, children: [
-          for (final i in order)
-            placed.contains(i)
-                ? Opacity(opacity: 0.25, child: block(target.words[i], LarkColors.inkSoft))
-                : Wobble(
-                    trigger: wobbleIdx == i ? wobbleKey : 0,
-                    child: GestureDetector(
-                      onTap: () => _tap(i),
-                      child: Semantics(
-                        button: true,
-                        label: target.words[i],
-                        child: Pulse(
-                          active: showHint && (i == nextIdx || target.words[i] == (nextIdx >= 0 ? target.words[nextIdx] : null)),
-                          child: block(target.words[i], LarkColors.tiles[i % LarkColors.tiles.length]),
-                        ),
-                      ),
+    return LayoutBuilder(
+      builder: (context, c) {
+        final fs = (c.maxHeight * 0.06).clamp(24.0, 44.0);
+        Widget block(String text, Color color, {bool dim = false}) => Container(
+          padding: EdgeInsets.symmetric(horizontal: fs * 0.5, vertical: fs * 0.25),
+          decoration: BoxDecoration(
+            color: dim ? color.withValues(alpha: 0.3) : color,
+            borderRadius: BorderRadius.circular(fs * 0.5),
+          ),
+          child: Text(
+            text,
+            style: TextStyle(fontFamily: LarkText.body, fontSize: fs, fontWeight: FontWeight.w700, color: Colors.white),
+          ),
+        );
+        final nextIdx = placed.length < target.words.length ? placed.length : -1;
+        return Column(
+          children: [
+            const SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SpeakerButton(onTap: () => audio.voice(target.audio)),
+                const SizedBox(width: 20),
+                Picture(target.emoji, size: (c.maxHeight * 0.22).clamp(64, 160)),
+              ],
+            ),
+            const Spacer(),
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.all(14),
+              constraints: BoxConstraints(minHeight: fs * 2.4),
+              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(24)),
+              child: Wrap(
+                spacing: 10,
+                runSpacing: 10,
+                alignment: WrapAlignment.center,
+                children: [
+                  for (final i in placed) block(target.words[i], LarkColors.leafDeep),
+                  if (placed.length == target.words.length)
+                    Text(
+                      '.',
+                      style: TextStyle(fontSize: fs, fontWeight: FontWeight.w700),
                     ),
-                  ),
-        ]),
-        const Spacer(),
-      ]);
-    });
+                ],
+              ),
+            ),
+            const Spacer(),
+            Wrap(
+              spacing: 14,
+              runSpacing: 14,
+              alignment: WrapAlignment.center,
+              children: [
+                for (final i in order)
+                  placed.contains(i)
+                      ? Opacity(opacity: 0.25, child: block(target.words[i], LarkColors.inkSoft))
+                      : Wobble(
+                          trigger: wobbleIdx == i ? wobbleKey : 0,
+                          child: GestureDetector(
+                            onTap: () => _tap(i),
+                            child: Semantics(
+                              button: true,
+                              label: target.words[i],
+                              child: Pulse(
+                                active:
+                                    showHint &&
+                                    (i == nextIdx || target.words[i] == (nextIdx >= 0 ? target.words[nextIdx] : null)),
+                                child: block(target.words[i], LarkColors.tiles[i % LarkColors.tiles.length]),
+                              ),
+                            ),
+                          ),
+                        ),
+              ],
+            ),
+            const Spacer(),
+          ],
+        );
+      },
+    );
   }
 }

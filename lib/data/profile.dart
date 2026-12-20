@@ -5,15 +5,10 @@ enum AgeBand { younger, older }
 
 /// Per-child settings the parent can change.
 class ChildSettings {
-  ChildSettings({
-    this.upperFirst = false,
-    this.dailyLimitMinutes = 0,
-  });
+  ChildSettings({this.upperFirst = false, this.dailyLimitMinutes = 0});
 
-  factory ChildSettings.fromJson(Map<String, dynamic> j) => ChildSettings(
-        upperFirst: j['upperFirst'] as bool? ?? false,
-        dailyLimitMinutes: (j['limit'] as num?)?.toInt() ?? 0,
-      );
+  factory ChildSettings.fromJson(Map<String, dynamic> j) =>
+      ChildSettings(upperFirst: j['upperFirst'] as bool? ?? false, dailyLimitMinutes: (j['limit'] as num?)?.toInt() ?? 0);
 
   bool upperFirst;
 
@@ -27,12 +22,12 @@ class ChildSettings {
 class PlacedSticker {
   PlacedSticker(this.emoji, this.page, this.x, this.y, {this.scale = 1});
   factory PlacedSticker.fromJson(Map<String, dynamic> j) => PlacedSticker(
-        j['e'] as String,
-        (j['p'] as num).toInt(),
-        (j['x'] as num).toDouble(),
-        (j['y'] as num).toDouble(),
-        scale: (j['s'] as num?)?.toDouble() ?? 1,
-      );
+    j['e'] as String,
+    (j['p'] as num).toInt(),
+    (j['x'] as num).toDouble(),
+    (j['y'] as num).toDouble(),
+    scale: (j['s'] as num?)?.toDouble() ?? 1,
+  );
   final String emoji;
   final int page;
 
@@ -63,34 +58,34 @@ class ChildProfile {
     Map<String, int>? minutesByDay,
     this.unlockAll = false,
     this.introSeen = false,
-  })  : settings = settings ?? ChildSettings(),
-        mastery = mastery ?? MasteryBook(),
-        lessonStars = lessonStars ?? {},
-        playCounts = playCounts ?? {},
-        stickers = stickers ?? [],
-        placed = placed ?? [],
-        hats = hats ?? [],
-        minutesByDay = minutesByDay ?? {};
+  }) : settings = settings ?? ChildSettings(),
+       mastery = mastery ?? MasteryBook(),
+       lessonStars = lessonStars ?? {},
+       playCounts = playCounts ?? {},
+       stickers = stickers ?? [],
+       placed = placed ?? [],
+       hats = hats ?? [],
+       minutesByDay = minutesByDay ?? {};
 
   factory ChildProfile.fromJson(Map<String, dynamic> j) => ChildProfile(
-        id: j['id'] as String,
-        name: j['name'] as String? ?? 'Reader',
-        avatar: j['avatar'] as String? ?? '🦊',
-        ageBand: (j['age'] as String?) == 'older' ? AgeBand.older : AgeBand.younger,
-        settings: ChildSettings.fromJson((j['settings'] as Map?)?.cast<String, dynamic>() ?? const {}),
-        mastery: MasteryBook.fromJson((j['mastery'] as Map?)?.cast<String, dynamic>() ?? const {}),
-        lessonStars: ((j['stars'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, (v as num).toInt())),
-        playCounts: ((j['plays'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, (v as num).toInt())),
-        stickers: List<String>.from(j['stickers'] as List? ?? const []),
-        placed: [for (final p in (j['placed'] as List? ?? const [])) PlacedSticker.fromJson((p as Map).cast<String, dynamic>())],
-        spentStars: (j['spent'] as num?)?.toInt() ?? 0,
-        hats: List<String>.from(j['hats'] as List? ?? const []),
-        hat: j['hat'] as String?,
-        larkColor: (j['larkColor'] as num?)?.toInt() ?? 0,
-        minutesByDay: ((j['minutes'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, (v as num).toInt())),
-        unlockAll: j['unlockAll'] as bool? ?? false,
-        introSeen: j['introSeen'] as bool? ?? false,
-      );
+    id: j['id'] as String,
+    name: j['name'] as String? ?? 'Reader',
+    avatar: j['avatar'] as String? ?? '🦊',
+    ageBand: (j['age'] as String?) == 'older' ? AgeBand.older : AgeBand.younger,
+    settings: ChildSettings.fromJson((j['settings'] as Map?)?.cast<String, dynamic>() ?? const {}),
+    mastery: MasteryBook.fromJson((j['mastery'] as Map?)?.cast<String, dynamic>() ?? const {}),
+    lessonStars: ((j['stars'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, (v as num).toInt())),
+    playCounts: ((j['plays'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, (v as num).toInt())),
+    stickers: List<String>.from(j['stickers'] as List? ?? const []),
+    placed: [for (final p in (j['placed'] as List? ?? const [])) PlacedSticker.fromJson((p as Map).cast<String, dynamic>())],
+    spentStars: (j['spent'] as num?)?.toInt() ?? 0,
+    hats: List<String>.from(j['hats'] as List? ?? const []),
+    hat: j['hat'] as String?,
+    larkColor: (j['larkColor'] as num?)?.toInt() ?? 0,
+    minutesByDay: ((j['minutes'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, (v as num).toInt())),
+    unlockAll: j['unlockAll'] as bool? ?? false,
+    introSeen: j['introSeen'] as bool? ?? false,
+  );
 
   final String id;
   String name;
@@ -132,24 +127,24 @@ class ChildProfile {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'avatar': avatar,
-        'age': ageBand.name,
-        'settings': settings.toJson(),
-        'mastery': mastery.toJson(),
-        'stars': lessonStars,
-        'plays': playCounts,
-        'stickers': stickers,
-        'placed': [for (final p in placed) p.toJson()],
-        'spent': spentStars,
-        'hats': hats,
-        'hat': hat,
-        'larkColor': larkColor,
-        'minutes': minutesByDay,
-        'unlockAll': unlockAll,
-        'introSeen': introSeen,
-      };
+    'id': id,
+    'name': name,
+    'avatar': avatar,
+    'age': ageBand.name,
+    'settings': settings.toJson(),
+    'mastery': mastery.toJson(),
+    'stars': lessonStars,
+    'plays': playCounts,
+    'stickers': stickers,
+    'placed': [for (final p in placed) p.toJson()],
+    'spent': spentStars,
+    'hats': hats,
+    'hat': hat,
+    'larkColor': larkColor,
+    'minutes': minutesByDay,
+    'unlockAll': unlockAll,
+    'introSeen': introSeen,
+  };
 }
 
 /// Device-wide settings (shared by all children).
@@ -164,13 +159,13 @@ class AppSettings {
   });
 
   factory AppSettings.fromJson(Map<String, dynamic> j) => AppSettings(
-        voiceVolume: (j['voice'] as num?)?.toDouble() ?? 1.0,
-        effectsVolume: (j['fx'] as num?)?.toDouble() ?? 0.8,
-        music: j['music'] as bool? ?? true,
-        musicVolume: (j['musicVol'] as num?)?.toDouble() ?? 0.35,
-        reduceMotion: j['reduceMotion'] as bool? ?? false,
-        leftHanded: j['leftHanded'] as bool? ?? false,
-      );
+    voiceVolume: (j['voice'] as num?)?.toDouble() ?? 1.0,
+    effectsVolume: (j['fx'] as num?)?.toDouble() ?? 0.8,
+    music: j['music'] as bool? ?? true,
+    musicVolume: (j['musicVol'] as num?)?.toDouble() ?? 0.35,
+    reduceMotion: j['reduceMotion'] as bool? ?? false,
+    leftHanded: j['leftHanded'] as bool? ?? false,
+  );
 
   double voiceVolume;
   double effectsVolume;
@@ -180,11 +175,11 @@ class AppSettings {
   bool leftHanded;
 
   Map<String, dynamic> toJson() => {
-        'voice': voiceVolume,
-        'fx': effectsVolume,
-        'music': music,
-        'musicVol': musicVolume,
-        'reduceMotion': reduceMotion,
-        'leftHanded': leftHanded,
-      };
+    'voice': voiceVolume,
+    'fx': effectsVolume,
+    'music': music,
+    'musicVol': musicVolume,
+    'reduceMotion': reduceMotion,
+    'leftHanded': leftHanded,
+  };
 }

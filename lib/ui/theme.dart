@@ -20,8 +20,14 @@ class LarkColors {
 
   /// Lark body colors the child can pick.
   static const larkBodies = [
-    Color(0xFFFFB547), Color(0xFF6CC4FF), Color(0xFFFF8FB1), Color(0xFF7ED87E),
-    Color(0xFFB39DFF), Color(0xFFFF8A65), Color(0xFF4DD0C8), Color(0xFFF7E26B),
+    Color(0xFFFFB547),
+    Color(0xFF6CC4FF),
+    Color(0xFFFF8FB1),
+    Color(0xFF7ED87E),
+    Color(0xFFB39DFF),
+    Color(0xFFFF8A65),
+    Color(0xFF4DD0C8),
+    Color(0xFFF7E26B),
   ];
 
   /// Tile colors cycle for letter tiles and cards.
@@ -41,7 +47,9 @@ ThemeData buildTheme() {
     scaffoldBackgroundColor: LarkColors.paper,
   );
   return base.copyWith(
-    textTheme: base.textTheme.apply(bodyColor: LarkColors.ink, displayColor: LarkColors.ink).copyWith(
+    textTheme: base.textTheme
+        .apply(bodyColor: LarkColors.ink, displayColor: LarkColors.ink)
+        .copyWith(
           displayLarge: const TextStyle(fontFamily: LarkText.display, fontWeight: FontWeight.w800, color: LarkColors.ink),
           headlineMedium: const TextStyle(fontFamily: LarkText.display, fontWeight: FontWeight.w700, color: LarkColors.ink),
           titleLarge: const TextStyle(fontFamily: LarkText.display, fontWeight: FontWeight.w700, color: LarkColors.ink),

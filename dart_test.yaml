@@ -1,0 +1,3 @@
+tags:
+  store:
+    skip: "Store art is generated on demand: flutter test --update-goldens --tags store --run-skipped test/store"

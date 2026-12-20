@@ -24,13 +24,13 @@ class ItemState {
   ItemState({this.score = 0, this.box = 0, this.due = 0, this.seen = 0, this.correct = 0, this.last = 0});
 
   factory ItemState.fromJson(Map<String, dynamic> j) => ItemState(
-        score: (j['s'] as num?)?.toInt() ?? 0,
-        box: (j['b'] as num?)?.toInt() ?? 0,
-        due: (j['d'] as num?)?.toInt() ?? 0,
-        seen: (j['n'] as num?)?.toInt() ?? 0,
-        correct: (j['c'] as num?)?.toInt() ?? 0,
-        last: (j['l'] as num?)?.toInt() ?? 0,
-      );
+    score: (j['s'] as num?)?.toInt() ?? 0,
+    box: (j['b'] as num?)?.toInt() ?? 0,
+    due: (j['d'] as num?)?.toInt() ?? 0,
+    seen: (j['n'] as num?)?.toInt() ?? 0,
+    correct: (j['c'] as num?)?.toInt() ?? 0,
+    last: (j['l'] as num?)?.toInt() ?? 0,
+  );
 
   int score;
   int box;
@@ -90,9 +90,7 @@ class MasteryBook {
 
   /// Items seen before and due on or before [today], most overdue first.
   List<String> dueForReview(int today, {bool Function(String id)? where}) {
-    final due = items.entries
-        .where((e) => e.value.seen > 0 && e.value.due <= today && (where == null || where(e.key)))
-        .toList()
+    final due = items.entries.where((e) => e.value.seen > 0 && e.value.due <= today && (where == null || where(e.key))).toList()
       ..sort((a, b) {
         final c = a.value.due.compareTo(b.value.due);
         return c != 0 ? c : a.value.score.compareTo(b.value.score);
@@ -102,11 +100,14 @@ class MasteryBook {
 
   /// Weakest seen items (lowest score), for "needs practice" in the parent area.
   List<String> weakest(int n, {bool Function(String id)? where}) {
-    final seen = items.entries.where((e) => e.value.seen >= 2 && (where == null || where(e.key))).toList()
-      ..sort((a, b) {
-        final ra = a.value.correct / a.value.seen, rb = b.value.correct / b.value.seen;
-        return ra.compareTo(rb);
-      });
+    final seen =
+        items.entries
+            .where((e) => e.value.seen >= 2 && e.value.correct / e.value.seen < 0.75 && (where == null || where(e.key)))
+            .toList()
+          ..sort((a, b) {
+            final ra = a.value.correct / a.value.seen, rb = b.value.correct / b.value.seen;
+            return ra.compareTo(rb);
+          });
     return [for (final e in seen.take(n)) e.key];
   }
 

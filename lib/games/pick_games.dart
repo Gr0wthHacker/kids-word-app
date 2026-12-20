@@ -26,8 +26,13 @@ class _LetterSoundsState extends PickGameState<LetterSoundsGame> {
   List<String> afterCorrect() => [target.nameAudio, 'p_this_letter_says', target.soundAudio];
   @override
   List<Choice> makeChoices() {
-    final ds = services.content.letterDistractors(target, widget.spec.choices - 1, rng,
-        pool: widget.spec.letterPool, allowLookAlikes: !widget.spec.younger);
+    final ds = services.content.letterDistractors(
+      target,
+      widget.spec.choices - 1,
+      rng,
+      pool: widget.spec.letterPool,
+      allowLookAlikes: !widget.spec.younger,
+    );
     return [
       for (final l in [target, ...ds])
         Choice(
@@ -69,7 +74,13 @@ class _FirstSoundState extends PickGameState<FirstSoundGame> {
     final ds = services.content.pictureDistractors(target, widget.spec.choices - 1, rng, differentFirstSound: true, maxStage: 6);
     return [
       for (final w in [target, ...ds])
-        Choice(key: w.word, label: w.word, correct: w == target, tapClip: w.audioId, build: (s) => Picture(w.emoji!, size: s * 0.72, label: w.word)),
+        Choice(
+          key: w.word,
+          label: w.word,
+          correct: w == target,
+          tapClip: w.audioId,
+          build: (s) => Picture(w.emoji!, size: s * 0.72, label: w.word),
+        ),
     ];
   }
 }
@@ -90,13 +101,20 @@ class _PictureMatchState extends PickGameState<PictureMatchGame> {
   @override
   List<String> promptClips() => [if (step == 0) 'p_picture_match', target.audioId];
   @override
-  Widget? header(BoxConstraints c) => widget.spec.younger ? null : WordText(target.display, size: (c.maxHeight * 0.1).clamp(36, 72));
+  Widget? header(BoxConstraints c) =>
+      widget.spec.younger ? null : WordText(target.display, size: (c.maxHeight * 0.1).clamp(36, 72));
   @override
   List<Choice> makeChoices() {
     final ds = services.content.pictureDistractors(target, widget.spec.choices - 1, rng, maxStage: 12);
     return [
       for (final w in [target, ...ds])
-        Choice(key: w.word, label: w.word, correct: w == target, tapClip: w.audioId, build: (s) => Picture(w.emoji!, size: s * 0.72, label: w.word)),
+        Choice(
+          key: w.word,
+          label: w.word,
+          correct: w == target,
+          tapClip: w.audioId,
+          build: (s) => Picture(w.emoji!, size: s * 0.72, label: w.word),
+        ),
     ];
   }
 }
@@ -120,20 +138,30 @@ class _RhymeTimeState extends PickGameState<RhymeTimeGame> {
   @override
   List<String> afterCorrect() => [rhyme.audioId, 'p_rhymes_with', target.audioId];
   @override
-  Widget? header(BoxConstraints c) => Column(mainAxisSize: MainAxisSize.min, children: [
-        Picture(target.emoji!, size: (c.maxHeight * 0.2).clamp(72, 160), label: target.word),
-        if (!widget.spec.younger) WordText(target.display, size: (c.maxHeight * 0.06).clamp(28, 48)),
-      ]);
+  Widget? header(BoxConstraints c) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Picture(target.emoji!, size: (c.maxHeight * 0.2).clamp(72, 160), label: target.word),
+      if (!widget.spec.younger) WordText(target.display, size: (c.maxHeight * 0.06).clamp(28, 48)),
+    ],
+  );
   @override
   List<Choice> makeChoices() {
     final rhymes = services.content.rhymesOf(target).where((w) => w.hasPicture && !w.clashesWith(target)).toList()..shuffle(rng);
     rhyme = rhymes.first;
-    final ds = services.content.pictureDistractors(target, widget.spec.choices - 1, rng, differentRhyme: true, maxStage: 12)
+    final ds = services.content
+        .pictureDistractors(target, widget.spec.choices - 1, rng, differentRhyme: true, maxStage: 12)
         .where((w) => !w.clashesWith(rhyme) && w.rhyme != rhyme.rhyme)
         .toList();
     return [
       for (final w in [rhyme, ...ds])
-        Choice(key: w.word, label: w.word, correct: w == rhyme, tapClip: w.audioId, build: (s) => Picture(w.emoji!, size: s * 0.72, label: w.word)),
+        Choice(
+          key: w.word,
+          label: w.word,
+          correct: w == rhyme,
+          tapClip: w.audioId,
+          build: (s) => Picture(w.emoji!, size: s * 0.72, label: w.word),
+        ),
     ];
   }
 }
@@ -171,17 +199,25 @@ class _ReadAndPickState extends PickGameState<ReadAndPickGame> {
     final s = widget.spec.sentences[step];
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Wrap(alignment: WrapAlignment.center, spacing: 10, runSpacing: 6, children: [
-        for (final w in s.words)
-          GestureDetector(
-            onTap: () {
-              final word = services.content.word(w.toLowerCase());
-              if (word != null) audio.voice(word.audioId);
-            },
-            child: WordText(w, size: (c.maxHeight * 0.075).clamp(28, 56)),
-          ),
-        WordText('.', size: (c.maxHeight * 0.075).clamp(28, 56)),
-      ]),
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 10,
+        runSpacing: 6,
+        children: [
+          for (var i = 0; i < s.words.length; i++)
+            GestureDetector(
+              onTap: () {
+                final word = services.content.word(s.words[i].toLowerCase());
+                if (word != null) audio.voice(word.audioId);
+              },
+              // The last word carries the end mark so it never wraps onto a line alone.
+              child: WordText(
+                i == s.words.length - 1 ? '${s.words[i]}${s.text.substring(s.text.length - 1)}' : s.words[i],
+                size: (c.maxHeight * 0.075).clamp(28, 56),
+              ),
+            ),
+        ],
+      ),
     );
   }
 
@@ -192,7 +228,12 @@ class _ReadAndPickState extends PickGameState<ReadAndPickGame> {
       final ds = services.content.pictureDistractors(target, widget.spec.choices - 1, rng, maxStage: 12);
       return [
         for (final w in [target, ...ds])
-          Choice(key: w.word, label: 'Picture ${w == target ? 1 : ds.indexOf(w) + 2}', correct: w == target, build: (s) => Picture(w.emoji!, size: s * 0.72)),
+          Choice(
+            key: w.word,
+            label: 'Picture ${w == target ? 1 : ds.indexOf(w) + 2}',
+            correct: w == target,
+            build: (s) => Picture(w.emoji!, size: s * 0.72),
+          ),
       ];
     }
     final s = widget.spec.sentences[step];
@@ -200,10 +241,23 @@ class _ReadAndPickState extends PickGameState<ReadAndPickGame> {
     final pool = target != null
         ? services.content.pictureDistractors(target, 6, rng, maxStage: 12)
         : services.content.pictureWords.take(6).toList();
-    final ds = pool.where((w) => w.emoji != s.emoji && !s.words.map((x) => x.toLowerCase()).contains(w.word)).take(widget.spec.choices - 1);
+    final ds = pool
+        .where((w) => w.emoji != s.emoji && !s.words.map((x) => x.toLowerCase()).contains(w.word))
+        .take(widget.spec.choices - 1);
     return [
-      Choice(key: 'target', label: 'Picture 1', correct: true, build: (sz) => Picture(s.emoji, size: sz * 0.72)),
-      for (final w in ds) Choice(key: w.word, label: 'Picture', correct: false, build: (sz) => Picture(w.emoji!, size: sz * 0.72)),
+      Choice(
+        key: 'target',
+        label: 'Picture 1',
+        correct: true,
+        build: (sz) => Picture(s.emoji, size: sz * 0.72),
+      ),
+      for (final w in ds)
+        Choice(
+          key: w.word,
+          label: 'Picture',
+          correct: false,
+          build: (sz) => Picture(w.emoji!, size: sz * 0.72),
+        ),
     ];
   }
 }
@@ -231,30 +285,49 @@ class _MissingLetterState extends PickGameState<MissingLetterGame> {
   Widget? header(BoxConstraints c) {
     final letters = target.letters;
     final size = (c.maxHeight * 0.11).clamp(44, 84).toDouble();
-    return Column(mainAxisSize: MainAxisSize.min, children: [
-      if (target.hasPicture) Picture(target.emoji!, size: size * 1.4, label: target.word),
-      const SizedBox(height: 8),
-      Row(mainAxisSize: MainAxisSize.min, children: [
-        for (var i = 0; i < letters.length; i++)
-          Padding(
-            padding: const EdgeInsets.all(3),
-            child: i == gap && correctKey == null
-                ? Container(
-                    width: size * 0.8,
-                    height: size,
-                    decoration: BoxDecoration(border: Border(bottom: BorderSide(color: LarkColors.berry, width: 5))),
-                  )
-                : Text(letters[i], style: TextStyle(fontFamily: LarkText.body, fontSize: size, fontWeight: FontWeight.w700, color: i == gap ? LarkColors.good : LarkColors.ink)),
-          ),
-      ]),
-    ]);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (target.hasPicture) Picture(target.emoji!, size: size * 1.4, label: target.word),
+        const SizedBox(height: 8),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var i = 0; i < letters.length; i++)
+              Padding(
+                padding: const EdgeInsets.all(3),
+                child: i == gap && correctKey == null
+                    ? Container(
+                        width: size * 0.8,
+                        height: size,
+                        decoration: BoxDecoration(
+                          border: Border(bottom: BorderSide(color: LarkColors.berry, width: 5)),
+                        ),
+                      )
+                    : Text(
+                        letters[i],
+                        style: TextStyle(
+                          fontFamily: LarkText.body,
+                          fontSize: size,
+                          fontWeight: FontWeight.w700,
+                          color: i == gap ? LarkColors.good : LarkColors.ink,
+                        ),
+                      ),
+              ),
+          ],
+        ),
+      ],
+    );
   }
 
   @override
   List<Choice> makeChoices() {
     final letters = target.letters;
     // Prefer the vowel for CVC words; otherwise a random position.
-    final vowels = [for (var i = 0; i < letters.length; i++) if ('aeiou'.contains(letters[i])) i];
+    final vowels = [
+      for (var i = 0; i < letters.length; i++)
+        if ('aeiou'.contains(letters[i])) i,
+    ];
     gap = (vowels.isNotEmpty && rng.nextDouble() < 0.6) ? vowels[rng.nextInt(vowels.length)] : rng.nextInt(letters.length);
     final right = letters[gap];
     final pool = 'aeiou'.contains(right) ? 'aeiou'.split('') : 'bcdfghjklmnprstvwz'.split('');
@@ -308,7 +381,13 @@ class _OddOneOutState extends PickGameState<OddOneOutGame> {
     odd = services.content.pictureDistractors(target, 1, rng, differentRhyme: true, maxStage: 12).first;
     return [
       for (final w in [...group, odd])
-        Choice(key: w.word, label: w.word, correct: w == odd, tapClip: w.audioId, build: (s) => Picture(w.emoji!, size: s * 0.72, label: w.word)),
+        Choice(
+          key: w.word,
+          label: w.word,
+          correct: w == odd,
+          tapClip: w.audioId,
+          build: (s) => Picture(w.emoji!, size: s * 0.72, label: w.word),
+        ),
     ];
   }
 }
