@@ -29,6 +29,16 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      - name: Install the Android NDK (with retries)
+        # The runner downloads the NDK on first use, and that download sometimes arrives corrupt.
+        run: |
+          NDK=$(grep -oP 'val ndkVersion: String = "\K[^"]+' "$(dirname "$(dirname "$(which flutter)")")/packages/flutter_tools/gradle/src/main/kotlin/FlutterExtension.kt")
+          for i in 1 2 3 4; do
+            (yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK" > /dev/null) || true
+            if [ -f "$ANDROID_HOME/ndk/$NDK/source.properties" ]; then echo "NDK $NDK ready"; exit 0; fi
+            rm -rf "$ANDROID_HOME/ndk/$NDK"; sleep 20
+          done
+          exit 1
       - run: flutter build appbundle --release
       - run: flutter build apk --release
       - name: Attach to a draft release
