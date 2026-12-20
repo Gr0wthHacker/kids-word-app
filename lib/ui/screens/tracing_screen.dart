@@ -201,8 +201,8 @@ class TracePracticeScreenState extends State<TracePracticeScreen> {
   void _intro() {
     if (!mounted) return;
     final clips = switch (stage) {
-      0 => ['p_trace', letter.nameAudio, letter.soundAudio],
-      1 => ['p_trace_lower', letter.nameAudio],
+      0 => [letter.traceBigAudio],
+      1 => [letter.traceLittleAudio],
       2 => ['p_trace_word', word!.audioId],
       _ => <String>[],
     };

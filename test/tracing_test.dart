@@ -56,7 +56,7 @@ void main() {
       await frames(t, 20);
       expect(p.tracedLetters, {'s'});
       final played = (s.audio as dynamic).played as List<String>;
-      expect(played, containsAllInOrder(['p_trace', 'p_trace_lower', 'p_trace_word', 'w_$word', 'p_trace_done']));
+      expect(played, containsAllInOrder(['tb_s', 'tl_s', 'p_trace_word', 'w_$word', 'p_trace_done']));
       expect(find.byKey(const Key('trace-next')), findsOneWidget);
       // Next letter starts over at the big letter.
       await t.tap(find.byKey(const Key('trace-next')));

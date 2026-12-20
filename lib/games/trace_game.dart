@@ -67,7 +67,7 @@ class _TraceState extends GameState<TraceGame> with SingleTickerProviderStateMix
   @override
   void onStepStart() {
     final l = widget.spec.letters.first;
-    say([step == 0 ? 'p_trace' : 'p_trace_lower', l.nameAudio, l.soundAudio]);
+    say([step == 0 ? l.traceBigAudio : l.traceLittleAudio]);
     _guide();
   }
 
@@ -120,7 +120,7 @@ class _TraceState extends GameState<TraceGame> with SingleTickerProviderStateMix
         busy = true;
         audio
             .voices([
-              widget.spec.letters.first.soundAudio,
+              widget.spec.letters.first.nameAudio,
               'p_${GameState.praise[rng.nextInt(GameState.praise.length)]}',
             ])
             .then((_) {

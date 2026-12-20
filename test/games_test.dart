@@ -32,7 +32,20 @@ void main() {
         expect(r.first.outcome, Outcome.hinted, reason: 'two misses should mean the hint was shown');
         expect((audio.played as List<String>), contains('p_look_here'));
       }
-      expect((audio.played as List<String>), contains('p_${type.prompt}'));
+      final played = audio.played as List<String>;
+      // Letter games name the letter in one whole sentence ("Pop the balloons with the letter G!").
+      final sentence = switch (type) {
+        GameType.traceIt => 'tb_${spec.letters.first.letter}',
+        GameType.balloonPop => 'bp_${spec.letters.first.letter}',
+        GameType.firstSound => 'fs_',
+        _ => 'p_${type.prompt}',
+      };
+      expect(played, contains(predicate<String>((c) => type == GameType.firstSound ? c.startsWith(sentence) : c == sentence)));
+      if (type == GameType.firstSound) {
+        // The letter's name, never a bare sound like "guh".
+        expect(played.where((c) => c.startsWith('ls_')), isEmpty);
+        expect(played, contains(predicate<String>((c) => c.startsWith('sw_'))));
+      }
     });
 
     testWidgets('${type.title}: lays out on a small phone, a tablet and in landscape', (tester) async {
@@ -134,6 +147,8 @@ void main() {
     );
     await playRound(tester, s, spec);
     final played = (s.audio as dynamic).played as List<String>;
-    expect(played.where((c) => c == 'p_letter_sounds').length, spec.letters.length);
+    // Younger children hear "Find the letter G!" on every step, by name.
+    expect(played.where((c) => c.startsWith('fl_')).length, spec.letters.length);
+    expect(played.where((c) => c == 'p_letter_sounds'), isEmpty);
   });
 }

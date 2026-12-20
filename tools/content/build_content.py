@@ -349,6 +349,17 @@ for L in letters:
     ch = L["letter"]
     clip(f"ln_{ch}", text=ch.upper() if ch != "a" else "A.", kind="letter_name")
     clip(f"ls_{ch}", phonemes=LETTER_SOUND_IPA[ch], kind="letter_sound")
+    # Whole sentences that name the letter, so a child hears "the letter G", not a bare sound.
+    U = ch.upper()
+    for cid, text in {
+        "fl": f"Find the letter {U}!",
+        "bp": f"Pop the balloons with the letter {U}!",
+        "fs": f"Which picture starts with the letter {U}?",
+        "sw": f"starts with the letter {U}.",
+        "tb": f"Trace a big {U}.",
+        "tl": f"Now trace a little {U}.",
+    }.items():
+        clip(f"{cid}_{ch}", text=text, kind="prompt")
 # digraph / team sounds for Sound Train
 GRAPHEME_IPA = {"sh": "ʃʃʃ", "ch": "ʧə", "th": "θθθ", "wh": "wə", "ck": "kə", "ng": "ŋŋ", "qu": "kwə", "ai": "A",
                 "ay": "A", "ee": "i", "ea": "i", "oa": "O", "ow": "O", "oo": "u", "ou": "W", "oi": "Y", "oy": "Y",

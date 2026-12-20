@@ -10,7 +10,7 @@ Sight words: 313
 
 Sentences: 383
 
-Audio clips: 2607
+Audio clips: 2763
 
 Pictures: 391
 
