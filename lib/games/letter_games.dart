@@ -493,8 +493,7 @@ class _AbcPathState extends GameState<AbcPathGame> {
     return LayoutBuilder(
       builder: (context, c) {
         final n = seq.length;
-        // Body parts overlap a little, so they can be bigger than an even split.
-        final slot = min((c.maxWidth - 24) / (n * 0.88 + 1.3), c.maxHeight * 0.13).clamp(40.0, 84.0);
+        final slot = min((c.maxWidth - 24) / (n + 1.25), c.maxHeight * 0.13).clamp(36.0, 84.0);
         final size = (min(c.maxWidth, c.maxHeight) * 0.16).clamp(56.0, 104.0);
         final board = c.maxHeight - slot * 1.2 - 92;
         return Column(
@@ -510,7 +509,7 @@ class _AbcPathState extends GameState<AbcPathGame> {
               children: [
                 for (var i = 0; i < n; i++)
                   Transform.translate(
-                    offset: Offset(-i * slot * 0.12, (i.isEven ? 0 : -slot * 0.08)),
+                    offset: Offset(0, i.isEven ? 0 : -slot * 0.08),
                     child: AnimatedScale(
                       scale: singing == i ? 1.25 : 1,
                       duration: const Duration(milliseconds: 180),
@@ -525,7 +524,7 @@ class _AbcPathState extends GameState<AbcPathGame> {
                     ),
                   ),
                 Transform.translate(
-                  offset: Offset(-n * slot * 0.12, -slot * 0.1),
+                  offset: Offset(0, -slot * 0.1),
                   child: CaterpillarHead(size: slot, happy: next > 0),
                 ),
               ],

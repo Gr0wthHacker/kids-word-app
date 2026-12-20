@@ -52,7 +52,7 @@ void main() {
     testWidgets('${type.title}: lays out on a small phone, a tablet and in landscape', (tester) async {
       final s = (await tester.runAsync(makeServices))!;
       final spec = specsForEveryGame(s)[type]!;
-      for (final size in const [Size(720, 1280), Size(1600, 2560), Size(1280, 720), Size(1080, 2400)]) {
+      for (final size in const [Size(720, 1280), Size(1600, 2560), Size(1280, 720), Size(1080, 2400), Size(360, 640)]) {
         final r = await playRound(tester, s, spec, size: size);
         expect(r, isNotNull, reason: '$type at $size');
         expect(tester.takeException(), isNull, reason: '$type at $size');
