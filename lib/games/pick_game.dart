@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../ui/theme.dart';
 import '../ui/widgets/common.dart';
+import '../audio/audio_service.dart';
 import 'game_base.dart';
 import 'pick_stages.dart';
 
@@ -105,6 +106,18 @@ abstract class PickGameState<T extends GameWidget> extends GameState<T> {
       speakingKey = null;
     }
     if (c.correct) {
+      // Each scene has its own sound as the answer moves: a chomp, a hop, a key turning.
+      final scene = switch (stage) {
+        PickStage.mailbox => Sfx.flip,
+        PickStage.monster => Sfx.chomp,
+        PickStage.photos => Sfx.snap,
+        PickStage.pond => Sfx.boing,
+        PickStage.keys => Sfx.unlock,
+        PickStage.gifts => Sfx.pop,
+        PickStage.pen => Sfx.whoosh,
+        PickStage.cards => null,
+      };
+      if (scene != null) audio.sfx(scene);
       setState(() => correctKey = c.key);
       final after = afterCorrect();
       hit(stepItems(), sayAfter: [if (c.tapClip != null && !after.contains(c.tapClip)) c.tapClip!, ...after]);

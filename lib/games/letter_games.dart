@@ -304,7 +304,7 @@ class _BigAndSmallState extends GameState<BigAndSmallGame> {
     return LayoutBuilder(
       builder: (context, c) {
         final n = letters.length;
-        final size = min((c.maxWidth - 24.0 * (n + 1)) / n, c.maxHeight * 0.26).clamp(56.0, 140.0);
+        final size = min((c.maxWidth - 24.0 * (n + 1)) / n, (c.maxHeight - 110) * 0.3).clamp(48.0, 140.0);
         final firstOpen = bottom.where((l) => !matched.contains(l.letter)).firstOrNull;
         // Big letters are shirts on the washing line; little letters are socks to peg beside them.
         Widget tile(Letter l, {required bool upper, bool ghost = false}) {

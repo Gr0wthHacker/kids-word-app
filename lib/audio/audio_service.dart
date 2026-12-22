@@ -4,7 +4,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 
 /// Short sound effects, synthesized for this app (see tools/audio/make_sfx.py).
-enum Sfx { correct, wrong, pop, tap, whoosh, sparkle, star, fanfare, drum, flip, splash, choo, snap, ding, boing, page, unlock }
+enum Sfx { correct, wrong, pop, tap, whoosh, sparkle, star, fanfare, drum, flip, splash, choo, snap, ding, boing, page, unlock, chomp }
 
 /// Plays voice clips, effects and music. Implementations: [PlayersAudioService] on device,
 /// [FakeAudioService] in tests.
