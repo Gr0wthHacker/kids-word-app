@@ -24,11 +24,11 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadFonts);
 
-  for (final younger in [false, true]) {
+  for (final (younger, land) in [(false, false), (true, false), (false, true)]) {
     for (final type in GameType.values) {
       if (younger && !type.younger) continue;
-      testWidgets('${type.name} ${younger ? 'younger' : 'older'}', (t) async {
-        t.view.physicalSize = const Size(1080, 1920);
+      testWidgets('${type.name} ${younger ? 'younger' : 'older'}${land ? ' landscape' : ''}', (t) async {
+        t.view.physicalSize = land ? const Size(1920, 1080) : const Size(1080, 1920);
         t.view.devicePixelRatio = 2.6;
         addTearDown(t.view.resetPhysicalSize);
         final s = (await t.runAsync(makeServices))!;
@@ -38,7 +38,7 @@ void main() {
         final r = spec(s, type, younger: younger).withDemo(!younger);
         final lesson = s.curriculum.lessons.firstWhere((l) => true);
         await t.pumpWidget(frame(s, lessonWith(s, p, lesson, r)));
-        await shoot(t, '${type.index.toString().padLeft(2, '0')}_${type.name}_${younger ? 'y' : 'o'}', ms: 2500);
+        await shoot(t, '${type.index.toString().padLeft(2, '0')}_${type.name}_${younger ? 'y' : land ? 'L' : 'o'}', ms: 2500);
       });
     }
   }

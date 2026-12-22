@@ -85,6 +85,12 @@ for name in re.findall(r"^\s+([a-z, ]+),\s*$", open(os.path.join(ROOT, "lib/audi
     for n in [x.strip() for x in name.split(",") if x.strip()]:
         if not os.path.exists(os.path.join(ROOT, "assets/audio/sfx", n + ".ogg")): p(f"sound effect missing: {n}")
 
+# every sound effect the app can play has a file
+import re as _re
+_enum = _re.search(r"enum Sfx \{([^}]*)\}", open(os.path.join(ROOT, "lib", "audio", "audio_service.dart")).read())
+for _name in [x.strip() for x in _enum.group(1).split(",") if x.strip()]:
+    if not os.path.exists(os.path.join(ROOT, "assets", "audio", "sfx", _name + ".ogg")):
+        p(f"missing sound effect file for Sfx.{_name}")
 print(f"Audited {len(words)} words, {len(letters)} letters, {len(sentences)} sentences, {len(manifest)} clips, {len(used_pics)} pictures.")
 if problems:
     print(f"{len(problems)} problems:")

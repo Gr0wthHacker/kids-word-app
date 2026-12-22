@@ -10812,7 +10812,7 @@
 "kind": "prompt"
 },
 "p_letter_sounds": {
-"text": "Tap the letter that makes this sound.",
+"text": "Which letter makes this sound? Post it in the mailbox.",
 "kind": "prompt"
 },
 "p_balloon_pop": {
@@ -10820,19 +10820,19 @@
 "kind": "prompt"
 },
 "p_big_small": {
-"text": "Tap a little letter. Then tap its big letter.",
+"text": "Tap a little letter sock. Then tap its big letter shirt.",
 "kind": "prompt"
 },
 "p_first_sound": {
-"text": "Which picture starts with this sound?",
+"text": "Feed the monster the picture that starts with this sound.",
 "kind": "prompt"
 },
 "p_abc_path": {
-"text": "Put the letters in A B C order.",
+"text": "Feed the caterpillar the letters in A B C order.",
 "kind": "prompt"
 },
 "p_picture_match": {
-"text": "Tap the picture that matches the word.",
+"text": "Tap the photo that matches the word.",
 "kind": "prompt"
 },
 "p_memory_flip": {
@@ -10848,15 +10848,15 @@
 "kind": "prompt"
 },
 "p_build_word": {
-"text": "Tap the letters to build the word.",
+"text": "Put the letter cookies on the tray to build the word.",
 "kind": "prompt"
 },
 "p_missing_letter": {
-"text": "Which letter is missing? Tap it.",
+"text": "Which letter is missing? Tap its key.",
 "kind": "prompt"
 },
 "p_rhyme_time": {
-"text": "Which picture rhymes with this word?",
+"text": "Help the frog hop to the picture that rhymes.",
 "kind": "prompt"
 },
 "p_word_fishing": {
@@ -10864,7 +10864,7 @@
 "kind": "prompt"
 },
 "p_read_pick": {
-"text": "Read the word. Tap its picture.",
+"text": "Read it. Then open the gift with the right picture.",
 "kind": "prompt"
 },
 "p_odd_one_out": {
@@ -10872,7 +10872,7 @@
 "kind": "prompt"
 },
 "p_odd_rhyme": {
-"text": "Three of these rhyme. Find the one that does not.",
+"text": "Three of these rhyme. Tap the one that does not, and it hops out of the pen.",
 "kind": "prompt"
 },
 "p_odd_sound": {
@@ -10884,11 +10884,11 @@
 "kind": "prompt"
 },
 "p_spell_it": {
-"text": "Spell the word you hear.",
+"text": "Type the word you hear.",
 "kind": "prompt"
 },
 "p_sentence_builder": {
-"text": "Put the words in order to make the sentence.",
+"text": "Lay the word stones in order to make the sentence.",
 "kind": "prompt"
 },
 "p_great_job": {

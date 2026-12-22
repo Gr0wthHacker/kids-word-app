@@ -52,7 +52,7 @@ void main() {
     testWidgets('${type.title}: lays out on a small phone, a tablet and in landscape', (tester) async {
       final s = (await tester.runAsync(makeServices))!;
       final spec = specsForEveryGame(s)[type]!;
-      for (final size in const [Size(720, 1280), Size(1600, 2560), Size(1280, 720), Size(1080, 2400), Size(360, 640)]) {
+      for (final size in const [Size(720, 1280), Size(1600, 2560), Size(1280, 720), Size(1080, 2400), Size(360, 640), Size(740, 360)]) {
         final r = await playRound(tester, s, spec, size: size);
         expect(r, isNotNull, reason: '$type at $size');
         expect(tester.takeException(), isNull, reason: '$type at $size');
@@ -197,4 +197,21 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 2));
   });
+
+  for (final type in GameType.values) {
+    testWidgets('${type.title}: every button is big enough for small fingers on a small phone', (tester) async {
+      final s = (await tester.runAsync(makeServices))!;
+      final spec = specsForEveryGame(s)[type]!;
+      final handle = tester.ensureSemantics();
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      await tester.pumpWidget(harness(s, buildGame(spec, onDone: (_) {})));
+      await tester.pump(const Duration(milliseconds: 1500));
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      handle.dispose();
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 2));
+    });
+  }
 }

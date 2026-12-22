@@ -63,6 +63,8 @@ SFX = {
     "ding": tone(note(93), 0.5, "bell", vol=0.7),
     "boing": tone(lambda x: 220 + 180 * np.sin(2 * np.pi * 12 * x) * np.exp(-x * 5), 0.4, "sine", r=0.3, vol=0.7),
     "page": noise(0.2, 800, 6000) * np.sin(np.linspace(0, np.pi, int(0.2 * SR))) * 0.5,
+    "chomp": seq(*[mix(tone(lambda x: 180 - 90 * x / 0.09, 0.09, "tri", a=0.001, r=0.06, vol=0.8),
+                        noise(0.07, 400, 3000) * env(int(0.07 * SR), 0.001, 0.06) * 0.5) for _ in range(2)], gap=0.07),
     "unlock": seq(tone(note(72), 0.1, "bell"), tone(note(79), 0.1, "bell"), tone(note(84), 0.1, "bell"), tone(note(91), 0.45, "bell")),
 }
 

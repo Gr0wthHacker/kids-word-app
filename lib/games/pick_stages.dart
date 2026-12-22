@@ -102,7 +102,7 @@ class PickBoard extends StatelessWidget {
     final slots = gridSlots(area, host.choices.length, 1, perRow: perRow, gap: 20, maxSide: 220);
     return Stack(
       children: [
-        if (header != null) Positioned(left: 0, right: 0, top: 0, height: headH, child: Center(child: header)),
+        if (header != null) Positioned(left: 0, right: 0, top: 0, height: headH, child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: header))),
         for (var i = 0; i < host.choices.length; i++)
           _place(slots[i], slots[i], host.choices[i], (ch, side, st) => _card(ch, side, st)),
       ],
@@ -118,10 +118,13 @@ class PickBoard extends StatelessWidget {
     final done = host.correctKey != null;
     switch (stage) {
       case PickStage.mailbox:
-        final boxH = min(s.height * 0.36, 190.0);
-        final area = Rect.fromLTWH(0, 0, s.width, s.height - boxH - 8);
-        final slots = gridSlots(area, n, 1.4, perRow: wide ? n : (n <= 2 ? n : 2), maxSide: 210);
-        final box = Rect.fromCenter(center: Offset(s.width / 2, s.height - boxH / 2 - 4), width: boxH * 0.9, height: boxH);
+        // On a wide screen the mailbox stands to the left of the letters; on a tall one, below them.
+        final boxH = wide ? min(s.height * 0.8, 230.0) : min(s.height * 0.36, 190.0);
+        final box = wide
+            ? Rect.fromCenter(center: Offset(s.width * 0.18, s.height / 2), width: boxH * 0.9, height: boxH)
+            : Rect.fromCenter(center: Offset(s.width / 2, s.height - boxH / 2 - 4), width: boxH * 0.9, height: boxH);
+        final area = wide ? Rect.fromLTWH(s.width * 0.34, 0, s.width * 0.66, s.height) : Rect.fromLTWH(0, 0, s.width, s.height - boxH - 8);
+        final slots = gridSlots(area, n, 1.4, perRow: wide ? (n <= 3 ? n : 2) : (n <= 2 ? n : 2), maxSide: 210);
         final slot = Rect.fromCenter(center: Offset(box.center.dx, box.top + boxH * 0.30), width: boxH * 0.32, height: boxH * 0.2);
         return Stack(
           clipBehavior: Clip.none,
@@ -135,11 +138,16 @@ class PickBoard extends StatelessWidget {
           ],
         );
       case PickStage.monster:
-        final monsterH = min(s.height * 0.42, 260.0);
-        final mon = Rect.fromCenter(center: Offset(s.width / 2, monsterH / 2 + 4), width: monsterH * 1.1, height: monsterH);
-        final mouth = Rect.fromCenter(center: Offset(mon.center.dx, mon.top + monsterH * 0.68), width: monsterH * 0.2, height: monsterH * 0.16);
-        final area = Rect.fromLTWH(0, monsterH + 8, s.width, s.height - monsterH - 8);
-        final slots = gridSlots(area, n, 1, perRow: wide ? n : (n <= 3 ? n : 2), maxSide: 200, gap: 14);
+        // Wide screens put the monster at the left and the plates beside it.
+        final monsterH = wide ? min(s.height * 0.92, 300.0) : min(s.height * 0.42, 260.0);
+        final mon = wide
+            ? Rect.fromCenter(center: Offset(monsterH * 0.6, s.height / 2), width: monsterH * 1.1, height: monsterH)
+            : Rect.fromCenter(center: Offset(s.width / 2, monsterH / 2 + 4), width: monsterH * 1.1, height: monsterH);
+        final mouth = Rect.fromCenter(center: Offset(mon.left + mon.width * 0.41, mon.top + monsterH * 0.68), width: monsterH * 0.2, height: monsterH * 0.16);
+        final area = wide
+            ? Rect.fromLTWH(mon.right + 8, 0, s.width - mon.right - 8, s.height)
+            : Rect.fromLTWH(0, monsterH + 8, s.width, s.height - monsterH - 8);
+        final slots = gridSlots(area, n, 1, perRow: wide ? (n <= 3 ? n : 2) : (n <= 2 ? n : 2), maxSide: 200, gap: 14);
         return Stack(
           clipBehavior: Clip.none,
           children: [
@@ -154,12 +162,12 @@ class PickBoard extends StatelessWidget {
       case PickStage.photos:
         final headH = header == null ? 0.0 : s.height * 0.22;
         final area = Rect.fromLTWH(0, headH, s.width, s.height - headH);
-        final slots = gridSlots(area, n, 0.82, perRow: wide ? n : (n <= 3 ? n : 2), maxSide: 210, gap: 26);
+        final slots = gridSlots(area, n, 0.82, perRow: wide ? n : (n <= 2 ? n : 2), maxSide: 210, gap: 26);
         final frame = Rect.fromCenter(center: area.center, width: min(area.width * 0.7, 300), height: min(area.width * 0.7, 300) / 0.82);
         return Stack(
           clipBehavior: Clip.none,
           children: [
-            if (header != null) Positioned(left: 0, right: 0, top: 0, height: headH, child: Center(child: header)),
+            if (header != null) Positioned(left: 0, right: 0, top: 0, height: headH, child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: header))),
             for (var i = 0; i < n; i++)
               _place(
                 slots[i],
@@ -173,7 +181,7 @@ class PickBoard extends StatelessWidget {
       case PickStage.pond:
         final headH = header == null ? 0.0 : s.height * 0.36;
         final pond = Rect.fromLTWH(8, headH + 4, s.width - 16, s.height - headH - 8);
-        final slots = gridSlots(pond.deflate(14), n, 1.25, perRow: wide ? n : (n <= 3 ? n : 2), maxSide: 200, gap: 16);
+        final slots = gridSlots(pond.deflate(14), n, 1.25, perRow: wide ? n : (n <= 2 ? n : 2), maxSide: 200, gap: 16);
         final chosen = host.choices.indexWhere((c) => c.key == host.correctKey);
         final frogSide = min(pond.height * 0.26, 90.0);
         final frogAt = chosen < 0
@@ -182,7 +190,7 @@ class PickBoard extends StatelessWidget {
         return Stack(
           clipBehavior: Clip.none,
           children: [
-            if (header != null) Positioned(left: 0, right: 0, top: 0, height: headH, child: Center(child: header)),
+            if (header != null) Positioned(left: 0, right: 0, top: 0, height: headH, child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: header))),
             Positioned.fromRect(rect: pond, child: const CustomPaint(painter: _PondPainter())),
             for (var i = 0; i < n; i++)
               _place(slots[i], slots[i], host.choices[i], (ch, side, st) => _LilyPad(child: ch.build(side * 0.78))),
@@ -197,7 +205,7 @@ class PickBoard extends StatelessWidget {
         return Stack(
           clipBehavior: Clip.none,
           children: [
-            if (header != null) Positioned(left: 0, right: 0, top: 0, height: headH, child: Center(child: header)),
+            if (header != null) Positioned(left: 0, right: 0, top: 0, height: headH, child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: header))),
             if (slots.isNotEmpty)
               Positioned(
                 left: slots.first.left - 10,
@@ -216,11 +224,11 @@ class PickBoard extends StatelessWidget {
       case PickStage.gifts:
         final headH = header == null ? 0.0 : s.height * 0.34;
         final area = Rect.fromLTWH(0, headH, s.width, s.height - headH);
-        final slots = gridSlots(area, n, 0.9, perRow: wide ? n : (n <= 3 ? n : 2), maxSide: 200, gap: 22);
+        final slots = gridSlots(area, n, 0.9, perRow: wide ? n : (n <= 2 ? n : 2), maxSide: 200, gap: 22);
         return Stack(
           clipBehavior: Clip.none,
           children: [
-            if (header != null) Positioned(left: 0, right: 0, top: 0, height: headH, child: Center(child: _Tag(child: header!))),
+            if (header != null) Positioned(left: 0, right: 0, top: 0, height: headH, child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: _Tag(child: header!)))),
             for (var i = 0; i < n; i++)
               _place(slots[i], slots[i], host.choices[i], (ch, side, st) => _Gift(index: i, open: host.correctKey == ch.key, child: ch.build(side))),
           ],
