@@ -216,4 +216,27 @@ void main() {
       expect(s.progress.stickerPool.length, greaterThanOrEqualTo(200));
     });
   });
+
+  test('lessons mix their games: few repeats, and no single game takes over', () async {
+    final s = await makeServices();
+    for (final younger in [true, false]) {
+      final count = <GameType, int>{};
+      var total = 0, repeats = 0;
+      for (final l in s.curriculum.lessons) {
+        final rounds = s.builder.build(l, mastery: MasteryBook(), younger: younger, upperFirst: false, today: 1, rng: Random(l.index));
+        final types = rounds.map((r) => r.type).toList();
+        if (types.toSet().length < types.length) repeats++;
+        for (final t in types) {
+          count[t] = (count[t] ?? 0) + 1;
+          total++;
+        }
+        for (var i = 1; i < types.length; i++) {
+          expect(types[i] == types[i - 1] && types.toSet().length > 2, isFalse, reason: '${l.id}: ${types[i].name} twice in a row');
+        }
+      }
+      expect(repeats / s.curriculum.lessons.length, lessThan(0.25), reason: 'younger=$younger');
+      final top = count.values.reduce(max);
+      expect(top / total, lessThan(0.25), reason: 'younger=$younger: one game is $top of $total rounds');
+    }
+  });
 }
