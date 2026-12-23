@@ -800,7 +800,9 @@ class _WordFishingState extends GameState<WordFishingGame> with SingleTickerProv
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, c) {
-        final fw = (c.maxWidth * 0.26).clamp(120.0, 220.0);
+        // Fish fit their lane, so neighbors on a short screen don't sit on top of each other.
+        final lane = fish.isEmpty ? c.maxHeight : c.maxHeight * 0.65 / fish.length;
+        final fw = min(c.maxWidth * 0.26, lane * 2.4).clamp(100.0, 220.0);
         final hintFish = fish.where((f) => !f.caught && f.word.word == target.word).firstOrNull;
         return Stack(
           children: [
@@ -1181,7 +1183,16 @@ class _SentenceBuilderState extends GameState<SentenceBuilderGame> {
                 Picture(target.emoji, size: (c.maxHeight * 0.22).clamp(64, 160)),
               ],
             ),
-            const Spacer(),
+            // The river and the stones shrink together on a short screen so nothing spills off.
+            Expanded(
+              child: Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: SizedBox(
+                    width: c.maxWidth,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
             // Each word is a stepping stone laid across the river, in order.
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 16),
@@ -1203,7 +1214,7 @@ class _SentenceBuilderState extends GameState<SentenceBuilderGame> {
               ),
               ),
             ),
-            const Spacer(),
+                        const SizedBox(height: 24),
             Wrap(
               spacing: 14,
               runSpacing: 14,
@@ -1235,7 +1246,12 @@ class _SentenceBuilderState extends GameState<SentenceBuilderGame> {
                         ),
               ],
             ),
-            const Spacer(),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ],
         );
       },

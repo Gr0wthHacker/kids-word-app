@@ -40,6 +40,50 @@ class LessonBuilder {
   }) {
     final r = rng ?? Random();
     final roundsWanted = younger ? 5 : 6;
+    // Sentence lessons carry no word list of their own; their words come from the sentences,
+    // so word games can run there too.
+    if (lesson.kind == LessonKind.sentences && lesson.words.isEmpty) {
+      final seen = <String>{};
+      final ws = <Word>[
+        for (final sen in lesson.sentences)
+          for (final raw in sen.words)
+            if (content.word(raw.toLowerCase()) case final w? when w.word.length >= 2 && seen.add(w.word)) w,
+      ];
+      lesson = Lesson(
+        id: lesson.id,
+        index: lesson.index,
+        world: lesson.world,
+        stage: lesson.stage,
+        kind: lesson.kind,
+        title: lesson.title,
+        letters: lesson.letters,
+        words: ws,
+        sentences: lesson.sentences,
+        pattern: lesson.pattern,
+      );
+    }
+    // A later lesson of a pattern often has no picture words left, which rules out every
+    // picture game. Bring back a few picture words of the same pattern from earlier lessons.
+    if (lesson.kind == LessonKind.pattern && lesson.pattern != null && lesson.words.where((w) => w.hasPicture).length < 3) {
+      final extra = content.pictureWords
+          .where((w) => w.patterns.contains(lesson.pattern) && w.stage <= lesson.stage && w.isConcrete && !lesson.words.contains(w))
+          .take(4)
+          .toList();
+      if (extra.isNotEmpty) {
+        lesson = Lesson(
+          id: lesson.id,
+          index: lesson.index,
+          world: lesson.world,
+          stage: lesson.stage,
+          kind: lesson.kind,
+          title: lesson.title,
+          letters: lesson.letters,
+          words: [...lesson.words, ...extra],
+          sentences: lesson.sentences,
+          pattern: lesson.pattern,
+        );
+      }
+    }
     final known = lettersKnownAt(lesson);
 
     // Review items of the same kind, due today.
@@ -63,27 +107,47 @@ class LessonBuilder {
       candidates.add(lesson.isLetterLesson ? GameType.letterSounds : GameType.wordFishing);
     }
 
-    final plan = <GameType>[];
-    // Letter lessons always open with tracing each new letter (in older mode only the first).
-    if (lesson.kind == LessonKind.letters) {
-      plan.add(GameType.traceIt);
-    }
-    final bag = <GameType>[];
-    while (plan.length < roundsWanted) {
-      if (bag.isEmpty) bag.addAll(candidates..shuffle(r));
-      final g = bag.removeLast();
-      if (plan.isNotEmpty && plan.last == g && candidates.length > 1) continue;
-      if (g == GameType.traceIt && plan.where((p) => p == GameType.traceIt).length >= (lesson.letters.length.clamp(1, 2))) {
-        continue;
-      }
-      plan.add(g);
+    // Pick games so a lesson feels varied: every usable game once before any repeats,
+    // never the same game twice in a row, and a game that has nothing to practise here is skipped.
+    final rounds = <RoundSpec>[];
+    final used = <GameType, int>{};
+    final dead = <GameType>{};
+    var focusCursor = 0;
+    void add(GameType g, RoundSpec spec) {
+      rounds.add(spec);
+      used[g] = (used[g] ?? 0) + 1;
+      focusCursor++;
     }
 
-    final rounds = <RoundSpec>[];
-    var focusCursor = 0;
-    for (final g in plan) {
-      final seed = r.nextInt(1 << 31);
-      rounds.add(_spec(g, lesson, seed, younger, upperFirst, known, reviewWords, reviewLetters, r, focusCursor++));
+    // Letter lessons always open with tracing the first new letter.
+    if (lesson.kind == LessonKind.letters) {
+      add(GameType.traceIt, _spec(GameType.traceIt, lesson, r.nextInt(1 << 31), younger, upperFirst, known, reviewWords, reviewLetters, r, focusCursor));
+    }
+    final pool = candidates.toSet().toList();
+    var guard = 0;
+    while (rounds.length < roundsWanted && guard++ < 60) {
+      final live = pool.where((g) => !dead.contains(g)).toList();
+      if (live.isEmpty) break;
+      final fewest = live.map((g) => used[g] ?? 0).reduce(min);
+      final last = rounds.isEmpty ? null : rounds.last.type;
+      var options = live.where((g) => (used[g] ?? 0) == fewest && g != last).toList();
+      if (options.isEmpty) options = live.where((g) => g != last).toList();
+      if (options.isEmpty) options = live;
+      // Tracing at most once per new letter.
+      options = options
+          .where((g) => g != GameType.traceIt || (used[g] ?? 0) < lesson.letters.length.clamp(1, 2))
+          .toList();
+      if (options.isEmpty) break;
+      final g = options[r.nextInt(options.length)];
+      final spec = _spec(g, lesson, r.nextInt(1 << 31), younger, upperFirst, known, reviewWords, reviewLetters, r, focusCursor);
+      if (spec.itemIds.isEmpty) {
+        dead.add(g);
+        continue;
+      }
+      add(g, spec);
+    }
+    while (rounds.length < roundsWanted) {
+      rounds.add(_fallback(lesson, r.nextInt(1 << 31), younger, upperFirst, known));
     }
     // A round with nothing to practise is swapped for one that always works.
     return [
@@ -150,13 +214,32 @@ class LessonBuilder {
           ].where(ok),
         );
       case LessonKind.sight:
-        out.addAll([GameType.wordFishing, GameType.memoryFlip, GameType.spellIt, GameType.buildWord].where(ok));
-        if (younger) out.add(GameType.wordFishing);
+        out.addAll(
+          [
+            GameType.wordFishing,
+            GameType.memoryFlip,
+            GameType.spellIt,
+            GameType.buildWord,
+            GameType.missingLetter,
+            if (pics >= 1) GameType.pictureMatch,
+            GameType.syllableDrum,
+          ].where(ok),
+        );
       case LessonKind.sentences:
-        out.addAll([GameType.readAndPick, GameType.wordFishing, if (!younger) GameType.sentenceBuilder]);
-        if (!younger) out.add(GameType.sentenceBuilder);
+        out.addAll(
+          [
+            GameType.readAndPick,
+            GameType.sentenceBuilder,
+            GameType.wordFishing,
+            GameType.buildWord,
+            GameType.missingLetter,
+            if (pics >= 1) GameType.pictureMatch,
+            if (pics >= 3) GameType.memoryFlip,
+            if (_hasRhymes(lesson.words)) GameType.rhymeTime,
+          ].where((g) => !younger || g.younger || g == GameType.readAndPick),
+        );
     }
-    return out.where((g) => lesson.stage >= g.minStage || lesson.kind == LessonKind.sentences).toList();
+    return out.where((g) => lesson.stage >= g.minStage || g == GameType.readAndPick || g == GameType.sentenceBuilder).toList();
   }
 
   bool _hasRhymes(List<Word> words) =>

@@ -296,7 +296,7 @@ class BunPainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
           text: 'z',
-          style: TextStyle(fontSize: 12 + 4 * t, color: LarkColors.inkSoft.withValues(alpha: 1 - t)),
+          style: TextStyle(fontFamily: LarkText.body, fontWeight: FontWeight.w700, fontSize: 12 + 4 * t, color: LarkColors.inkSoft.withValues(alpha: 1 - t)),
         ),
         textDirection: TextDirection.ltr,
       )..layout();

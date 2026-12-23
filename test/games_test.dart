@@ -39,6 +39,8 @@ void main() {
         GameType.traceIt => 'tb_${spec.letters.first.letter}',
         GameType.balloonPop => 'bp_${spec.letters.first.letter}',
         GameType.firstSound => 'fs_',
+        // Younger children hear "Find the" and the word.
+        GameType.pictureMatch when spec.younger => 'p_find_the',
         _ => 'p_${type.prompt}',
       };
       expect(played, contains(predicate<String>((c) => type == GameType.firstSound ? c.startsWith(sentence) : c == sentence)));
