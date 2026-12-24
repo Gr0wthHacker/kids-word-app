@@ -216,4 +216,74 @@ void main() {
       await tester.pump(const Duration(seconds: 2));
     });
   }
+
+  // Help after mistakes covers only the letter or word the child is stuck on.
+  for (final type in [
+    GameType.buildWord,
+    GameType.spellIt,
+    GameType.sentenceBuilder,
+    GameType.balloonPop,
+    GameType.bigAndSmall,
+    GameType.abcPath,
+    GameType.wordFishing,
+  ]) {
+    testWidgets('${type.title}: help after mistakes lasts for one part only, then the child goes on alone', (tester) async {
+      final s = (await tester.runAsync(makeServices))!;
+      final base = specsForEveryGame(s)[type]!;
+      // No first-time demo, so only mistakes can bring help.
+      final spec = base.withDemo(false);
+      await tester.pumpWidget(harness(s, buildGame(spec, onDone: (_) {})));
+      await tester.pump(const Duration(milliseconds: 1500));
+      final st = tester.state<GameState>(find.byWidgetPredicate((w) => w is GameWidget));
+      final step = st.step;
+      expect(st.showHint, isFalse);
+
+      // One mistake: no help yet. Two on the same part: help points at that part.
+      st.debugAct(false);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(st.showHint, isFalse, reason: 'one mistake should not show the answer');
+      st.debugAct(false);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(st.showHint, isTrue);
+
+      // The child gets that part right: help is gone for the next part.
+      st.debugAct(true);
+      await tester.pump(const Duration(milliseconds: 300));
+      if (st.step == step && !st.finished && !st.busy) {
+        expect(st.showHint, isFalse, reason: 'help carried on past the part it was for');
+        // A new mistake on the next part starts the count again.
+        st.debugAct(false);
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(st.showHint, isFalse);
+        st.debugAct(false);
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(st.showHint, isTrue);
+        st.debugAct(true);
+        await tester.pump(const Duration(milliseconds: 300));
+        if (st.step == step && !st.finished && !st.busy) expect(st.showHint, isFalse);
+      }
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 3));
+    });
+  }
+
+  testWidgets('Build the Word: help never places letters for the child', (tester) async {
+    final s = (await tester.runAsync(makeServices))!;
+    final spec = specsForEveryGame(s)[GameType.buildWord]!.withDemo(false);
+    await tester.pumpWidget(harness(s, buildGame(spec, onDone: (_) {})));
+    await tester.pump(const Duration(milliseconds: 1500));
+    final st = tester.state<GameState>(find.byWidgetPredicate((w) => w is GameWidget));
+    final effects = (s.audio as dynamic).effects as List;
+    final before = effects.where((e) => e.toString().endsWith('snap')).length;
+    for (var i = 0; i < 6; i++) {
+      st.debugAct(false);
+      await tester.pump(const Duration(milliseconds: 400));
+    }
+    // Six mistakes in a row: still nothing placed, and the step is not over.
+    expect(st.step, 0);
+    expect(st.finished, isFalse);
+    expect(effects.where((e) => e.toString().endsWith('snap')).length, before);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 3));
+  });
 }

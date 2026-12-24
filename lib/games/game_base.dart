@@ -36,22 +36,34 @@ abstract class GameState<T extends GameWidget> extends State<T> {
 
   final List<ItemResult> results = [];
   int step = 0;
+  /// Wrong tries in this whole step (a word, a sentence), for the score.
   int misses = 0;
+
+  /// Wrong tries since the last right action. Help is about this one letter or word only,
+  /// so it resets the moment the child gets a part right.
+  int stuck = 0;
+
+  /// Whether help was shown at any point in this step (the step then counts as hinted).
+  bool hintedThisStep = false;
   bool busy = false;
   bool finished = false;
 
-  /// Two misses on a step show the answer, and so does the demo.
-  bool get showHint => misses >= 2 || demoing;
+  /// Two wrong tries on the same part show where the answer is, and so does the demo.
+  /// It covers only the part the child is stuck on: the next right action hides it again.
+  bool get showHint => stuck >= 2 || demoing;
 
   /// The first step of a game the child has never played shows where to tap.
   bool get demoing => widget.spec.demo && step == 0 && !_demoDone && !finished;
   bool _demoDone = false;
 
-  /// Call on any correct part-action: the demo only guides the first one.
+  /// Call on any correct part-action. The demo only guides the first one, and help
+  /// given after mistakes ends here, so the child does the next part alone.
   void progressed() {
-    if (_demoDone || !widget.spec.demo) return;
-    _demoDone = true;
-    if (mounted) setState(() {});
+    final wasStuck = stuck != 0;
+    stuck = 0;
+    final endDemo = !_demoDone && widget.spec.demo;
+    if (endDemo) _demoDone = true;
+    if ((wasStuck || endDemo) && mounted) setState(() {});
   }
 
   /// Younger children hear the instruction on every step; older ones on the first.
@@ -115,10 +127,14 @@ abstract class GameState<T extends GameWidget> extends State<T> {
   bool miss({String? said}) {
     if (finished) return false;
     audio.sfx(Sfx.wrong);
-    setState(() => misses++);
+    setState(() {
+      misses++;
+      stuck++;
+      if (stuck >= 2) hintedThisStep = true;
+    });
     widget.onFeedback?.call(GameFeedback.wrong);
-    if (misses == 2) widget.onFeedback?.call(GameFeedback.hint);
-    final nudge = switch (misses) {
+    if (stuck == 2) widget.onFeedback?.call(GameFeedback.hint);
+    final nudge = switch (stuck) {
       1 => ['p_so_close'],
       2 => ['p_look_here'],
       _ => retryClips(),
@@ -133,7 +149,7 @@ abstract class GameState<T extends GameWidget> extends State<T> {
   /// Records a correct answer for [itemIds] and moves on after [celebrate].
   Future<void> hit(List<String> itemIds, {bool finalForStep = true, List<String> sayAfter = const []}) async {
     if (finished || busy) return;
-    final outcome = widget.spec.demo && step == 0 || misses >= 2
+    final outcome = widget.spec.demo && step == 0 || hintedThisStep
         ? Outcome.hinted
         : (misses == 0 ? Outcome.firstTry : Outcome.retry);
     progressed();
@@ -153,6 +169,8 @@ abstract class GameState<T extends GameWidget> extends State<T> {
   Future<void> nextStep() async {
     busy = false;
     misses = 0;
+    stuck = 0;
+    hintedThisStep = false;
     if (step + 1 >= stepCount) {
       finished = true;
       widget.onFeedback?.call(GameFeedback.stepDone);
