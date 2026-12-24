@@ -80,6 +80,7 @@ class _MemoryFlipState extends GameState<MemoryFlipGame> {
         }
         busy = false;
         misses = 0;
+        stuck = 0;
         await audio.voices(['p_${GameState.praise[rng.nextInt(GameState.praise.length)]}']);
         if (mounted) await nextStep();
       }
